@@ -1,4 +1,4 @@
-# SLINGSHOOT (nazwa robocza, wcześniej PROCA) · v0.9.0
+# SLINGSHOOT (nazwa robocza, wcześniej PROCA) · v0.10.0
 
 Logiczna gra mobilna o Układzie Słonecznym: planowanie trasy sondy z asystą grawitacyjną. Element edukacyjny.
 Kandydaci na nazwę (wolne wg wyszukiwania): **Deltavia** (rekomendacja), Orbitwise, Gravitour, Slingwell, Wellshot.
@@ -58,3 +58,10 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Ustawienia → UPDATE: gra pobiera `version.json`; gdy wersja jest nowsza, pokazuje przycisk AKTUALIZUJ (przeładowanie z pominięciem cache).
 - Wydanie nowej wersji: zmień `APPVER`/`APPDATE` w `src/tpl.html`, opis w `version.json` → `notes`, uruchom `node tools/build.js`, wyślij do repozytorium.
 - Grafiki mają w `index.html` dopisek `?v=wersja`, żeby po aktualizacji nie brały starych z cache.
+
+## v0.10 — lektor
+- 60 kwestii Mission Control (EN, głos męski, ElevenLabs v3 / Magnific) w `voice/radio/<id>.mp3`; czyste nagrania lokalnie w `voice/clean/` (poza repo).
+- Efekt radia Apollo: `tools/radio_fx.py` (pasmo 300–2800 Hz, kompresja, przester, szum, trzaski, Quindar dla CAPCOM, pogłos dla Launch Control). Wejście: `voice/raw/{neutral,emotional,launch}.mp3`.
+- Zdarzenia, priorytety, warianty: `SLINGSHOOT_LEKTOR.md` i `VOEV`/`VOP` w `src/tpl.html`. Kolejka maks. 2, wyższy priorytet przerywa niższy, warianty losowane bez powtórzeń.
+- ROCKET LAUNCH: „T-minus three… two… one…” (3,65 s, panel zablokowany) → start lotu → „Liftoff!”.
+- Ustawienia: LEKTOR // ON/OFF (zapamiętywane w przeglądarce). Dźwięk startuje po pierwszym dotknięciu ekranu (wymóg przeglądarek).

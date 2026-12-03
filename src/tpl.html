@@ -118,7 +118,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,knob={D:46,P:46},photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.9.0',APPDATE='03.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.10.0',APPDATE='03.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<0){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=(2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ov').style.height=(475+EX)+'px';
@@ -136,9 +136,12 @@ function s2wDir(wx,wy,sx,sy){// screen vector at world pt -> world direction (un
  const x=cr*ur[0]+ct*ut[0],y=cr*ur[1]+ct*ut[1],n=Math.hypot(x,y)||1,m=Math.hypot(sx,sy);return[x/n*m,y/n*m];}
 const lmag=()=>Math.hypot(plan.launch.pro,plan.launch.rad),nmag=()=>plan.node?Math.hypot(plan.node.pro,plan.node.rad):0;
 function used(){return lmag()+nmag();}
-function load(i){LI=i;L=LEVELS[i];opt=null;hintUsed=false;mode='launch';EPOCH=L.ep;L.orb=L.show.map(k=>[PL[k],orbitPts(PL[k],240)]);plan={t0:0,launch:{pro:0,rad:0},node:null};state='plan';runT=0;
+function load(i){LI=i;L=LEVELS[i];opt=null;hintUsed=false;mode='launch';EPOCH=L.ep;L.orb=L.show.map(k=>[PL[k],orbitPts(PL[k],240)]);plan={t0:0,launch:{pro:0,rad:0},node:null};state='plan';runT=0;if(typeof VF!=='undefined'){VF.ls=false;VF.ic=false;VF.zone=0;if(VO.booted){voStop();say('brief_'+L.target);}}
  buildDrums();resize();recalc();showBrief();}
-function recalc(){if(lmag()<0.05){sim=null;}else sim=simulate(L,plan);dirty=true;hud();}
+function recalc(){if(lmag()<0.05){sim=null;}else sim=simulate(L,plan);dirty=true;hud();voPlan();}
+function voPlan(){if(typeof VF==='undefined'||state!=='plan')return;const set=lmag()>=0.05;if(set&&!VF.ls){VF.ls=true;say('launch_set');}
+ const hit=!!(sim&&sim.res.k==='win'&&visEnd()>=sim.res.i),now=performance.now();if(hit&&!VF.ic&&now-VF.icT>4000){VF.icT=now;say('intercept');}VF.ic=hit;
+ const f=used()/L.budget,z=!set?0:f<0.774?0:f<0.886?1:2;if(z>VF.zone)say(z===2?'fuel_red':'fuel_orange');VF.zone=z;}
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function buildDrums(){const y0=new Date(J2K+L.ep*365.25*864e5).getUTCFullYear();L.y0=y0-1;
  $('dD').innerHTML=Array.from({length:31},(_,i)=>'<span>'+(i+1)+'</span>').join('');$('dM').innerHTML=MON.map(m=>'<span>'+m+'</span>').join('');
@@ -262,7 +265,7 @@ cv.addEventListener('pointerdown',ev=>{if(state!=='plan')return;const [x,y]=P(ev
  if(Math.hypot(x-LH.es[0],y-LH.es[1])<36){mode='launch';drag={k:'aim',ox:LH.h[0]-x,oy:LH.h[1]-y};return;}
  if(sim){const bi=pathHit(sim.pts,visEnd(),x,y,10);if(bi>0){
   mode='node';if(plan.node){plan.node.t=sim.pts[bi][2];recalc();startSlide();}
-  else{plan.node={t:sim.pts[bi][2],pro:0,rad:0};hint('Przeciągnij od pomarańczowego punktu, by ustawić impuls');recalc();const N=nodeH();drag={k:'tip',ox:N?N.s[0]-x:0,oy:N?N.s[1]-y:0};}}}
+  else{plan.node={t:sim.pts[bi][2],pro:0,rad:0};say('node_set');hint('Przeciągnij od pomarańczowego punktu, by ustawić impuls');recalc();const N=nodeH();drag={k:'tip',ox:N?N.s[0]-x:0,oy:N?N.s[1]-y:0};}}}
 });
 function startSlide(){const base=simulate(L,{t0:plan.t0,launch:plan.launch,node:null}),save=plan.node;drag={k:'slide',base:base.pts,ve:Math.min(base.pts.length-1,visEnd()+400)};}
 addEventListener('pointermove',ev=>{if(!drag)return;if(drag.k==='knob'||drag.k==='date'){panelMove(ev);return;}const [x,y]=P(ev);
@@ -279,7 +282,7 @@ cv.addEventListener('mousemove',ev=>{if(drag||state!=='plan'){cv.style.cursor=dr
 let need=false;
 function hintPanel(){if(state!=='plan')return;if(opt){opt=null;hud();dirty=true;closeOv();return;}
  const o=L.opt,a=o.th*Math.PI/180,lau={pro:o.m*Math.cos(a),rad:o.m*Math.sin(a)},sm=simulate(L,{t0:o.d/365.25,launch:lau,node:null});
- const show=()=>{opt={d:o.d,lau,sim:sm};hintUsed=true;hud();dirty=true;};
+ const show=()=>{opt={d:o.d,lau,sim:sm};hintUsed=true;say('hint');hud();dirty=true;};
  const apply=()=>{show();plan.t0=o.d/365.25;plan.launch={pro:lau.pro,rad:lau.rad};plan.node=null;mode='launch';recalc();};
  modal('<h2>&gt; PODPOWIEDŹ // OPTYMALNA TRASA_</h2><p>Najtańszy znaleziony lot bez manewru korekcyjnego:</p><p><b>Data startu:</b> '+plDate(dateOf(o.d/365.25))+'<br><b>Δv:</b> '+fmt(o.m)+' km/s<br><b>HDG:</b> '+(o.th>=0?'+':'−')+Math.abs(o.th)+'° względem ruchu Ziemi'+(Math.abs(o.th)>90?' (start „do tyłu” — hamowanie)':'')+'<br><b>Czas lotu:</b> '+Math.round(sm.pts[sm.res.i][2]*12)+' mies.</p><p>Trasa: złota przerywana linia na ekranie. Data: znacznik na suwaku.</p><p style="opacity:.7">Po użyciu podpowiedzi w tej misji: max ★★.</p>',
   'POKAŻ NA MAPIE',show,'USTAW TEN START',apply);}
@@ -298,19 +301,22 @@ function panelMove(ev){const p=appPt(ev);
 $('hKD').addEventListener('pointerdown',e=>panelDown(e,'D'));$('hKP').addEventListener('pointerdown',e=>panelDown(e,'P'));$('track').addEventListener('pointerdown',e=>panelDown(e,'date'));
 for(const [id,k] of [['hKD','D'],['hKP','P']])$(id).addEventListener('wheel',e=>{e.preventDefault();if(state==='plan'&&lmag()>=0.05)knobTurn(k,e.deltaY>0?3:-3);},{passive:false});
 $('hS').onclick=()=>{if(lmag()<0.05)return;spd=spd===1?2:spd===2?4:1;hud();};
-$('hR').onclick=()=>{if(state!=='plan'||!plan.node)return;plan.node=null;mode='launch';recalc();};
-$('hGo').onclick=()=>{if(state!=='plan'||!sim)return;closeOv();state='run';runT=0;burn=null;runRate=Math.max(0.02,sim.pts[sim.res.i][2]/12);hud();};
+$('hR').onclick=()=>{if(state!=='plan'||!plan.node)return;plan.node=null;say('node_reset');mode='launch';recalc();};
+$('hGo').onclick=()=>{if(state!=='plan'||!sim)return;closeOv();voUnlock();voStop();state='count';countT0=performance.now();say('count');hint('T-minus 3… 2… 1…');hud();};
+let countT0=0;
+function startRun(){state='run';runT=0;burn=null;runRate=Math.max(0.02,sim.pts[sim.res.i][2]/12);VF.fly={soi:null,v:0,appr:false,be:false};say('liftoff');hud();}
 $('hInfo').onclick=()=>{if($('ov').dataset.v==='info'){closeOv();return;}showBrief();};
 $('hMenu').onclick=()=>{if($('ov').dataset.v==='menu'){closeOv();return;}showMenu();};
 function verCmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d;}return 0;}
 async function checkUpd(){const el=$('upd');if(!el)return;el.textContent='Sprawdzanie aktualizacji…';
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();if(!$('upd'))return;
-  if(verCmp(v.version,APPVER)>0){el.innerHTML='<b>DOSTĘPNA //</b> v'+esc(v.version)+(v.date?' · '+esc(v.date):'')+(v.notes?'<br>'+esc(v.notes):'')+'<button id="updBtn">AKTUALIZUJ DO v'+esc(v.version)+'</button>';
+  if(verCmp(v.version,APPVER)>0){el.innerHTML='<b>DOSTĘPNA //</b> v'+esc(v.version)+(v.date?' · '+esc(v.date):'')+(v.notes?'<br>'+esc(v.notes):'')+'<button id="updBtn">AKTUALIZUJ DO v'+esc(v.version)+'</button>';say('update');
    $('updBtn').onclick=async()=>{$('updBtn').textContent='AKTUALIZACJA…';try{await fetch(location.pathname,{cache:'reload'});await fetch('version.json',{cache:'reload'});}catch(e){}location.reload();};}
   else el.textContent='Masz najnowszą wersję.';}
  catch(e){if($('upd'))el.textContent='Nie udało się sprawdzić aktualizacji (brak sieci?).';}}
-function showMenu(){modal('<h2>&gt; SETTINGS_</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><p><b>UPDATE //</b> v'+APPVER+' · '+APPDATE+'</p><p id="upd" style="opacity:.85"></p><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join(''),'GLOSSARY',showGloss,'ZAMKNIJ',null,'menu');
- for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};checkUpd();}
+function showMenu(){modal('<h2>&gt; SETTINGS_</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><p><b>UPDATE //</b> v'+APPVER+' · '+APPDATE+'</p><p id="upd" style="opacity:.85"></p><button id="voBtn" class="alt">LEKTOR // '+(VO.on?'ON':'OFF')+'</button><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join(''),'GLOSSARY',showGloss,'ZAMKNIJ',null,'menu');
+ for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};checkUpd();
+ $('voBtn').onclick=()=>{VO.on=!VO.on;try{localStorage.setItem('sl_vo',VO.on?'1':'0');}catch(e){}if(!VO.on)voStop();$('voBtn').textContent='LEKTOR // '+(VO.on?'ON':'OFF');};}
 function showGloss(){modal('<h2>&gt; GLOSSARY_</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showMenu,'ZAMKNIJ',null,'gloss');}
 // --- modal
 function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';}
@@ -319,13 +325,13 @@ function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class
 function showBrief(){modal('<h2>&gt; '+esc(L.name.toUpperCase())+'_</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak + kalendarz = data startu. Przeciągnij od Ziemi do tyłu = kierunek i siła startu. DIRECTION / POWER = precyzyjna korekta (dioda ENGINE: start, MANOUVER: manewr). Dotknij trasy = manewr. MANOUVER RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
  'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info');}
 function finish(){const r=sim.res,u=used();
- if(r.k==='win'){const st=Math.min(hintUsed?2:3,u<=L.stars[1]?3:u<=L.stars[0]?2:1),f=FACTS[L.target];
+ if(r.k==='win'){const st=Math.min(hintUsed?2:3,u<=L.stars[1]?3:u<=L.stars[0]?2:1),f=FACTS[L.target];say('stars'+st);
   modal('<h2>&gt; MISSION COMPLETE_</h2><img class="photo" src="'+photoURL+'" alt="Zdjęcie planety"><div class="cap">Zdjęcie wykonane przez sondę '+MNAME()+' · '+plDate(dateOf(plan.t0+sim.pts[r.i][2]))+'</div><div class="stars">'+[0,1,2].map(i=>i<st?'<b style="animation-delay:'+(0.25+i*0.22)+'s">★</b>':'<b style="opacity:.25">★</b>').join('')+'</div><p>Zużyte Δv: '+u.toFixed(2)+' km/s · czas lotu: '+(sim.pts[r.i][2]*12).toFixed(0)+' mies.</p><div class="row">'+SCORE().replace(/<\/?p>/g,'')+'</div><div class="row"><b>'+f[0]+':</b> '+f[1]+'<br><br>'+f[2]+'</div><div class="row"><b>Naprawdę:</b> '+REAL[L.target]+'<br>Prawdziwa data startu: <b>'+plDate(new Date(Date.UTC(L.real[0],L.real[1]-1,L.real[2])))+'</b>, Twoja: '+plDate(dateOf(plan.t0))+'.</div>',
-   LI<LEVELS.length-1?'NASTĘPNA MISJA':'OD POCZĄTKU',()=>load((LI+1)%LEVELS.length),'POPRAW WYNIK',()=>{state='plan';hud();dirty=true;});return;}
+   LI<LEVELS.length-1?'NASTĘPNA MISJA':'OD POCZĄTKU',()=>{say('next');load((LI+1)%LEVELS.length);},'POPRAW WYNIK',()=>{state='plan';hud();dirty=true;});return;}
  const why={sun:'Sonda spadła na Słońce — za dużo prędkości wytracone w kierunku przeciwnym do ruchu Ziemi.',
   crash:'Rozbiłeś się o: '+(r.p&&r.p.n)+'. Przelot był za blisko.',out:'Sonda opuściła Układ Słoneczny. Za dużo prędkości.',
   time:'Zabrakło czasu misji.'}[r.k];
- modal('<h2>&gt; MISSION FAILED_</h2><p>'+why+'</p><p>Najbliżej celu: <b>'+sim.minD.toFixed(2)+' AU</b> (potrzeba &lt; '+L.winR+').</p><div class="row"><b>Pamiętaj:</b> planeta porusza się w trakcie lotu. Zmień datę startu, aby trafić w okno startowe.</div>','PLANUJ PONOWNIE',()=>{state='plan';runT=0;burn=null;hud();dirty=true;});}
+ modal('<h2>&gt; MISSION FAILED_</h2><p>'+why+'</p><p>Najbliżej celu: <b>'+sim.minD.toFixed(2)+' AU</b> (potrzeba &lt; '+L.winR+').</p><div class="row"><b>Pamiętaj:</b> planeta porusza się w trakcie lotu. Zmień datę startu, aby trafić w okno startowe.</div>','PLANUJ PONOWNIE',()=>{say('retry');state='plan';runT=0;burn=null;hud();dirty=true;});}
 // --- launch scene, probe, burn, photo
 const MNAME=()=>L.name.split('. ')[1].split(' — ')[0].toUpperCase();
 function drawProbe(){const ci=curIdx(),pts=sim.pts,p=pts[ci],q=pts[Math.min(ci+2,sim.res.i)],s=w2s(p[0],p[1]),s2=w2s(q[0],q[1]);
@@ -371,16 +377,51 @@ function makePhoto(){const c=document.createElement('canvas'),w=360,h=270;c.widt
  g.font="11px 'Share Tech Mono',monospace";g.fillStyle='rgba(255,255,255,.85)';const dt=dateOf(plan.t0+sim.pts[sim.res.i][2]);
  g.fillText(MNAME()+' · IMG '+String(1000+((seed>>8)%9000)).padStart(4,'0'),10,16);g.textAlign='right';g.fillText(PL[T].n.toUpperCase(),w-10,16);
  g.textAlign='left';g.fillText(dt.toISOString().slice(0,10)+' · Δ '+sim.minD.toFixed(3)+' AU · FILTER CLEAR',10,h-9);return c.toDataURL('image/jpeg',0.88);}
+// --- VOICE (Mission Control) — pliki voice/radio/<id>.mp3, patrz SLINGSHOOT_LEKTOR.md
+const VOEV={boot:['boot_1','boot_2'],brief_mars:['brief_mars'],brief_jupiter:['brief_jupiter'],brief_mercury:['brief_mercury'],brief_saturn:['brief_saturn'],
+ launch_set:['ls_1','ls_2'],intercept:['ic_1','ic_2'],fuel_orange:['fo_1','fo_2'],fuel_red:['fr_1','fr_2'],node_set:['ns_1','ns_2'],node_reset:['nr_1','nr_2'],
+ hint:['hint_1','hint_2'],count:['count'],liftoff:['lo_1','lo_2'],cruise:['cr_1','cr_2','cr_3'],burn_start:['bs_1','bs_2'],burn_end:['be_1','be_2'],
+ fb_jupiter:['fb_jupiter'],fb_venus:['fb_venus'],fb_mars:['fb_mars'],assist:['as_1','as_2'],brake:['br_1','br_2'],approach:['ap_1','ap_2'],success:['ok_1','ok_2'],
+ stars3:['s3_1','s3_2'],stars2:['s2_1','s2_2'],stars1:['s1_1','s1_2'],fail_crash:['fc_1','fc_2'],fail_sun:['fs_1','fs_2'],fail_miss:['fm_1','fm_2'],fail_out:['fx_1','fx_2'],
+ retry:['rt_1','rt_2'],next:['nx_1','nx_2'],update:['up_1']};
+const VOP={boot:3,brief_mars:5,brief_jupiter:5,brief_mercury:5,brief_saturn:5,launch_set:4,intercept:5,fuel_orange:5,fuel_red:6,node_set:4,node_reset:4,hint:6,
+ count:9,liftoff:9,cruise:2,burn_start:8,burn_end:7,fb_jupiter:6,fb_venus:6,fb_mars:6,assist:7,brake:6,approach:7,success:10,stars3:8,stars2:8,stars1:8,
+ fail_crash:10,fail_sun:10,fail_miss:10,fail_out:10,retry:5,next:6,update:4};
+const VO={ctx:null,buf:{},cur:null,q:[],last:{},on:true,booted:false,t:0};
+try{VO.on=localStorage.getItem('sl_vo')!=='0';}catch(e){}
+function voUnlock(){if(!VO.ctx){try{VO.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  setTimeout(()=>{for(const ids of Object.values(VOEV))for(const id of ids)voLoad(id).catch(()=>{});},300);}
+ if(VO.ctx.state==='suspended')VO.ctx.resume();
+ if(!VO.booted){VO.booted=true;say('boot');say('brief_'+L.target);}}
+addEventListener('pointerdown',voUnlock,{capture:true});
+function voLoad(id){if(!VO.buf[id])VO.buf[id]=fetch('voice/radio/'+id+'.mp3?v='+APPVER).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>VO.ctx.decodeAudioData(a,ok,no)));return VO.buf[id];}
+function say(ev){if(!VO.on||!VO.ctx||!VOEV[ev])return;VO.t=performance.now();const p=VOP[ev]||5,L2=VOEV[ev];let id=L2[Math.floor(Math.random()*L2.length)];
+ if(L2.length>1&&id===VO.last[ev])id=L2[(L2.indexOf(id)+1)%L2.length];VO.last[ev]=id;
+ if(VO.cur){if(p>VO.cur.p){try{VO.cur.src&&VO.cur.src.stop();}catch(e){}VO.cur=null;VO.q=VO.q.filter(x=>x.p>=p);}
+  else{VO.q.push({id,p});VO.q.sort((a,b)=>b.p-a.p);if(VO.q.length>2)VO.q.length=2;return;}}
+ voPlay({id,p});}
+function voPlay(it){const cur=VO.cur=Object.assign({},it);voLoad(it.id).then(b=>{if(VO.cur!==cur)return;const s=VO.ctx.createBufferSource();s.buffer=b;s.connect(VO.ctx.destination);
+  s.onended=()=>{if(VO.cur===cur){VO.cur=null;const n=VO.q.shift();if(n)voPlay(n);}};cur.src=s;s.start();}).catch(()=>{if(VO.cur===cur){VO.cur=null;const n=VO.q.shift();if(n)voPlay(n);}});}
+function voStop(){VO.q=[];if(VO.cur){try{VO.cur.src&&VO.cur.src.stop();}catch(e){}VO.cur=null;}}
+const VF={ls:false,ic:false,icT:0,zone:0,fly:null};
 // --- loop
 let last=performance.now();
+function voFly(ci,now){const F=VF.fly,pts=sim.pts,p=pts[ci],q=pts[Math.max(0,ci-1)],v=Math.hypot(p[0]-q[0],p[1]-q[1])/Math.max(1e-6,p[2]-q[2]),ta=plan.t0+p[2];
+ let inside=null;for(const k of L.grav){if(k===L.target)continue;const P=PL[k],o=ppos(P,ta);if(Math.hypot(p[0]-o[0],p[1]-o[1])<P.soi){inside=k;break;}}
+ if(inside&&F.soi!==inside){F.soi=inside;F.v=v;if(VOEV['fb_'+inside])say('fb_'+inside);}
+ else if(!inside&&F.soi){const dv=v-F.v;F.soi=null;if(Math.abs(dv)*KMS>0.8)say(dv>0?'assist':'brake');}
+ const T=PL[L.target],o=ppos(T,ta);if(!F.appr&&Math.hypot(p[0]-o[0],p[1]-o[1])<L.winR*2.5){F.appr=true;say('approach');}
+ if(now-VO.t>6500&&!VO.cur)say('cruise');}
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(need&&state==='plan'){need=false;recalc();}
- if(state==='run'){dirty=true;let r=runRate*spd;const p=sim.pts[curIdx()];
+ if(state==='count'&&now-countT0>3650)startRun();
+ if(state==='run'){dirty=true;let r=runRate*spd;const ci0=curIdx(),p=sim.pts[ci0];voFly(ci0,now);
   for(const k of L.grav){const P=PL[k],q=ppos(P,plan.t0+runT);if(Math.hypot(p[0]-q[0],p[1]-q[1])<P.soi*0.8){r*=0.3;break;}}
-  if(plan.node&&!burn&&runT>=plan.node.t&&sim.nodeF){burn={t0:now};}
+  if(plan.node&&!burn&&runT>=plan.node.t&&sim.nodeF){burn={t0:now};say('burn_start');}
+  if(burn&&!VF.fly.be&&now-burn.t0>1700){VF.fly.be=true;say('burn_end');}
   if(burn&&now-burn.t0<1800)r*=0.03;
   runT+=dt*r;const Tend=sim.pts[sim.res.i][2];
-  if(runT>=Tend){runT=Tend;state='end';endT0=now;if(sim.res.k==='win')photoURL=makePhoto();}}
+  if(runT>=Tend){runT=Tend;state='end';endT0=now;if(sim.res.k==='win')photoURL=makePhoto();voStop();say({win:'success',crash:'fail_crash',sun:'fail_sun',out:'fail_out',time:'fail_miss'}[sim.res.k]||'fail_miss');}}
  if(state==='end'){dirty=true;if(now-endT0>(sim.res.k==='win'?2000:1400)){state='done';draw();hud();telem();finish();}}
  if(e1T&&now>e1T){e1T=0;e1msg='';e1();}
  if(state==='run'||state==='end'){if(!loop.t||now-loop.t>120){loop.t=now;telem();}}

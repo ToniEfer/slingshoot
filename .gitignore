@@ -2,3 +2,7 @@
 ~ai-*.tmp
 *_edit.ai
 node_modules/
+voice/raw/
+voice/clean/
+voice/samples/
+voice/demo_radio.mp3

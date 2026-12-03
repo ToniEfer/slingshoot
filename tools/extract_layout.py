@@ -3,7 +3,7 @@
 import pymupdf as fitz, math, json
 from PIL import Image, ImageChops
 Z=3;SRC='SLING_layout.ai';NEEDLE='q 1 0 0 1 262.5505 774.5122 cm'
-MARKS=[(164.45,708.45,173.29,717.29),(260.19,708.45,269.04,717.29),(341.35,791.24,349.85,793.02)]
+MARKS=[(164.45,698.44,173.29,707.29),(260.19,698.44,269.04,707.29),(341.35,791.24,349.85,793.02)]
 TEXT=[(232,108,300,124),(305,829,383,863)]
 def open_clean(clipout=None):
     d=fitz.open(SRC)

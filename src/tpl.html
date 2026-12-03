@@ -11,7 +11,7 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 .bimg{position:absolute;left:0;width:412px;pointer-events:none;display:block}#bTop{top:0;height:389px}#bMid{top:389px;height:2px}#bBot{top:391px;height:500px}
 #lower{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}#lower .hit,#lower #track{pointer-events:auto}
 .abs{position:absolute}
-#c,#ov{position:absolute;left:23.667px;top:148.333px;width:364.667px;height:475px;-webkit-mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% calc(100% - 473px) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat;mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% calc(100% - 473px) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat}
+#c,#ov{position:absolute;left:23.667px;top:148.333px;width:364.667px;height:475px;-webkit-mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% max(0px,calc(100% - 473px)) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat;mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% max(0px,calc(100% - 473px)) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat}
 #c{background:#05070d}
 #blink{position:absolute;left:15.333px;top:140px;width:381.667px;height:210.333px;pointer-events:none}
 #ov{background:rgba(2,9,5,.93);color:#50ff00;font:600 11px/1.45 Dosis,sans-serif;padding:26px 26px 22px;flex-direction:column;text-shadow:0 0 4px rgba(80,255,0,.45)}
@@ -63,23 +63,25 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 <img id="ledG" class="led" src="img/led_g.png" alt="" style="left:258.00px;top:88.00px">
 <div id="lower">
 <div id="e2" class="abs term"></div>
-<img id="ledM" class="led" src="img/led_o.png" alt="" style="left:172.64px;top:652.00px">
-<img id="ledE" class="led" src="img/led_g.png" alt="" style="left:261.25px;top:652.00px">
-<img id="ledR" class="led" src="img/led_o.png" alt="" style="left:54.75px;top:773.28px">
-<div id="mkD" class="mark" style="left:158.38px;top:702px"><i style="left:10.1px;top:-1.3px;width:10px;height:2.6px"></i></div>
-<div id="mkP" class="mark" style="left:254.12px;top:702px"><i style="left:10.1px;top:-1.3px;width:10px;height:2.6px"></i></div>
+<img id="ledM" class="led" src="img/led_o.png" alt="" style="left:77.94px;top:695.99px">
+<img id="ledE" class="led" src="img/led_g.png" alt="" style="left:77.94px;top:677.99px">
+<img id="ledR" class="led" src="img/led_o.png" alt="" style="left:56px;top:780.24px">
+<div id="mkD" class="mark" style="left:158.38px;top:696px"><i style="left:10.1px;top:-1.3px;width:10px;height:2.6px"></i></div>
+<div id="mkP" class="mark" style="left:254.12px;top:696px"><i style="left:10.1px;top:-1.3px;width:10px;height:2.6px"></i></div>
 <div id="mkS" class="mark" style="left:339.5px;top:792.13px"><i style="left:1.9px;top:-.84px;width:8.4px;height:1.68px"></i></div>
 <img id="cal" class="abs" src="img/cal.png" alt="">
 <div id="calWin" class="abs"><div class="drum" style="left:5px;width:27.5px"><div id="dD"></div></div><div class="drum" style="left:31px;width:24.1px"><div id="dM"></div></div><div class="drum" style="left:55.6px;width:31.9px"><div id="dY"></div></div></div>
 <div id="optTick" class="abs"></div>
 <img id="thumb" class="abs" src="img/thumb.png" alt="">
 <div id="track" class="abs"></div>
-<div id="hKD" class="hit" style="left:118.4px;top:662px;width:80px;height:80px" title="DIRECTION"></div>
-<div id="hKP" class="hit" style="left:214.1px;top:662px;width:80px;height:80px" title="POWER"></div>
+<div id="hKD" class="hit" style="left:118.4px;top:656px;width:80px;height:80px" title="DIRECTION"></div>
+<div id="hKP" class="hit" style="left:214.1px;top:656px;width:80px;height:80px" title="POWER"></div>
 <div id="hS" class="hit" style="left:319.5px;top:772px;width:40px;height:40px" title="SPEED"></div>
 <img id="startOn" class="abs" src="img/start_on.png" alt="">
 <div id="hGo" class="hit" style="left:318px;top:688px;width:64px;height:64px" title="START"></div>
-<div id="hR" class="hit" style="left:44px;top:762px;width:38px;height:38px;border-radius:6px" title="MANEUVER RESET"></div>
+<div id="hEng" class="hit" style="left:33px;top:676px;width:62px;height:19px;border-radius:4px" title="ENGINE"></div>
+<div id="hMan" class="hit" style="left:33px;top:694px;width:62px;height:19px;border-radius:4px" title="MANEUVER"></div>
+<div id="hR" class="hit" style="left:45px;top:769px;width:38px;height:38px;border-radius:6px" title="MANEUVER RESET"></div>
 </div>
 <div id="hMenu" class="hit" style="left:348px;top:18px;width:36px;height:36px" title="USTAWIENIA"></div>
 <div id="hInfo" class="hit" style="left:348px;top:48px;width:36px;height:36px" title="MISSION DETAILS"></div>
@@ -116,20 +118,22 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
  ['Prawa Keplera','1) Planety krążą po elipsach, Słońce jest w jednym z ognisk. 2) Planeta szybciej porusza się blisko Słońca (zakreśla równe pola w równych czasach). 3) Kwadrat okresu obiegu jest proporcjonalny do sześcianu wielkiej półosi orbity.'],
  ['Uproszczenia prototypu','Orbity planet są prawdziwymi elipsami (elementy orbit z epoki J2000, położenia z równania Keplera), ale wszystkie leżą w jednej płaszczyźnie — pominięto ich nachylenie. Grawitacja planet jest wzmocniona (proca widoczna w skali ekranu), odległości na ekranie ściśnięte. Fizyka lotu liczona jest w prawdziwych AU i latach.']];
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
-let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,knob={D:46,P:46},photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
+let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,knob={launch:{D:46,P:46},node:{D:46,P:46}},VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.10.0',APPDATE='03.12.2026';
-function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<0){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
+let SC=1,EX=0;const APP=$('app'),APPVER='0.11.0',APPDATE='03.12.2026';
+function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/(891-160);EX=-160;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
- $('bMid').style.height=(2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ov').style.height=(475+EX)+'px';
+ $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ov').style.height=(475+EX)+'px';
  DPR=Math.min(devicePixelRatio||1,3);W=364.667;H=475+EX;const k=SC*DPR;cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0);
- CX=W/2;CY=H/2;R=Math.min(W,H)*0.46;dirty=true;}
+ CX=W/2;CY=H/2;R=Math.min(W/2*0.95,H*0.46);clampView();dirty=true;}
 function P(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];}
 addEventListener('resize',resize);
 for(let i=0;i<220;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2,Math.random()*.6+.2]);
 // mapping world->screen (radial compression)
 function D(r){return R*Math.pow(r/L.rmax,L.p);}
-function w2s(x,y){const r=Math.hypot(x,y);if(r<1e-9)return[CX,CY];const k=D(r)/r;return[CX+x*k,CY-y*k];}
+function w2s(x,y){const r=Math.hypot(x,y);if(r<1e-9)return[CX+OX,CY+OY];const k=D(r)/r*VZ;return[CX+OX+x*k,CY+OY-y*k];}
+function clampView(){VZ=Math.max(1,Math.min(8,VZ));const mx=R*VZ*0.95;OX=Math.max(-mx,Math.min(mx,OX));OY=Math.max(-mx,Math.min(mx,OY));if(VZ===1&&Math.abs(OX)<2&&Math.abs(OY)<2)OX=OY=0;}
+function zoomAt(mx,my,z){const v=[(mx-CX-OX)/VZ,(my-CY-OY)/VZ];VZ=Math.max(1,Math.min(8,z));OX=mx-CX-v[0]*VZ;OY=my-CY-v[1]*VZ;clampView();dirty=true;}
 function s2wDir(wx,wy,sx,sy){// screen vector at world pt -> world direction (unit) * |s|
  const r=Math.hypot(wx,wy),ur=[wx/r,wy/r],ut=[-wy/r,wx/r],v=[sx,-sy];
  const cr=(v[0]*ur[0]+v[1]*ur[1])/L.p,ct=v[0]*ut[0]+v[1]*ut[1];
@@ -137,7 +141,7 @@ function s2wDir(wx,wy,sx,sy){// screen vector at world pt -> world direction (un
 const lmag=()=>Math.hypot(plan.launch.pro,plan.launch.rad),nmag=()=>plan.node?Math.hypot(plan.node.pro,plan.node.rad):0;
 function used(){return lmag()+nmag();}
 function load(i){LI=i;L=LEVELS[i];opt=null;hintUsed=false;mode='launch';EPOCH=L.ep;L.orb=L.show.map(k=>[PL[k],orbitPts(PL[k],240)]);plan={t0:0,launch:{pro:0,rad:0},node:null};state='plan';runT=0;if(typeof VF!=='undefined'){VF.ls=false;VF.ic=false;VF.zone=0;if(VO.booted){voStop();say('brief_'+L.target);}}
- buildDrums();resize();recalc();showBrief();}
+ VZ=1;OX=OY=0;buildDrums();resize();recalc();showBrief();}
 function recalc(){if(lmag()<0.05){sim=null;}else sim=simulate(L,plan);dirty=true;hud();voPlan();}
 function voPlan(){if(typeof VF==='undefined'||state!=='plan')return;const set=lmag()>=0.05;if(set&&!VF.ls){VF.ls=true;say('launch_set');}
  const hit=!!(sim&&sim.res.k==='win'&&visEnd()>=sim.res.i),now=performance.now();if(hit&&!VF.ic&&now-VF.icT>4000){VF.icT=now;say('intercept');}VF.ic=hit;
@@ -158,7 +162,7 @@ function hud(){const b=L.budget,u=used(),set=lmag()>=0.05,f=Math.min(1,u/b);
  const gl=$('ledG');gl.classList.toggle('on',set);const gs='img/led_'+(f<0.774?'g':f<0.886?'o':'r')+'.png';if(gl.getAttribute('src')!==gs)gl.setAttribute('src',gs);
  const nodeMode=mode==='node'&&!!plan.node;$('ledE').classList.toggle('on',set&&!nodeMode);$('ledM').classList.toggle('on',set&&nodeMode);$('ledR').classList.toggle('on',!!plan.node);
  for(const id of ['mkD','mkP','mkS'])$(id).classList.toggle('on',set);$('startOn').classList.toggle('on',state!=='plan');
- $('mkD').style.transform='rotate('+knob.D+'deg)';$('mkP').style.transform='rotate('+knob.P+'deg)';$('mkS').style.transform='rotate('+({1:-37,2:0,4:37}[spd])+'deg)';
+ const kn=knob[nodeMode?'node':'launch'];$('mkD').style.transform='rotate('+kn.D+'deg)';$('mkP').style.transform='rotate('+kn.P+'deg)';$('mkS').style.transform='rotate('+({1:-37,2:0,4:37}[spd])+'deg)';
  const d=dateOf(plan.t0);$('dD').style.transform='translateY('+(6.9-(d.getUTCDate()-1)*11)+'px)';$('dM').style.transform='translateY('+(6.9-d.getUTCMonth()*11)+'px)';$('dY').style.transform='translateY('+(6.9-(d.getUTCFullYear()-L.y0)*11)+'px)';
  const x=24.4+plan.t0*365.25/L.days*265;$('thumb').style.left=(x-11.83)+'px';
  const ot=$('optTick');if(opt){ot.style.display='block';ot.style.left=(24.4+opt.d/L.days*265-1)+'px';}else ot.style.display='none';
@@ -185,7 +189,7 @@ function draw(){ctx.clearRect(0,0,W,H);
   if(p.e>0.04){const pe=w2s(o[0][0],o[0][1]),ap=w2s(o[120][0],o[120][1]);ctx.fillStyle='#3a4a70';circle(pe[0],pe[1],2.5,1);circle(ap[0],ap[1],2.5,1);
    ctx.font='9px system-ui';ctx.fillText('P',pe[0]+4,pe[1]-3);ctx.fillText('A',ap[0]+4,ap[1]-3);}}
  // sun
- const g=ctx.createRadialGradient(CX,CY,0,CX,CY,22);g.addColorStop(0,'#fff6c8');g.addColorStop(.35,'#ffcc4d');g.addColorStop(1,'#ff990000');ctx.fillStyle=g;circle(CX,CY,22,1);
+ const SX=CX+OX,SY=CY+OY,g=ctx.createRadialGradient(SX,SY,0,SX,SY,22);g.addColorStop(0,'#fff6c8');g.addColorStop(.35,'#ffcc4d');g.addColorStop(1,'#ff990000');ctx.fillStyle=g;circle(SX,SY,22,1);
  // target zone
  const T=PL[L.target],tp=ppos(T,tNow);ctx.strokeStyle='#4fd1c588';ctx.setLineDash([4,4]);worldRing(tp[0],tp[1],L.winR);ctx.setLineDash([]);
  if(opt&&state==='plan'){const pts=opt.sim.pts,ri=opt.sim.res.i;ctx.strokeStyle='#ffd76acc';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();
@@ -258,23 +262,32 @@ function nodePt(){const pts=sim.pts;for(let i=0;i<pts.length;i++)if(pts[i][2]>=p
 function curIdx(){const pts=sim.pts;let lo=0,hi=sim.res.i;while(lo<hi){const m=(lo+hi+1)>>1;if(pts[m][2]<=runT)lo=m;else hi=m-1;}return lo;}
 // --- input
 function pathHit(pts,ve,x,y,from){let bi=-1,bd=22;for(let i=from;i<=ve;i+=2){const q=w2s(pts[i][0],pts[i][1]),d=Math.hypot(x-q[0],y-q[1]);if(d<bd){bd=d;bi=i;}}return bi;}
-cv.addEventListener('pointerdown',ev=>{if(state!=='plan')return;const [x,y]=P(ev),LH=launchH(),NH=nodeH();
+const PT=new Map();let pinch=null,lastTap=0;
+function pinchStart(){const a=[...PT.values()];const m=[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2];pinch={d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1,z:VZ,m};}
+cv.addEventListener('pointerdown',ev=>{PT.set(ev.pointerId,P(ev));try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+ if(PT.size===2){drag=null;pinchStart();return;}if(PT.size>2)return;
+ if(state!=='plan'){drag={k:'pan',p:P(ev)};return;}const [x,y]=P(ev),LH=launchH(),NH=nodeH();
  if(NH&&nmag()>0&&Math.hypot(x-NH.h[0],y-NH.h[1])<26){mode='node';drag={k:'tip',ox:NH.h[0]-x,oy:NH.h[1]-y};hud();return;}
  if(NH&&Math.hypot(x-NH.s[0],y-NH.s[1])<22){mode='node';hud();if(nmag()>0){startSlide();}else drag={k:'tip',ox:NH.s[0]-x,oy:NH.s[1]-y};return;}
- if(lmag()>=0.05&&Math.hypot(x-LH.h[0],y-LH.h[1])<26){mode='launch';drag={k:'aim',ox:LH.h[0]-x,oy:LH.h[1]-y};return;}
- if(Math.hypot(x-LH.es[0],y-LH.es[1])<36){mode='launch';drag={k:'aim',ox:LH.h[0]-x,oy:LH.h[1]-y};return;}
+ if(lmag()>=0.05&&Math.hypot(x-LH.h[0],y-LH.h[1])<26){mode='launch';drag={k:'aim',ox:LH.h[0]-x,oy:LH.h[1]-y};hud();return;}
+ if(Math.hypot(x-LH.es[0],y-LH.es[1])<36){mode='launch';drag={k:'aim',ox:LH.h[0]-x,oy:LH.h[1]-y};hud();return;}
  if(sim){const bi=pathHit(sim.pts,visEnd(),x,y,10);if(bi>0){
   mode='node';if(plan.node){plan.node.t=sim.pts[bi][2];recalc();startSlide();}
-  else{plan.node={t:sim.pts[bi][2],pro:0,rad:0};say('node_set');hint('Przeciągnij od pomarańczowego punktu, by ustawić impuls');recalc();const N=nodeH();drag={k:'tip',ox:N?N.s[0]-x:0,oy:N?N.s[1]-y:0};}}}
+  else{plan.node={t:sim.pts[bi][2],pro:0,rad:0};say('node_set');hint('Przeciągnij od pomarańczowego punktu, by ustawić impuls');recalc();const N=nodeH();drag={k:'tip',ox:N?N.s[0]-x:0,oy:N?N.s[1]-y:0};}return;}}
+ const now=performance.now();if(now-lastTap<320){lastTap=0;VZ=1;OX=OY=0;dirty=true;return;}lastTap=now;drag={k:'pan',p:[x,y]};
 });
+cv.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=P(e);zoomAt(x,y,VZ*Math.exp(-e.deltaY*0.0015));},{passive:false});
 function startSlide(){const base=simulate(L,{t0:plan.t0,launch:plan.launch,node:null}),save=plan.node;drag={k:'slide',base:base.pts,ve:Math.min(base.pts.length-1,visEnd()+400)};}
-addEventListener('pointermove',ev=>{if(!drag)return;if(drag.k==='knob'||drag.k==='date'){panelMove(ev);return;}const [x,y]=P(ev);
+addEventListener('pointermove',ev=>{if(PT.has(ev.pointerId)){PT.set(ev.pointerId,P(ev));if(pinch&&PT.size===2){const a=[...PT.values()],m=[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+  OX+=m[0]-pinch.m[0];OY+=m[1]-pinch.m[1];pinch.m=m;zoomAt(m[0],m[1],pinch.z*d/pinch.d);return;}}
+ if(!drag)return;if(drag.k==='pan'){const p=P(ev);OX+=p[0]-drag.p[0];OY+=p[1]-drag.p[1];drag.p=p;clampView();dirty=true;return;}if(drag.k==='knob'||drag.k==='date'){panelMove(ev);return;}const [x,y]=P(ev);
  if(drag.k==='aim'){const LH=launchH(),hx=x+drag.ox,hy=y+drag.oy;setBurn(plan.launch,LH.F,LH.es[0]-hx,LH.es[1]-hy,LAUNCHK(),L.budget-nmag());}
  else if(drag.k==='tip'){const F=nodeF();if(!F)return;const s=w2s(F[0],F[1]),free=Math.max(0,L.budget-lmag());
   if(setBurn(plan.node,F,x+drag.ox-s[0],y+drag.oy-s[1],NODEK,free)){const hm=free<0.1?'Brak Δv na manewr — start zużył cały budżet. Przeciągnij od Ziemi słabiej.':'Limit: zostało tylko '+fmt(free)+' km/s na manewr';if(e1msg!==hm)hint(hm);}}
  else if(drag.k==='slide'){const bi=pathHit(drag.base,drag.ve,x,y,10);if(bi>0)plan.node.t=drag.base[bi][2];}
  need=true;});
-addEventListener('pointerup',()=>{drag=null;dirty=true;});
+function ptEnd(ev){PT.delete(ev.pointerId);if(PT.size<2)pinch=null;drag=null;dirty=true;}
+addEventListener('pointerup',ptEnd);addEventListener('pointercancel',ptEnd);
 cv.addEventListener('mousemove',ev=>{if(drag||state!=='plan'){cv.style.cursor=drag?'grabbing':'default';return;}const [x,y]=P(ev),LH=launchH(),NH=nodeH();let c='default';
  const near=(p,r)=>Math.hypot(x-p[0],y-p[1])<r;
  if(near(LH.es,44)||(lmag()>=0.05&&near(LH.h,26))||(NH&&(near(NH.s,22)||near(NH.h,26))))c='grab';
@@ -289,9 +302,9 @@ function hintPanel(){if(state!=='plan')return;if(opt){opt=null;hud();dirty=true;
 // panel: knobs, date slider, speed, reset, start, menu
 function panelDown(ev,k){ev.preventDefault();ev.stopPropagation();if(k==='date'){if(state!=='plan')return;drag={k:'date'};panelMove(ev);return;}
  if(state!=='plan'||lmag()<0.05){hint(lmag()<0.05?'najpierw ustaw start na ekranie':'');return;}
- const c=k==='D'?[158.38,702+EX]:[254.12,702+EX],p=appPt(ev);drag={k:'knob',which:k,c,a:Math.atan2(p[1]-c[1],p[0]-c[0])};}
+ const c=k==='D'?[158.38,696+EX]:[254.12,696+EX],p=appPt(ev);drag={k:'knob',which:k,c,a:Math.atan2(p[1]-c[1],p[0]-c[0])};}
 function appPt(ev){const r=APP.getBoundingClientRect();return[(ev.clientX-r.left)/SC,(ev.clientY-r.top)/SC];}
-function knobTurn(k,da){knob[k]+=da;const tgt=(mode==='node'&&plan.node)?plan.node:plan.launch,isN=tgt===plan.node;
+function knobTurn(k,da){const tgt=(mode==='node'&&plan.node)?plan.node:plan.launch,isN=tgt===plan.node;knob[isN?'node':'launch'][k]+=da;
  let m=Math.hypot(tgt.pro,tgt.rad),h=m>0?Math.atan2(tgt.rad,tgt.pro):0;
  if(k==='D')h+=da*0.25*Math.PI/180;else{m=Math.max(0,m-da*0.004);const max=isN?L.budget-lmag():L.budget-nmag();if(m>max){m=max;hint(isN?'brak Δv na manewr':'limit paliwa');}}
  if(!isN&&m<0.05)m=0.05;tgt.pro=m*Math.cos(h);tgt.rad=m*Math.sin(h);need=true;hud();}
@@ -301,6 +314,8 @@ function panelMove(ev){const p=appPt(ev);
 $('hKD').addEventListener('pointerdown',e=>panelDown(e,'D'));$('hKP').addEventListener('pointerdown',e=>panelDown(e,'P'));$('track').addEventListener('pointerdown',e=>panelDown(e,'date'));
 for(const [id,k] of [['hKD','D'],['hKP','P']])$(id).addEventListener('wheel',e=>{e.preventDefault();if(state==='plan'&&lmag()>=0.05)knobTurn(k,e.deltaY>0?3:-3);},{passive:false});
 $('hS').onclick=()=>{if(lmag()<0.05)return;spd=spd===1?2:spd===2?4:1;hud();};
+$('hEng').onclick=()=>{if(state!=='plan')return;mode='launch';if(lmag()<0.05)hint('najpierw ustaw start na ekranie');hud();dirty=true;};
+$('hMan').onclick=()=>{if(state!=='plan')return;if(!plan.node){hint(lmag()<0.05?'najpierw ustaw start na ekranie':'dotknij niebieskiej trasy, by dodać manewr');return;}mode='node';hud();dirty=true;};
 $('hR').onclick=()=>{if(state!=='plan'||!plan.node)return;plan.node=null;say('node_reset');mode='launch';recalc();};
 $('hGo').onclick=()=>{if(state!=='plan'||!sim)return;closeOv();voUnlock();voStop();state='count';countT0=performance.now();say('count');hint('T-minus 3… 2… 1…');hud();};
 let countT0=0;
@@ -322,7 +337,7 @@ function showGloss(){modal('<h2>&gt; GLOSSARY_</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0
 function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';}
 function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';
  $('mb').onclick=()=>{closeOv();fn&&fn();};if(btn2)$('mb2').onclick=()=>{closeOv();fn2&&fn2();};}
-function showBrief(){modal('<h2>&gt; '+esc(L.name.toUpperCase())+'_</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak + kalendarz = data startu. Przeciągnij od Ziemi do tyłu = kierunek i siła startu. DIRECTION / POWER = precyzyjna korekta (dioda ENGINE: start, MANOUVER: manewr). Dotknij trasy = manewr. MANOUVER RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
+function showBrief(){modal('<h2>&gt; '+esc(L.name.toUpperCase())+'_</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak + kalendarz = data startu. Przeciągnij od Ziemi do tyłu = kierunek i siła startu. DIRECTION / POWER = precyzyjna korekta. Co korygują, wybierasz przyciskiem ENGINE (start) / MANEUVER (manewr) albo dotykając punktu startu lub manewru na ekranie. Dotknij trasy = manewr. MANEUVER RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Widok //</b> dwa palce = powiększenie i przesuwanie, przeciągnięcie pustego miejsca = przesuwanie, podwójne dotknięcie = cały układ.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
  'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info');}
 function finish(){const r=sim.res,u=used();
  if(r.k==='win'){const st=Math.min(hintUsed?2:3,u<=L.stars[1]?3:u<=L.stars[0]?2:1),f=FACTS[L.target];say('stars'+st);

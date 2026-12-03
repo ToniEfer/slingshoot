@@ -65,3 +65,8 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Zdarzenia, priorytety, warianty: `SLINGSHOOT_LEKTOR.md` i `VOEV`/`VOP` w `src/tpl.html`. Kolejka maks. 2, wyższy priorytet przerywa niższy, warianty losowane bez powtórzeń.
 - ROCKET LAUNCH: „T-minus three… two… one…” (3,65 s, panel zablokowany) → start lotu → „Liftoff!”.
 - Ustawienia: LEKTOR // ON/OFF (zapamiętywane w przeglądarce). Dźwięk startuje po pierwszym dotknięciu ekranu (wymóg przeglądarek).
+
+## v0.11 — tryby korekty, zoom
+- Nowy layout pokręteł: przyciski ENGINE / MANEUVER (warstwa korekta) wybierają, co korygują pokrętła; to samo robi dotknięcie punktu startu albo manewru na ekranie. Każdy tryb pamięta własne położenie pokręteł.
+- Skalowanie zawsze do szerokości telefonu (tło na cały ekran, także przy pasku adresu Chrome); ekran gry zwęża się lub wydłuża w pionie.
+- Mapa: dwa palce = powiększenie (1–8×) i przesuwanie, przeciągnięcie pustego miejsca = przesuwanie, podwójne dotknięcie = cały układ, kółko myszy = zoom.

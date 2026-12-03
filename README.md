@@ -1,4 +1,4 @@
-# SLINGSHOOT (nazwa robocza, wcześniej PROCA) · v0.8.0
+# SLINGSHOOT (nazwa robocza, wcześniej PROCA) · v0.9.0
 
 Logiczna gra mobilna o Układzie Słonecznym: planowanie trasy sondy z asystą grawitacyjną. Element edukacyjny.
 Kandydaci na nazwę (wolne wg wyszukiwania): **Deltavia** (rekomendacja), Orbitwise, Gravitour, Slingwell, Wellshot.
@@ -12,7 +12,7 @@ Prototyp: https://claude.ai/artifact/Mtm6w9VANLsuv42BCwJjSJ · lokalnie `index.h
 - `archive/v0.6/` — poprzednia wersja (layout bez panelu).
 - `src/tpl.html` — UI, rysowanie, sterowanie, efekty. `/*PHYS*/` = miejsce na fizykę.
 - `src/phys.js` — orbity (Kepler, elementy J2000), symulacja lotu (RK4, adaptacyjny krok), definicje misji.
-- `tools/build.js` — `node tools/build.js` → `index.html`.
+- `tools/build.js` — `node tools/build.js` → `index.html` + `version.json` (wersja z `APPVER` w `src/tpl.html`).
 - `tools/solve.js` — `node tools/solve.js <nr misji 0–3>` → najtańszy start (weryfikacja przechodzenia poziomów).
 
 ## Mechanika
@@ -50,3 +50,11 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Kolejne misje: Cassini (VVEJGA), New Horizons, Juno, Rosetta, JWST (L2); cele dodatkowe (zdjęcie księżyca).
 - Misja dnia, kolekcja zdjęć/atlas, ulepszenia sondy.
 - Dźwięk (odliczanie, silnik), haptyka.
+
+## v0.9 — pełny ekran i aktualizacje
+- Layout skaluje się do szerokości ekranu; nadmiar wysokości wydłuża ekran główny (pas 389–391 pt tła i maski rozciągany w pionie; dolny panel przesuwany). Ekrany szersze niż proporcja projektu: skala do wysokości, wyśrodkowanie.
+- ROCKET LAUNCH świeci na czerwono (warstwa LED_ON) od startu misji do powrotu do planowania.
+- Ekran główny: tekst w przewijanym oknie, przyciski przypięte na dole obok siebie.
+- Ustawienia → UPDATE: gra pobiera `version.json`; gdy wersja jest nowsza, pokazuje przycisk AKTUALIZUJ (przeładowanie z pominięciem cache).
+- Wydanie nowej wersji: zmień `APPVER`/`APPDATE` w `src/tpl.html`, opis w `version.json` → `notes`, uruchom `node tools/build.js`, wyślij do repozytorium.
+- Grafiki mają w `index.html` dopisek `?v=wersja`, żeby po aktualizacji nie brały starych z cache.

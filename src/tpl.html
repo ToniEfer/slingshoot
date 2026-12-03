@@ -8,13 +8,15 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #app{position:absolute;left:0;top:0;width:412px;height:891px;transform-origin:0 0;font-family:Dosis,system-ui,sans-serif}
-#base{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}
+.bimg{position:absolute;left:0;width:412px;pointer-events:none;display:block}#bTop{top:0;height:389px}#bMid{top:389px;height:2px}#bBot{top:391px;height:500px}
+#lower{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}#lower .hit,#lower #track{pointer-events:auto}
 .abs{position:absolute}
-#c,#ov{position:absolute;left:23.667px;top:148.333px;width:364.667px;height:475px;-webkit-mask:url(img/screenmask.png) 0 0/100% 100% no-repeat;mask:url(img/screenmask.png) 0 0/100% 100% no-repeat}
+#c,#ov{position:absolute;left:23.667px;top:148.333px;width:364.667px;height:475px;-webkit-mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% calc(100% - 473px) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat;mask:url(img/mask_top.png) 0 0/100% 240.667px no-repeat,url(img/mask_mid.png) 0 240.667px/100% calc(100% - 473px) no-repeat,url(img/mask_bot.png) 0 100%/100% 232.333px no-repeat}
 #c{background:#05070d}
 #blink{position:absolute;left:15.333px;top:140px;width:381.667px;height:210.333px;pointer-events:none}
-#ov{scrollbar-width:thin;scrollbar-color:#50ff00 #000;background:rgba(2,9,5,.93);color:#50ff00;font:600 11px/1.45 Dosis,sans-serif;padding:26px 30px 22px;overflow:auto;text-shadow:0 0 4px rgba(80,255,0,.45)}
-#ov::-webkit-scrollbar{width:6px;background:#000}#ov::-webkit-scrollbar-track{background:#000}#ov::-webkit-scrollbar-thumb{background:#50ff00;border-radius:3px;box-shadow:0 0 4px #50ff00}
+#ov{background:rgba(2,9,5,.93);color:#50ff00;font:600 11px/1.45 Dosis,sans-serif;padding:26px 26px 22px;flex-direction:column;text-shadow:0 0 4px rgba(80,255,0,.45)}
+#ov .sc{flex:1;min-height:0;overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#50ff00 #000}#ov .bt{display:flex;gap:8px;padding-top:10px;flex:none}#ov .bt button{flex:1;margin:0}
+#ov .sc::-webkit-scrollbar{width:6px;background:#000}#ov .sc::-webkit-scrollbar-track{background:#000}#ov .sc::-webkit-scrollbar-thumb{background:#50ff00;border-radius:3px;box-shadow:0 0 4px #50ff00}
 #ov h2{font-size:14px;letter-spacing:.06em;margin-bottom:8px;color:#9dff6a}
 #ov p{margin:6px 0}#ov b{color:#d8ff4a}
 #ov .row{border-top:1px solid rgba(80,255,0,.25);padding-top:6px;margin-top:8px}
@@ -51,15 +53,16 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 #startOn{left:305px;top:675px;width:90px;height:90px;opacity:0;transition:opacity .25s;pointer-events:none}#startOn.on{opacity:1}
 </style></head><body>
 <div id="app">
-<img id="base" src="img/base.jpg" alt="">
+<img id="bTop" class="bimg" src="img/base_top.jpg" alt=""><img id="bMid" class="bimg" src="img/base_mid.jpg" alt="" style="object-fit:fill"><img id="bBot" class="bimg" src="img/base_bot.jpg" alt="">
 <canvas id="c"></canvas>
 <div id="ov" style="display:none"></div>
 <img id="blink" src="img/blink.png" alt="">
 <div id="e1" class="abs term"></div>
-<div id="e2" class="abs term"></div>
 <svg id="gaugeSvg" viewBox="196 40 140 90"><defs><clipPath id="gclip"><path d="M212.64 82.24 C209.12 87.89 210.85 95.33 216.50 98.85 L216.50 98.85 C218.49 100.08 220.69 100.67 222.86 100.67 L222.86 100.67 C226.89 100.67 230.83 98.65 233.11 94.98 L233.11 94.98 C240.24 83.53 252.54 76.69 266.00 76.69 L266.00 76.69 C279.46 76.69 291.76 83.53 298.89 94.98 L298.89 94.98 C302.41 100.64 309.84 102.37 315.50 98.85 L315.50 98.85 C321.15 95.33 322.88 87.89 319.36 82.24 L319.36 82.24 C307.80 63.66 287.85 52.57 266.00 52.57 L266.00 52.57 C244.15 52.57 224.20 63.66 212.64 82.24 Z"/></clipPath><filter id="nsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx=".7" dy=".9" stdDeviation=".7" flood-opacity=".35"/></filter></defs><g clip-path="url(#gclip)"><g id="needle" filter="url(#nsh)"><path d="M264.3 115.37 L265.1 58 Q266 56.9 266.9 58 L267.7 115.37 Z" fill="#4d4d4d"/></g></g></svg>
 <div id="gtxt"></div>
 <img id="ledG" class="led" src="img/led_g.png" alt="" style="left:258.00px;top:88.00px">
+<div id="lower">
+<div id="e2" class="abs term"></div>
 <img id="ledM" class="led" src="img/led_o.png" alt="" style="left:172.64px;top:652.00px">
 <img id="ledE" class="led" src="img/led_g.png" alt="" style="left:261.25px;top:652.00px">
 <img id="ledR" class="led" src="img/led_o.png" alt="" style="left:54.75px;top:773.28px">
@@ -77,6 +80,7 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 <img id="startOn" class="abs" src="img/start_on.png" alt="">
 <div id="hGo" class="hit" style="left:318px;top:688px;width:64px;height:64px" title="START"></div>
 <div id="hR" class="hit" style="left:44px;top:762px;width:38px;height:38px;border-radius:6px" title="MANEUVER RESET"></div>
+</div>
 <div id="hMenu" class="hit" style="left:348px;top:18px;width:36px;height:36px" title="USTAWIENIA"></div>
 <div id="hInfo" class="hit" style="left:348px;top:48px;width:36px;height:36px" title="MISSION DETAILS"></div>
 </div>
@@ -95,7 +99,7 @@ const REAL={mars:'Mariner 4 (1964) — pierwszy udany przelot obok Marsa, 21 zdj
  saturn:'Voyager 1 i 2 (1977) użyły procy grawitacyjnej Jowisza, by dotrzeć do Saturna w 3–4 lata.'};
 const fmt=v=>String(+v.toFixed(2)).replace('.',',');
 const MANEUVER='dotknij niebieskiej trasy — pojawi się pomarańczowy romb (jeden manewr na misję). Przeciągnij od niego: pojawi się uchwyt z przerywaną linią, a jego odległość od rombu to siła impulsu (1 km/s ≈ 45 px), kierunek — kierunek odpalenia silnika. Ustawienie zostaje na ekranie: chwyć uchwyt, żeby poprawić impuls, albo chwyć romb, żeby przesunąć moment manewru wzdłuż trasy (impuls zostaje). „✕ Manewr” usuwa manewr. Kierunek liczony jest względem lotu sondy: PRO (wzdłuż lotu) podnosi przeciwległy koniec orbity, PRO ujemne go obniża, RAD (od/do Słońca) obraca orbitę. Najtańsze korekty robi się wcześnie. Impuls zużywa ten sam budżet Δv co start (pomarańczowa część paska).';
-function SCORE(){return '<p><b>Ocena:</b> ★ misja wykonana · ★★ zużyte Δv ≤ '+fmt(L.stars[0])+' km/s · ★★★ Δv ≤ '+fmt(L.stars[1])+' km/s. Liczy się tylko suma Δv (start + manewr); czas lotu nie ma znaczenia. Żółte znaczniki na pasku paliwa to progi gwiazdek.</p>';}
+function SCORE(){return '<p><b>Ocena:</b> ★ misja wykonana · ★★ zużyte Δv ≤ '+fmt(L.stars[0])+' km/s · ★★★ Δv ≤ '+fmt(L.stars[1])+' km/s. Liczy się tylko suma Δv (start + manewr); czas lotu nie ma znaczenia.</p>';}
 const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Słońca: ok. 150 mln km. Jowisz krąży w odległości 5,2 AU, Saturn 9,5 AU. Światło pokonuje 1 AU w ok. 8 min 20 s.'],
  ['Δv (delta-v)','„Zmiana prędkości”, którą silnik może nadać sondzie. W astronautyce to waluta paliwa: każdy manewr kosztuje określone Δv, a ilość paliwa decyduje, ile Δv masz łącznie. Podawana w km/s.'],
  ['km/s','Kilometry na sekundę. Ziemia leci wokół Słońca z prędkością ok. 30 km/s — sonda startuje z tą prędkością „za darmo” i dodaje do niej swoje Δv.'],
@@ -114,9 +118,11 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,knob={D:46,P:46},photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1;const APP=$('app');
-function resize(){SC=Math.min(innerWidth/412,innerHeight/891);APP.style.transform='scale('+SC+')';APP.style.left=Math.max(0,(innerWidth-412*SC)/2)+'px';APP.style.top=Math.max(0,(innerHeight-891*SC)/2)+'px';
- DPR=Math.min(devicePixelRatio||1,3);W=364.667;H=475;const k=SC*DPR;cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0);
+let SC=1,EX=0;const APP=$('app'),APPVER='0.9.0',APPDATE='03.12.2026';
+function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<0){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
+ APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
+ $('bMid').style.height=(2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ov').style.height=(475+EX)+'px';
+ DPR=Math.min(devicePixelRatio||1,3);W=364.667;H=475+EX;const k=SC*DPR;cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0);
  CX=W/2;CY=H/2;R=Math.min(W,H)*0.46;dirty=true;}
 function P(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];}
 addEventListener('resize',resize);
@@ -148,7 +154,7 @@ function hud(){const b=L.budget,u=used(),set=lmag()>=0.05,f=Math.min(1,u/b);
  $('needle').style.transform='rotate('+(-58.2+f*116.4)+'deg)';$('gtxt').textContent='∆v '+u.toFixed(1)+'/'+b.toFixed(1)+' km/s';
  const gl=$('ledG');gl.classList.toggle('on',set);const gs='img/led_'+(f<0.774?'g':f<0.886?'o':'r')+'.png';if(gl.getAttribute('src')!==gs)gl.setAttribute('src',gs);
  const nodeMode=mode==='node'&&!!plan.node;$('ledE').classList.toggle('on',set&&!nodeMode);$('ledM').classList.toggle('on',set&&nodeMode);$('ledR').classList.toggle('on',!!plan.node);
- for(const id of ['mkD','mkP','mkS'])$(id).classList.toggle('on',set);$('startOn').classList.toggle('on',set&&state==='plan');
+ for(const id of ['mkD','mkP','mkS'])$(id).classList.toggle('on',set);$('startOn').classList.toggle('on',state!=='plan');
  $('mkD').style.transform='rotate('+knob.D+'deg)';$('mkP').style.transform='rotate('+knob.P+'deg)';$('mkS').style.transform='rotate('+({1:-37,2:0,4:37}[spd])+'deg)';
  const d=dateOf(plan.t0);$('dD').style.transform='translateY('+(6.9-(d.getUTCDate()-1)*11)+'px)';$('dM').style.transform='translateY('+(6.9-d.getUTCMonth()*11)+'px)';$('dY').style.transform='translateY('+(6.9-(d.getUTCFullYear()-L.y0)*11)+'px)';
  const x=24.4+plan.t0*365.25/L.days*265;$('thumb').style.left=(x-11.83)+'px';
@@ -280,7 +286,7 @@ function hintPanel(){if(state!=='plan')return;if(opt){opt=null;hud();dirty=true;
 // panel: knobs, date slider, speed, reset, start, menu
 function panelDown(ev,k){ev.preventDefault();ev.stopPropagation();if(k==='date'){if(state!=='plan')return;drag={k:'date'};panelMove(ev);return;}
  if(state!=='plan'||lmag()<0.05){hint(lmag()<0.05?'najpierw ustaw start na ekranie':'');return;}
- const c=k==='D'?[158.38,702]:[254.12,702],p=appPt(ev);drag={k:'knob',which:k,c,a:Math.atan2(p[1]-c[1],p[0]-c[0])};}
+ const c=k==='D'?[158.38,702+EX]:[254.12,702+EX],p=appPt(ev);drag={k:'knob',which:k,c,a:Math.atan2(p[1]-c[1],p[0]-c[0])};}
 function appPt(ev){const r=APP.getBoundingClientRect();return[(ev.clientX-r.left)/SC,(ev.clientY-r.top)/SC];}
 function knobTurn(k,da){knob[k]+=da;const tgt=(mode==='node'&&plan.node)?plan.node:plan.launch,isN=tgt===plan.node;
  let m=Math.hypot(tgt.pro,tgt.rad),h=m>0?Math.atan2(tgt.rad,tgt.pro):0;
@@ -296,12 +302,19 @@ $('hR').onclick=()=>{if(state!=='plan'||!plan.node)return;plan.node=null;mode='l
 $('hGo').onclick=()=>{if(state!=='plan'||!sim)return;closeOv();state='run';runT=0;burn=null;runRate=Math.max(0.02,sim.pts[sim.res.i][2]/12);hud();};
 $('hInfo').onclick=()=>{if($('ov').dataset.v==='info'){closeOv();return;}showBrief();};
 $('hMenu').onclick=()=>{if($('ov').dataset.v==='menu'){closeOv();return;}showMenu();};
-function showMenu(){modal('<h2>&gt; SETTINGS_</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><p><b>UPDATE //</b> v0.8.0 · 03.12.2026</p><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join(''),'GLOSSARY',showGloss,'ZAMKNIJ',null,'menu');
- for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};}
+function verCmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d;}return 0;}
+async function checkUpd(){const el=$('upd');if(!el)return;el.textContent='Sprawdzanie aktualizacji…';
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();if(!$('upd'))return;
+  if(verCmp(v.version,APPVER)>0){el.innerHTML='<b>DOSTĘPNA //</b> v'+esc(v.version)+(v.date?' · '+esc(v.date):'')+(v.notes?'<br>'+esc(v.notes):'')+'<button id="updBtn">AKTUALIZUJ DO v'+esc(v.version)+'</button>';
+   $('updBtn').onclick=async()=>{$('updBtn').textContent='AKTUALIZACJA…';try{await fetch(location.pathname,{cache:'reload'});await fetch('version.json',{cache:'reload'});}catch(e){}location.reload();};}
+  else el.textContent='Masz najnowszą wersję.';}
+ catch(e){if($('upd'))el.textContent='Nie udało się sprawdzić aktualizacji (brak sieci?).';}}
+function showMenu(){modal('<h2>&gt; SETTINGS_</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><p><b>UPDATE //</b> v'+APPVER+' · '+APPDATE+'</p><p id="upd" style="opacity:.85"></p><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join(''),'GLOSSARY',showGloss,'ZAMKNIJ',null,'menu');
+ for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};checkUpd();}
 function showGloss(){modal('<h2>&gt; GLOSSARY_</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showMenu,'ZAMKNIJ',null,'gloss');}
 // --- modal
 function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';}
-function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML=html+'<button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'');o.style.display='block';o.scrollTop=0;o.dataset.v=tag||'';
+function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';
  $('mb').onclick=()=>{closeOv();fn&&fn();};if(btn2)$('mb2').onclick=()=>{closeOv();fn2&&fn2();};}
 function showBrief(){modal('<h2>&gt; '+esc(L.name.toUpperCase())+'_</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak + kalendarz = data startu. Przeciągnij od Ziemi do tyłu = kierunek i siła startu. DIRECTION / POWER = precyzyjna korekta (dioda ENGINE: start, MANOUVER: manewr). Dotknij trasy = manewr. MANOUVER RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
  'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info');}

@@ -51,3 +51,9 @@ for n,cx in [('led_g',132.54),('led_o',146.0),('led_r',159.46)]:
         for x in range(cr.size[0]):px[x,y]=int(255*max(0,min(1,(7.2-math.hypot(x+.5-h,y+.5-h)/Z)/2.2)))
     cr.putalpha(ImageChops.multiply(cr.split()[-1],m));cr.save('img/'+n+'.png')
 json.dump(geo,open('img/geometry.json','w'),indent=1);print(json.dumps({k:v for k,v in geo.items() if k!='gclip'}))
+# --- slices for full-screen stretching (pas 389–391 pt rozciągany w pionie)
+Y1,Y2=389,391
+b=Image.open('img/base.jpg');b.crop((0,0,b.width,Y1*Z)).save('img/base_top.jpg',quality=86);b.crop((0,Y1*Z,b.width,Y2*Z)).save('img/base_mid.jpg',quality=90);b.crop((0,Y2*Z,b.width,b.height)).save('img/base_bot.jpg',quality=86)
+mk=Image.open('img/screenmask.png');s0=geo['screen'][1];a1=round((Y1-s0)*Z);a2=round((Y2-s0)*Z)
+mk.crop((0,0,mk.width,a1)).save('img/mask_top.png');mk.crop((0,a1,mk.width,a2)).save('img/mask_mid.png');mk.crop((0,a2,mk.width,mk.height)).save('img/mask_bot.png')
+print('slices ok')

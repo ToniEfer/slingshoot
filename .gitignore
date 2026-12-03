@@ -1,0 +1,4 @@
+.DS_Store
+~ai-*.tmp
+*_edit.ai
+node_modules/

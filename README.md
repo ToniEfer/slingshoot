@@ -1,0 +1,52 @@
+# SLINGSHOOT (nazwa robocza, wcześniej PROCA) · v0.8.0
+
+Logiczna gra mobilna o Układzie Słonecznym: planowanie trasy sondy z asystą grawitacyjną. Element edukacyjny.
+Kandydaci na nazwę (wolne wg wyszukiwania): **Deltavia** (rekomendacja), Orbitwise, Gravitour, Slingwell, Wellshot.
+Zajęte: SwingBy, Orbitrix, Orbit Slinger, Slingstar, Periapsis, ΔV, Gravitura.
+
+Prototyp: https://claude.ai/artifact/Mtm6w9VANLsuv42BCwJjSJ · lokalnie `index.html` (otworzyć w Chrome).
+
+## Pliki
+- `index.html` — zbudowany prototyp (wymaga folderu `img/`).
+- `img/` — grafiki wycięte z `SLING_layout.ai` (`tools/extract_layout.py`).
+- `archive/v0.6/` — poprzednia wersja (layout bez panelu).
+- `src/tpl.html` — UI, rysowanie, sterowanie, efekty. `/*PHYS*/` = miejsce na fizykę.
+- `src/phys.js` — orbity (Kepler, elementy J2000), symulacja lotu (RK4, adaptacyjny krok), definicje misji.
+- `tools/build.js` — `node tools/build.js` → `index.html`.
+- `tools/solve.js` — `node tools/solve.js <nr misji 0–3>` → najtańszy start (weryfikacja przechodzenia poziomów).
+
+## Mechanika
+- Suwak: data startu (planety na prawdziwych orbitach eliptycznych, rok historycznej misji).
+- Start: przeciągnięcie od Ziemi do tyłu (proca). Układ PRO/RAD względem ruchu Ziemi. Uchwyt zostaje na ekranie.
+- Manewr: dotknięcie trasy → romb; uchwyt = impuls (PRO/RAD), romb = przesuwanie w czasie. 1 na misję.
+- Wspólny budżet Δv. Podgląd trasy urwany po pierwszym zbliżeniu do planety (+ reveal). Duch celu w punkcie największego zbliżenia.
+- Ocena: ★ cel, ★★ Δv ≤ próg 1, ★★★ Δv ≤ próg 2. Podpowiedź (optymalna trasa) → max ★★.
+- Efekty: animacja manewru w locie, zdjęcie planety po sukcesie, SIGNAL LOST po porażce. (Animacja startu rakiety usunięta w v0.7.)
+
+## Layout v0.7 (SLING_layout.ai, 412×891)
+- ekran_1: misja w stylu terminala (`>`, `//`, kursor `_`); ostatnia linia = komunikaty.
+- ? (MISSION DETAILS): opis misji na ekranie głównym + PODPOWIEDŹ. ≡: ustawienia (nazwa, wybór misji, GLOSSARY, UPDATE + wersja).
+- Gauge (MISSION CONTROL): wskazówka = zużyte Δv/budżet; dioda zielona < 77%, pomarańczowa < 89%, czerwona powyżej.
+- Pokrętła DIRECTION / POWER: precyzyjna korekta (enkoder: obrót palcem lub kółko myszy; 1° = 0,25° HDG / 0,004 km/s). Diody ENGINE (start) / MANOUVER (manewr) pokazują, co korygują.
+- ekran_2: DEPARTURE BURN / MANEUVER NODE / IN FLIGHT / MANEUVER BURN / MISSION COMPLETE·SIGNAL LOST.
+- MANOUVER RESET: usuwa manewr (dioda gdy manewr istnieje). SPEED: X1/X2/X4. ROCKET LAUNCH: start.
+- Suwak daty + kalendarz bębnowy (DD MMM RRRR), maskowany kształtem kalendarza.
+- Diody: sprite'y z warstwy `diody` (img/led_g|o|r.png). Wskazówka gauge: wektor SVG przycięty maską pola wskaźnika (jak w AI).
+- v0.8: nowe rozmiary i rozłożenie z SLING_layout.ai (ekran 365×475, większe pokrętła, podświetlany ROCKET LAUNCH gdy start ustawiony). Pozycje: img/geometry.json + src/tpl.html.
+
+## Misje
+| # | Misja | Okno w grze | Prawdziwy start | Min Δv | Budżet | 2★/3★ |
+|---|---|---|---|---|---|---|
+| 1 | Mariner — Mars | paź 1964–sty 1965 | 28.11.1964 | 2,75 | 4,0 | 3,5/3,1 |
+| 2 | Pioneer — Jowisz | sty–mar 1972 | 3.03.1972 | 7,75 | 10 | 9,2/8,4 |
+| 3 | MESSENGER — Merkury | sty 2004 / sty 2005 | 3.08.2004 | 5,8 | 7,2 | 6,6/6,1 |
+| 4 | Voyager — Saturn (proca Jowisz) | lip–wrz 1977 | 20.08.1977 | 8,5 | 9,6 | 9,2/8,8 |
+
+## Uproszczenia
+Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz ×21, Saturn ×28, małe planety ×20–100). Ekran: kompresja radialna r^p. Planety na stałych torach (patched: planety nie wpływają na siebie).
+
+## Dalej (propozycje)
+- Wybór nazwy + sprawdzenie Play/App Store, EUIPO, domena.
+- Kolejne misje: Cassini (VVEJGA), New Horizons, Juno, Rosetta, JWST (L2); cele dodatkowe (zdjęcie księżyca).
+- Misja dnia, kolekcja zdjęć/atlas, ulepszenia sondy.
+- Dźwięk (odliczanie, silnik), haptyka.

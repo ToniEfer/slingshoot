@@ -70,3 +70,10 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Nowy layout pokręteł: przyciski ENGINE / MANEUVER (warstwa korekta) wybierają, co korygują pokrętła; to samo robi dotknięcie punktu startu albo manewru na ekranie. Każdy tryb pamięta własne położenie pokręteł.
 - Skalowanie zawsze do szerokości telefonu (tło na cały ekran, także przy pasku adresu Chrome); ekran gry zwęża się lub wydłuża w pionie.
 - Mapa: dwa palce = powiększenie (1–8×) i przesuwanie, przeciągnięcie pustego miejsca = przesuwanie, podwójne dotknięcie = cały układ, kółko myszy = zoom.
+
+## v0.12 — layout 2
+- Grafika z `SLING_layout_2.ai` (`python3 tools/extract_layout2.py`): warstwa background → tło, change → aktywne elementy (joystick, START, przyciski, suwak), screen_2 → kształt ekranu.
+- Ekran na całą szerokość; u góry łuk paliwa Δv (zielony/pomarańczowy/czerwony, gwiazdki = przewidywana ocena), u dołu dane manewru.
+- Joystick CORRECT: lewo/prawo = HDG, góra/dół = Δv; prędkość zmiany rośnie z wychyleniem; strzałki = krok 0,5° / 0,01 km/s.
+- Pod spodem: data startu, RESET (kasuje manewr), MANOUVER / ENGINE (świeci wybrany), SPEED X1/X2/X4.
+- Okna informacji w stylu screen_2. Czcionka Dosis wbudowana (fonts/).

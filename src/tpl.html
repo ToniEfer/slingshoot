@@ -7,21 +7,21 @@
 <style>
 /* VOICE: retro console; IDEA: mission control panel from the designer's AI layout; layers mapped 1:1 */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{position:absolute;left:0;top:0;width:412px;height:891px;transform-origin:0 0;font-family:Dosis,system-ui,sans-serif}
 .bimg{position:absolute;left:0;width:412px;pointer-events:none;display:block}#bTop{top:0;height:348px}#bMid{top:348px;height:2px}#bBot{top:350px;height:541px}
 #lower{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}#lower .hit,#lower #track{pointer-events:auto}
 .abs{position:absolute}
-.scr{position:absolute;left:0;top:72px;width:412px;height:554px;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-#c{background:#000}#ovbg{background:#000;display:none;pointer-events:none}
-#ov{position:absolute;left:30px;top:130px;width:352px;height:448px;color:#0f0;font:400 15.26px/20px Dosis,sans-serif;flex-direction:column}
-#ov .sc{flex:1;min-height:0;overflow:auto;padding-right:16px;scrollbar-width:thin;scrollbar-color:#0f0 transparent}#ov .bt{display:flex;gap:12px;padding:18px 10px 0;flex:none}#ov .bt button{flex:1;margin:0;height:40px}
-#ov .sc::-webkit-scrollbar{width:5px;background:transparent}#ov .sc::-webkit-scrollbar-track{background:transparent}#ov .sc::-webkit-scrollbar-thumb{background:#0f0}
+.scr{position:absolute;left:0;top:72px;width:412px;height:554px}
+#bWide{position:absolute;left:-544px;top:0;width:1500px;height:891px;pointer-events:none}
+#ov{position:absolute;pointer-events:auto;left:30px;top:130px;width:352px;height:448px;color:#0f0;font:400 15.26px/20px Dosis,sans-serif;flex-direction:column}
+#ov .sc{flex:1;min-height:0;touch-action:pan-y;overflow:auto;padding-right:16px;scrollbar-width:none}#ov .bar{position:absolute;right:0;top:0;width:5px;background:#0f0;touch-action:none;cursor:grab}#ov .bar::before{content:'';position:absolute;left:-12px;right:-12px;top:0;bottom:0}#ov .bt{display:flex;gap:12px;padding:18px 10px 0;flex:none}#ov .bt button{flex:1;margin:0;height:40px}
+#ov .sc::-webkit-scrollbar{display:none}
 #ov h2{font-weight:600;font-size:15.26px;line-height:20px;margin-bottom:0;white-space:pre-line}
 #ov p{margin:0 0 8px}#ov b{font-weight:600}
 #ov .row{border-top:1px solid rgba(0,255,0,.3);padding-top:6px;margin-top:8px}
 #ov dt{font-weight:600;margin-top:8px}#ov dd{opacity:.9}
-#ov button{display:block;width:100%;margin-top:10px;padding:0;height:40px;background:transparent;border:1.15px solid #0f0;color:#0f0;font:400 15.26px Dosis,sans-serif;border-radius:0}
+#ov button{display:block;width:100%;margin-top:10px;padding:0;height:40px;background:#000;border:1.15px solid #0f0;color:#0f0;font:400 15.26px Dosis,sans-serif;border-radius:0}
 #ov button.alt{border-color:#0f0;color:#0f0}
 #ov .photo{width:100%;border:1px solid rgba(0,255,0,.4);display:block;margin:4px 0}
 #ov .stars{font-size:26px;color:#ffd76a;letter-spacing:4px}
@@ -32,12 +32,12 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 #e2 .t{font-weight:600;width:95.3px;white-space:nowrap;display:flex;justify-content:space-between;margin-bottom:8.3px}
 #e2 .g{display:flex;justify-content:space-between}#e2 .g>div{width:95.3px}#e2 .r{display:flex;justify-content:space-between}
 .cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.hit{position:absolute;border-radius:50%;cursor:pointer}
+.hit{position:absolute;border-radius:50%;cursor:pointer;touch-action:none}#c,#track{touch-action:none}
 .spr{position:absolute;pointer-events:none}
 #knob{transition:transform .18s ease-out}
 #startOn{filter:grayscale(1) brightness(.75);transition:filter .25s}#startOn.on{filter:none}#startOn.fly{animation:glow 1.2s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 6px #ff9a1e)}}
-.lbl{position:absolute;top:807.67px;height:23.33px;line-height:23.33px;padding-top:1.4px;text-align:center;font:600 9px Dosis,sans-serif;color:#666;pointer-events:none}
+.lbl{position:absolute;top:807.67px;height:23.33px;line-height:23.33px;transform:translateY(5.3px);text-align:center;font:600 9px Dosis,sans-serif;color:#666;pointer-events:none}
 .lbl.on{color:#fff}.btnOn{display:none}.btnOn.on{display:block}
 #dateTx{left:30px;width:80px;white-space:pre}#spd span{position:absolute;width:14px;text-align:center}#spd span.on{color:#f7931e}
 #track{left:24px;top:836px;width:364px;height:34px;cursor:ew-resize}
@@ -45,9 +45,9 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 .press{transition:filter .1s}.press.dn{filter:brightness(.85)}
 </style></head><body>
 <div id="app">
+<img id="bWide" src="img/base_wide.jpg" alt="">
 <img id="bTop" class="bimg" src="img/base_top.jpg" alt=""><img id="bMid" class="bimg" src="img/base_mid.jpg" alt="" style="object-fit:fill"><img id="bBot" class="bimg" src="img/base_bot.jpg" alt="">
 <canvas id="c" class="scr"></canvas>
-<div id="ovbg" class="scr"></div>
 <div id="lower">
 <div id="ov" style="display:none"></div>
 <div id="e2" class="abs"></div>
@@ -63,7 +63,7 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 <div class="lbl on" style="left:110.33px;width:63.33px">RESET</div>
 <div id="lMan" class="lbl" style="left:174.33px;width:63.33px">MANEUVER</div>
 <div id="lEng" class="lbl" style="left:238.33px;width:63.33px">ENGINE</div>
-<div id="spd" class="lbl" style="left:302px;width:80px"><span style="left:20px">X1</span><span style="left:34px">X2</span><span style="left:48.5px">X4</span></div>
+<div id="spd" class="lbl" style="left:302px;width:80px"><span style="left:20px">X1</span><span style="left:31.7px">X2</span><span style="left:46.5px">X4</span></div>
 <div id="optTick" class="abs"></div>
 <img id="thumb" class="spr" src="img/thumb2.png" alt="" style="top:838.67px;width:15.67px;height:27.67px">
 <div id="track" class="abs"></div>
@@ -115,16 +115,12 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.12.1',APPDATE='09.12.2026';
-function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/(891-160);EX=-160;}EX=Math.min(EX,900);SC=s;
+let SC=1,EX=0;const APP=$('app'),APPVER='0.12.2',APPDATE='09.12.2026';
+function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
- $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ovbg').style.height=(554+EX)+'px';$('ov').style.height=(448+EX)+'px';$('ov').style.top=(130-EX)+'px';
+ $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(554+EX)+'px';$('ov').style.height=(448+EX)+'px';$('ov').style.top=(130-EX)+'px';
  DPR=Math.min(devicePixelRatio||1,3);W=412;H=554+EX;const k=SC*DPR;cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0);
- buildMask();CX=W/2;CY=H*0.475;R=Math.min(W*0.42,H*0.34);clampView();dirty=true;}
-const MK=['top','mid','bot'].map(n=>{const i=new Image();i.onload=()=>buildMask();i.src='img/mask_'+n+'.png?v='+APPVER;return i;});
-function buildMask(){if(!MK.every(i=>i.complete&&i.naturalWidth))return;const k=3,h=Math.round((554+EX)*k),c=document.createElement('canvas');c.width=412*k;c.height=h;const g=c.getContext('2d'),t=276*k;
- g.drawImage(MK[0],0,0,c.width,t);if(h>2*t)g.drawImage(MK[1],0,t,c.width,h-2*t);g.drawImage(MK[2],0,h-t,c.width,t);
- const u='url('+c.toDataURL('image/png')+')';for(const el of [cv,$('ovbg')]){el.style.webkitMaskImage=u;el.style.maskImage=u;}}
+ CX=W/2;CY=H*0.475;R=Math.min(W*0.42,H*0.34);clampView();dirty=true;}
 function P(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];}
 addEventListener('resize',resize);
 for(let i=0;i<220;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2,Math.random()*.6+.2]);
@@ -183,7 +179,9 @@ function hint(t){e1msg=t;e1T=performance.now()+4000;e1();}
 // --- drawing
 function circle(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,7);f?ctx.fill():ctx.stroke();}
 function worldRing(cx,cy,rad){ctx.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.2832,s=w2s(cx+rad*Math.cos(a),cy+rad*Math.sin(a));i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);}ctx.stroke();}
-function draw(){ctx.clearRect(0,0,W,H);
+function clipOval(){const a=419.75,b=276.6,y1=276.95,y2=y1+EX;ctx.beginPath();ctx.ellipse(206,y1,a,b,0,Math.PI,2*Math.PI);ctx.lineTo(206+a,y2);ctx.ellipse(206,y2,a,b,0,0,Math.PI);ctx.closePath();ctx.clip();}
+function draw(){ctx.clearRect(0,0,W,H);ctx.save();clipOval();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if($('ov').style.display!=='flex')drawMap();ctx.restore();}
+function drawMap(){
  for(const s of stars){ctx.fillStyle='rgba(255,255,255,'+s[3]+')';ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2]);}
  const tNow=plan.t0+(state==='plan'?0:runT);
  ctx.lineWidth=1;ctx.strokeStyle='#1f2a44';
@@ -340,8 +338,12 @@ function showMenu(){modal('<h2>SETTINGS</h2><p><b>NAZWA //</b> SLINGSHOOT <span 
  $('voBtn').onclick=()=>{VO.on=!VO.on;try{localStorage.setItem('sl_vo',VO.on?'1':'0');}catch(e){}if(!VO.on)voStop();$('voBtn').textContent='LEKTOR // '+(VO.on?'ON':'OFF');};}
 function showGloss(){modal('<h2>GLOSSARY</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showMenu,'ZAMKNIJ',null,'gloss');}
 // --- modal
-function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';$('ovbg').style.display='none';$('e2').style.visibility='';}
-function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';$('ovbg').style.display='block';$('e2').style.visibility='hidden';o.querySelector('.sc').scrollTop=0;
+function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';$('e2').style.visibility='';dirty=true;}
+function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';$('e2').style.visibility='hidden';dirty=true;const sc=o.querySelector('.sc'),bar=document.createElement('div');bar.className='bar';o.appendChild(bar);sc.scrollTop=0;
+ const upd=()=>{const h=sc.clientHeight,H=sc.scrollHeight;if(H<=h+1){bar.style.display='none';return;}bar.style.display='';const bh=Math.max(30,h*h/H);bar.style.height=bh+'px';bar.style.top=(sc.scrollTop/(H-h)*(h-bh))+'px';};
+ sc.addEventListener('scroll',upd);requestAnimationFrame(upd);if(document.fonts)document.fonts.ready.then(upd);
+ bar.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bar.setPointerCapture(e.pointerId);const y0=e.clientY,t0=sc.scrollTop,k=(sc.scrollHeight-sc.clientHeight)/(sc.clientHeight-bar.offsetHeight)/SC;
+  const mv=ev=>{sc.scrollTop=t0+(ev.clientY-y0)*k;},up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);});
  $('mb').onclick=()=>{closeOv();fn&&fn();};if(btn2)$('mb2').onclick=()=>{closeOv();fn2&&fn2();};}
 function showBrief(){modal('<h2>MISSION_0'+(LI+1)+'<br>'+MNAME()+' // '+PL[L.target].n+'</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak = data startu (STARTING DATE). Przeciągnij od Ziemi do tyłu = kierunek i siła startu. Joystick CORRECT = precyzyjna korekta: lewo/prawo obraca kierunek (HDG), góra/dół zmienia siłę (Δv); im mocniej wychylisz, tym szybciej; strzałki = mały krok. Co koryguje joystick, wybierasz przyciskiem ENGINE (start) / MANOUVER (manewr) albo dotykając punktu startu lub manewru na ekranie. Dotknij trasy = manewr. RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Widok //</b> dwa palce = powiększenie i przesuwanie, przeciągnięcie pustego miejsca = przesuwanie, podwójne dotknięcie = cały układ.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
  'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info');}
@@ -412,11 +414,12 @@ const VO={ctx:null,buf:{},cur:null,q:[],last:{},on:true,booted:false,t:0};
 try{VO.on=localStorage.getItem('sl_vo')!=='0';}catch(e){}
 function voUnlock(){if(!VO.ctx){try{VO.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
   setTimeout(()=>{for(const ids of Object.values(VOEV))for(const id of ids)voLoad(id).catch(()=>{});},300);}
- if(VO.ctx.state==='suspended')VO.ctx.resume();
- if(!VO.booted){VO.booted=true;say('boot');say('brief_'+L.target);}}
-addEventListener('pointerdown',voUnlock,{capture:true});
+ const boot=()=>{if(VO.ctx.state!=='running'||VO.booted)return;VO.booted=true;say('boot');say('brief_'+L.target);};
+ if(VO.ctx.state!=='running'){try{const s=VO.ctx.createBufferSource();s.buffer=VO.ctx.createBuffer(1,1,22050);s.connect(VO.ctx.destination);s.start(0);}catch(e){}
+  const r=VO.ctx.resume();if(r&&r.then)r.then(boot,()=>{});}else boot();}
+for(const ev of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(ev,voUnlock,{capture:true});
 function voLoad(id){if(!VO.buf[id])VO.buf[id]=fetch('voice/radio/'+id+'.mp3?v='+APPVER).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>VO.ctx.decodeAudioData(a,ok,no)));return VO.buf[id];}
-function say(ev){if(!VO.on||!VO.ctx||!VOEV[ev])return;VO.t=performance.now();const p=VOP[ev]||5,L2=VOEV[ev];let id=L2[Math.floor(Math.random()*L2.length)];
+function say(ev){if(!VO.on||!VO.ctx||VO.ctx.state!=='running'||!VOEV[ev])return;VO.t=performance.now();const p=VOP[ev]||5,L2=VOEV[ev];let id=L2[Math.floor(Math.random()*L2.length)];
  if(L2.length>1&&id===VO.last[ev])id=L2[(L2.indexOf(id)+1)%L2.length];VO.last[ev]=id;
  if(VO.cur){if(p>VO.cur.p){try{VO.cur.src&&VO.cur.src.stop();}catch(e){}VO.cur=null;VO.q=VO.q.filter(x=>x.p>=p);}
   else{VO.q.push({id,p});VO.q.sort((a,b)=>b.p-a.p);if(VO.q.length>2)VO.q.length=2;return;}}

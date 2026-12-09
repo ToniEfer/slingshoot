@@ -1,5 +1,5 @@
 {
- "version": "0.12.1",
+ "version": "0.12.2",
  "date": "09.12.2026",
- "notes": "Poprawka: ekran misji widoczny w Safari/na komputerze (maska ekranu liczona w JS), napis MANEUVER."
+ "notes": "Layout 1500 px (tło na szerokie ekrany), owalny ekran, działające przyciski i pasek przewijania w oknach, wyrównane napisy przycisków, poprawione włączanie lektora na telefonie."
 }

@@ -1,5 +1,5 @@
 {
- "version": "0.12.0",
+ "version": "0.12.1",
  "date": "09.12.2026",
- "notes": "Nowy layout (SLING_layout_2): ekran na całą szerokość, joystick CORRECT, przyciski RESET / MANOUVER / ENGINE / SPEED, wskaźnik paliwa na ekranie."
+ "notes": "Poprawka: ekran misji widoczny w Safari/na komputerze (maska ekranu liczona w JS), napis MANEUVER."
 }

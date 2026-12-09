@@ -12,7 +12,7 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 .bimg{position:absolute;left:0;width:412px;pointer-events:none;display:block}#bTop{top:0;height:348px}#bMid{top:348px;height:2px}#bBot{top:350px;height:541px}
 #lower{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}#lower .hit,#lower #track{pointer-events:auto}
 .abs{position:absolute}
-.scr{position:absolute;left:0;top:72px;width:412px;height:554px;-webkit-mask:url(img/mask_top.png) 0 0/100% 276px no-repeat,url(img/mask_mid.png) 0 276px/100% max(0px,calc(100% - 552px)) no-repeat,url(img/mask_bot.png) 0 100%/100% 276px no-repeat;mask:url(img/mask_top.png) 0 0/100% 276px no-repeat,url(img/mask_mid.png) 0 276px/100% max(0px,calc(100% - 552px)) no-repeat,url(img/mask_bot.png) 0 100%/100% 276px no-repeat}
+.scr{position:absolute;left:0;top:72px;width:412px;height:554px;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #c{background:#000}#ovbg{background:#000;display:none;pointer-events:none}
 #ov{position:absolute;left:30px;top:130px;width:352px;height:448px;color:#0f0;font:400 15.26px/20px Dosis,sans-serif;flex-direction:column}
 #ov .sc{flex:1;min-height:0;overflow:auto;padding-right:16px;scrollbar-width:thin;scrollbar-color:#0f0 transparent}#ov .bt{display:flex;gap:12px;padding:18px 10px 0;flex:none}#ov .bt button{flex:1;margin:0;height:40px}
@@ -61,7 +61,7 @@ html,body{height:100%;background:#c9c9c9;overflow:hidden;touch-action:none;user-
 <img id="onEng" class="spr btnOn" src="img/btn_or.png" alt="" style="left:238.33px;top:807.67px;width:63.33px;height:23.33px">
 <div id="dateTx" class="lbl"></div>
 <div class="lbl on" style="left:110.33px;width:63.33px">RESET</div>
-<div id="lMan" class="lbl" style="left:174.33px;width:63.33px">MANOUVER</div>
+<div id="lMan" class="lbl" style="left:174.33px;width:63.33px">MANEUVER</div>
 <div id="lEng" class="lbl" style="left:238.33px;width:63.33px">ENGINE</div>
 <div id="spd" class="lbl" style="left:302px;width:80px"><span style="left:20px">X1</span><span style="left:34px">X2</span><span style="left:48.5px">X4</span></div>
 <div id="optTick" class="abs"></div>
@@ -115,12 +115,16 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.12.0',APPDATE='09.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.12.1',APPDATE='09.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/(891-160);EX=-160;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=$('ovbg').style.height=(554+EX)+'px';$('ov').style.height=(448+EX)+'px';$('ov').style.top=(130-EX)+'px';
  DPR=Math.min(devicePixelRatio||1,3);W=412;H=554+EX;const k=SC*DPR;cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0);
- CX=W/2;CY=H*0.475;R=Math.min(W*0.42,H*0.34);clampView();dirty=true;}
+ buildMask();CX=W/2;CY=H*0.475;R=Math.min(W*0.42,H*0.34);clampView();dirty=true;}
+const MK=['top','mid','bot'].map(n=>{const i=new Image();i.onload=()=>buildMask();i.src='img/mask_'+n+'.png?v='+APPVER;return i;});
+function buildMask(){if(!MK.every(i=>i.complete&&i.naturalWidth))return;const k=3,h=Math.round((554+EX)*k),c=document.createElement('canvas');c.width=412*k;c.height=h;const g=c.getContext('2d'),t=276*k;
+ g.drawImage(MK[0],0,0,c.width,t);if(h>2*t)g.drawImage(MK[1],0,t,c.width,h-2*t);g.drawImage(MK[2],0,h-t,c.width,t);
+ const u='url('+c.toDataURL('image/png')+')';for(const el of [cv,$('ovbg')]){el.style.webkitMaskImage=u;el.style.maskImage=u;}}
 function P(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];}
 addEventListener('resize',resize);
 for(let i=0;i<220;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2,Math.random()*.6+.2]);

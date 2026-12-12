@@ -23,6 +23,12 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #ov dt{font-weight:600;margin-top:8px}#ov dd{opacity:.9}
 #ov button{display:block;width:100%;margin-top:10px;padding:0;height:40px;background:#000;border:1.15px solid #0f0;color:#0f0;font:400 15.26px Dosis,sans-serif;border-radius:0}
 #ov button.alt{border-color:#0f0;color:#0f0}
+#ov .bt{flex-direction:column;gap:8px}#ov .bt .rw{display:flex;gap:12px}#ov .bt .rw button{flex:1;margin:0}#ov .bt .rw.sm button{height:30px;font-size:13px}
+#ov .ctl{display:flex;gap:12px;align-items:flex-start;margin:10px 0}#ov .ctl svg{flex:none}
+#ov .sys{position:relative;margin-top:6px}#ov .sys::before{content:'';position:absolute;left:28px;top:20px;bottom:20px;border-left:1px dashed rgba(0,255,0,.45)}
+#ov .pl{display:flex;align-items:center;gap:12px;padding:5px 0;cursor:pointer;position:relative}#ov .pl .pg{width:56px;display:flex;justify-content:center;flex:none}#ov .pl span{opacity:.75}#ov .pl:active{background:rgba(0,255,0,.12)}
+#ov .big{display:flex;justify-content:center;padding:6px 0;animation:grow .5s cubic-bezier(.2,1.3,.4,1) both}@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+#ov .fx{display:grid;grid-template-columns:auto 1fr;column-gap:12px;margin-top:6px;border-top:1px solid rgba(0,255,0,.3);padding-top:6px}#ov .fx dt{margin:0;font-weight:600}#ov .fx dd{margin:0}
 #ov .photo{width:100%;border:1px solid rgba(0,255,0,.4);display:block;margin:4px 0}
 #ov .stars{font-size:26px;color:#ffd76a;letter-spacing:4px}
 .stars b{display:inline-block;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
@@ -115,7 +121,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.12.2',APPDATE='09.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.13.0',APPDATE='12.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(554+EX)+'px';$('ov').style.height=(448+EX)+'px';$('ov').style.top=(130-EX)+'px';
@@ -323,7 +329,7 @@ $('hMan').onclick=()=>{if(state!=='plan')return;if(!plan.node){hint(lmag()<0.05?
 $('hR').onclick=()=>{if(state!=='plan'||!plan.node)return;plan.node=null;say('node_reset');mode='launch';recalc();};
 $('hGo').onclick=()=>{if(state!=='plan'||!sim)return;closeOv();voUnlock();voStop();state='count';countT0=performance.now();say('count');hint('T-minus 3… 2… 1…');hud();};
 let countT0=0;
-function startRun(){state='run';runT=0;burn=null;runRate=Math.max(0.02,sim.pts[sim.res.i][2]/12);VF.fly={soi:null,v:0,appr:false,be:false};say('liftoff');hud();}
+function startRun(){state='run';runT=0;burn=null;runRate=Math.max(0.02,sim.pts[sim.res.i][2]/12);VF.fly={soi:null,v:0,appr:false,be:false};VF.slowR=0;say('liftoff');hud();}
 $('hInfo').onclick=()=>{if($('ov').dataset.v==='info'){closeOv();return;}showBrief();};
 $('hMenu').onclick=()=>{if($('ov').dataset.v==='menu'){closeOv();return;}showMenu();};
 function verCmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d;}return 0;}
@@ -333,20 +339,57 @@ async function checkUpd(){const el=$('upd');if(!el)return;el.textContent='Sprawd
    $('updBtn').onclick=async()=>{$('updBtn').textContent='AKTUALIZACJA…';try{await fetch(location.pathname,{cache:'reload'});await fetch('version.json',{cache:'reload'});}catch(e){}location.reload();};}
   else el.textContent='Masz najnowszą wersję.';}
  catch(e){if($('upd'))el.textContent='Nie udało się sprawdzić aktualizacji (brak sieci?).';}}
-function showMenu(){modal('<h2>SETTINGS</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><p><b>UPDATE //</b> v'+APPVER+' · '+APPDATE+'</p><p id="upd" style="opacity:.85"></p><button id="voBtn" class="alt">LEKTOR // '+(VO.on?'ON':'OFF')+'</button><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join(''),'GLOSSARY',showGloss,'ZAMKNIJ',null,'menu');
+function showMenu(){modal('<h2>SETTINGS</h2><p><b>NAZWA //</b> SLINGSHOOT <span style="opacity:.6">(robocza)</span></p><button id="voBtn" class="alt">LEKTOR // '+(VO.on?'ON':'OFF')+'</button><div class="row"><b>MISJE //</b></div>'+LEVELS.map((l,i)=>'<button class="alt" data-l="'+i+'">'+(i+1)+'. '+l.name.split('. ')[1]+'</button>').join('')+'<div class="row"><b>UPDATE //</b> v'+APPVER+' · '+APPDATE+'</div><p id="upd" style="opacity:.85"></p>','ZAMKNIJ',null,null,null,'menu');
  for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};checkUpd();
  $('voBtn').onclick=()=>{VO.on=!VO.on;try{localStorage.setItem('sl_vo',VO.on?'1':'0');}catch(e){}if(!VO.on)voStop();$('voBtn').textContent='LEKTOR // '+(VO.on?'ON':'OFF');};}
-function showGloss(){modal('<h2>GLOSSARY</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showMenu,'ZAMKNIJ',null,'gloss');}
+function showGloss(){modal('<h2>GLOSSARY</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showBrief,'ZAMKNIJ',null,'gloss');}
+// --- STEROWANIE (grafiki) i UKŁAD (edukacja)
+const SVG=(b)=>'<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#0f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
+const CTRL=[
+ [SVG('<line x1="4" y1="30" x2="44" y2="30"/><path d="M8 26v8M16 27v6M24 26v8M32 27v6M40 26v8"/><rect x="17" y="20" width="6" height="20" fill="#000"/>'),'DATA STARTU','Suwak pod przyciskami przesuwa dzień startu, okienko STARTING DATE pokazuje datę. Planety ruszają się razem z datą: szukaj chwili, gdy cel będzie we właściwym miejscu.'],
+ [SVG('<circle cx="30" cy="18" r="6"/><path d="M26 22 10 38" stroke-dasharray="3 3"/><circle cx="10" cy="38" r="3" fill="#0f0"/><path d="M34 14l8-8M37 6h5v5"/>'),'START','Przeciągnij od Ziemi do tyłu, jak gumkę procy. Kierunek linii = kierunek lotu, długość = siła impulsu (Δv).'],
+ [SVG('<circle cx="24" cy="24" r="9"/><path d="M24 4l-4 5h8zM24 44l-4-5h8zM4 24l5-4v8zM44 24l-5-4v8z" fill="#0f0"/>'),'JOYSTICK CORRECT','Precyzyjna korekta. Lewo/prawo obraca kierunek (HDG), góra/dół zmienia siłę (Δv). Im mocniej wychylisz, tym szybciej się zmienia. Strzałki = mały krok: 0,5° lub 0,01 km/s.'],
+ [SVG('<rect x="3" y="18" width="20" height="12"/><rect x="25" y="18" width="20" height="12" fill="#0f0"/><path d="M7 24h12" /><path d="M29 24h12" stroke="#000"/>'),'ENGINE / MANEUVER','Wybierasz, co koryguje joystick: ENGINE = impuls startowy, MANEUVER = manewr w locie. Wybrany przycisk świeci. To samo robi dotknięcie punktu startu lub rombu manewru na ekranie.'],
+ [SVG('<path d="M4 40C14 10 34 6 44 14" stroke-dasharray="3 3"/><path d="M24 15l5 5-5 5-5-5z" fill="#0f0"/><path d="M29 20l10-8"/>'),'MANEWR','Dotknij trasy lotu: pojawi się romb. W tym miejscu sonda odpali silnik w locie. Przeciągnij od rombu, by ustawić kierunek i siłę. Jeden manewr na misję, paliwo dzielone ze startem.'],
+ [SVG('<rect x="6" y="16" width="36" height="16"/><path d="M19 19l10 10M29 19 19 29"/>'),'RESET','Kasuje manewr. Start zostaje bez zmian.'],
+ [SVG('<rect x="4" y="16" width="40" height="16"/><text x="9" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X1</text><text x="20" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X2</text><text x="31" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X4</text>'),'SPEED','Tempo odtwarzania lotu. Każde naciśnięcie przełącza X1 → X2 → X4.'],
+ [SVG('<circle cx="24" cy="24" r="18"/><path d="M24 12v11"/><path d="M17 16a10 10 0 1 0 14 0"/>'),'ROCKET LAUNCH','Start misji: odliczanie, a potem lot. Przycisk świeci, gdy trasa jest gotowa.'],
+ [SVG('<circle cx="16" cy="30" r="4"/><circle cx="32" cy="18" r="4"/><path d="M12 34l-6 6M36 14l6-6M6 34v6h6M42 14V8h-6"/>'),'WIDOK','Dwa palce = powiększenie i przesuwanie mapy. Przeciągnięcie pustego miejsca = przesuwanie. Podwójne dotknięcie = cały układ.'],
+ [SVG('<path d="M6 8h36v8a18 18 0 0 1-36 0z"/><path d="M14 36h20M24 30v6"/>'),'PALIWO','Łuk u góry ekranu pokazuje zużyte Δv z budżetu: zielony = zapas, pomarańczowy = mało, czerwony = koniec. Gwiazdki = ocena, którą dostaniesz przy tym zużyciu.']];
+function showCtrl(){modal('<h2>STEROWANIE</h2>'+CTRL.map(c=>'<div class="ctl">'+c[0]+'<div><b>'+c[1]+' //</b><br>'+c[2]+'</div></div>').join(''),'WSTECZ',showBrief,'ZAMKNIJ',null,'ctrl');}
+const SYS=[
+ {k:'sun',n:'Słońce',c:'#ffcc4d',d:1392700,au:0,txt:'Gwiazda w centrum układu. Skupia 99,86% całej jego masy, dlatego to jej grawitacja wyznacza orbity wszystkich planet i trasę każdej sondy.',f:[['Średnica','1 392 700 km (109× Ziemia)'],['Masa','333 000 × Ziemia'],['Powierzchnia','ok. 5 500 °C'],['Światło do Ziemi','8 min 20 s']]},
+ {k:'mercury',n:'Merkury',c:'#b3aca3',d:4879,au:0.39,txt:'Najmniejsza planeta i najbliższa Słońcu. Krąży tak szybko, że dolecieć do niej trudniej niż do Plutona: sonda musi mocno wyhamować. MESSENGER zrobił to sześcioma przelotami obok Ziemi, Wenus i Merkurego.',f:[['Średnica','4 879 km'],['Odległość od Słońca','0,39 AU'],['Rok','88 dni'],['Doba słoneczna','176 dni'],['Masa','0,055 × Ziemia'],['Księżyce','0'],['Temperatura','od −180 do +430 °C']]},
+ {k:'venus',n:'Wenus',c:'#e8c47a',d:12104,au:0.72,txt:'Bliźniaczka Ziemi pod względem rozmiaru, ale pod gęstymi chmurami kwasu siarkowego panuje piekło: efekt cieplarniany grzeje ją bardziej niż Merkurego. Obraca się wstecz. Często służy jako proca dla sond lecących do wnętrza układu.',f:[['Średnica','12 104 km'],['Odległość od Słońca','0,72 AU'],['Rok','225 dni'],['Obrót','243 dni (wstecz)'],['Masa','0,82 × Ziemia'],['Księżyce','0'],['Temperatura','ok. 465 °C']]},
+ {k:'earth',n:'Ziemia',c:'#4fa3ff',d:12742,au:1,txt:'Nasza planeta i punkt startu każdej misji. Sonda zaczyna lot z prędkością Ziemi wokół Słońca, ok. 30 km/s, więc impuls startowy tylko ją zmienia. Odległość Ziemia–Słońce to 1 AU.',f:[['Średnica','12 742 km'],['Odległość od Słońca','1 AU = ok. 150 mln km'],['Rok','365,25 dnia'],['Doba','24 h'],['Prędkość orbitalna','29,8 km/s'],['Księżyce','1'],['Temperatura','średnio 15 °C']]},
+ {k:'mars',n:'Mars',c:'#e0603a',d:6779,au:1.52,txt:'Czerwona planeta: rdza żelaza w pyle, najwyższy wulkan układu (Olympus Mons) i ślady dawnej wody. Okno startowe na Marsa otwiera się co ok. 26 miesięcy, gdy planety są w dobrym ustawieniu.',f:[['Średnica','6 779 km'],['Odległość od Słońca','1,52 AU'],['Rok','687 dni'],['Doba','24 h 37 min'],['Masa','0,11 × Ziemia'],['Księżyce','2 (Fobos, Dejmos)'],['Temperatura','średnio −65 °C']]},
+ {k:'jupiter',n:'Jowisz',c:'#d9a066',d:139820,au:5.2,txt:'Największa planeta, gazowy olbrzym cięższy od wszystkich pozostałych planet razem. To najmocniejsza proca grawitacyjna w układzie: Pioneery, Voyagery, Cassini i New Horizons nabierały przy nim prędkości.',f:[['Średnica','139 820 km (11× Ziemia)'],['Odległość od Słońca','5,2 AU'],['Rok','11,9 roku'],['Doba','9 h 56 min'],['Masa','318 × Ziemia'],['Księżyce','ponad 90'],['Temperatura chmur','ok. −110 °C']]},
+ {k:'saturn',n:'Saturn',c:'#e6d28a',d:116460,au:9.58,txt:'Planeta z najbardziej okazałymi pierścieniami z lodu i skał. Jest tak lekka, że jej średnia gęstość jest mniejsza od wody. Voyager 1 i 2 przeleciały obok w 1980 i 1981, a Cassini badał Saturna przez 13 lat.',f:[['Średnica','116 460 km'],['Odległość od Słońca','9,58 AU'],['Rok','29,4 roku'],['Doba','10 h 33 min'],['Masa','95 × Ziemia'],['Księżyce','ponad 270'],['Temperatura chmur','ok. −140 °C']]},
+ {k:'uranus',n:'Uran',c:'#9fd8e0',d:50724,au:19.2,txt:'Lodowy olbrzym leżący na boku: jego oś jest przechylona o 98°, więc bieguny na zmianę przez 42 lata mają dzień i noc. Odwiedził go tylko Voyager 2, w 1986 roku, dzięki procy przy Saturnie.',f:[['Średnica','50 724 km'],['Odległość od Słońca','19,2 AU'],['Rok','84 lata'],['Doba','17 h 14 min (wstecz)'],['Masa','14,5 × Ziemia'],['Księżyce','29'],['Temperatura','ok. −195 °C']]},
+ {k:'neptune',n:'Neptun',c:'#4a6fe0',d:49244,au:30.1,txt:'Najdalsza planeta, odkryta w 1846 roku z obliczeń, zanim ktoś ją zobaczył. Wieją tam najszybsze wiatry w układzie, ponad 2 000 km/h. Voyager 2 doleciał do niego po 12 latach lotu i serii proc.',f:[['Średnica','49 244 km'],['Odległość od Słońca','30,1 AU'],['Rok','165 lat'],['Doba','16 h 6 min'],['Masa','17 × Ziemia'],['Księżyce','16'],['Temperatura','ok. −200 °C']]}];
+function glyph(p,r){const id='g'+p.k+Math.round(r),s=r*2+(p.k==='saturn'?r*1.6:4),c=s/2;
+ let g='<svg width="'+s+'" height="'+(r*2+4)+'" viewBox="'+(-c)+' '+(-r-2)+' '+s+' '+(r*2+4)+'"><defs><radialGradient id="'+id+'" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="'+p.c+'"/><stop offset="1" stop-color="#000"/></radialGradient></defs>';
+ if(p.k==='saturn')g+='<ellipse rx="'+(r*1.75)+'" ry="'+(r*0.42)+'" fill="none" stroke="#c9b77a" stroke-width="'+Math.max(1,r*0.16)+'"/>';
+ g+='<circle r="'+r+'" fill="url(#'+id+')"/>';
+ if(p.k==='jupiter')g+='<path d="M'+(-r*.92)+' '+(-r*.3)+'h'+(r*1.84)+'M'+(-r*.97)+' '+(r*.12)+'h'+(r*1.94)+'M'+(-r*.8)+' '+(r*.55)+'h'+(r*1.6)+'" stroke="#8a5a32" stroke-opacity=".55" stroke-width="'+Math.max(.8,r*.1)+'"/>';
+ if(p.k==='saturn')g+='<path d="M'+(-r*1.75)+' 0A'+(r*1.75)+' '+(r*.42)+' 0 0 0 '+(r*1.75)+' 0" fill="none" stroke="#c9b77a" stroke-width="'+Math.max(1,r*0.16)+'"/>';
+ return g+'</svg>';}
+const gR=p=>p.k==='sun'?26:Math.max(4,Math.min(22,Math.sqrt(p.d)/16));
+function showSys(){modal('<h2>UKŁAD SŁONECZNY</h2><p style="opacity:.8">Dotknij planety, by zobaczyć opis i dane.</p><div class="sys">'+SYS.map((p,i)=>'<div class="pl" data-i="'+i+'"><div class="pg">'+glyph(p,gR(p))+'</div><div><b>'+p.n+'</b><br><span>'+(p.au?String(p.au).replace('.',',')+' AU od Słońca':'gwiazda')+'</span></div></div>').join('')+'</div>','WSTECZ',showBrief,'ZAMKNIJ',null,'sys');
+ for(const el of $('ov').querySelectorAll('.pl'))el.onclick=()=>showPlanet(+el.dataset.i);}
+function showPlanet(i){const p=SYS[i];modal('<div class="big">'+glyph(p,p.k==='saturn'?46:60)+'</div><h2>'+p.n.toUpperCase()+'</h2><p>'+p.txt+'</p><dl class="fx">'+p.f.map(f=>'<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>').join('')+'</dl>','WSTECZ',showSys,'ZAMKNIJ',null,'planet');}
+
 // --- modal
 function closeOv(){const o=$('ov');o.style.display='none';o.dataset.v='';$('e2').style.visibility='';dirty=true;}
-function modal(html,btn,fn,btn2,fn2,tag){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';$('e2').style.visibility='hidden';dirty=true;const sc=o.querySelector('.sc'),bar=document.createElement('div');bar.className='bar';o.appendChild(bar);sc.scrollTop=0;
+function modal(html,btn,fn,btn2,fn2,tag,extra){const o=$('ov');o.innerHTML='<div class="sc">'+html+'</div><div class="bt"><div class="rw"><button id="mb">'+btn+'</button>'+(btn2?'<button id="mb2" class="alt">'+btn2+'</button>':'')+'</div>'+(extra?'<div class="rw sm">'+extra.map((x,i)=>'<button data-x="'+i+'">'+x[0]+'</button>').join('')+'</div>':'')+'</div>';o.style.display='flex';o.dataset.v=tag||'';$('e2').style.visibility='hidden';dirty=true;const sc=o.querySelector('.sc'),bar=document.createElement('div');bar.className='bar';o.appendChild(bar);sc.scrollTop=0;
  const upd=()=>{const h=sc.clientHeight,H=sc.scrollHeight;if(H<=h+1){bar.style.display='none';return;}bar.style.display='';const bh=Math.max(30,h*h/H);bar.style.height=bh+'px';bar.style.top=(sc.scrollTop/(H-h)*(h-bh))+'px';};
  sc.addEventListener('scroll',upd);requestAnimationFrame(upd);if(document.fonts)document.fonts.ready.then(upd);
  bar.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bar.setPointerCapture(e.pointerId);const y0=e.clientY,t0=sc.scrollTop,k=(sc.scrollHeight-sc.clientHeight)/(sc.clientHeight-bar.offsetHeight)/SC;
   const mv=ev=>{sc.scrollTop=t0+(ev.clientY-y0)*k;},up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);});
+ if(extra)for(const b of o.querySelectorAll('button[data-x]'))b.onclick=()=>extra[+b.dataset.x][1]();
  $('mb').onclick=()=>{closeOv();fn&&fn();};if(btn2)$('mb2').onclick=()=>{closeOv();fn2&&fn2();};}
-function showBrief(){modal('<h2>MISSION_0'+(LI+1)+'<br>'+MNAME()+' // '+PL[L.target].n+'</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p><div class="row"><b>STEROWANIE //</b></div><p>Suwak = data startu (STARTING DATE). Przeciągnij od Ziemi do tyłu = kierunek i siła startu. Joystick CORRECT = precyzyjna korekta: lewo/prawo obraca kierunek (HDG), góra/dół zmienia siłę (Δv); im mocniej wychylisz, tym szybciej; strzałki = mały krok. Co koryguje joystick, wybierasz przyciskiem ENGINE (start) / MANOUVER (manewr) albo dotykając punktu startu lub manewru na ekranie. Dotknij trasy = manewr. RESET usuwa manewr. SPEED = tempo lotu. ROCKET LAUNCH = start.</p><p><b>Widok //</b> dwa palce = powiększenie i przesuwanie, przeciągnięcie pustego miejsca = przesuwanie, podwójne dotknięcie = cały układ.</p><p><b>Manewr //</b> '+MANEUVER+'</p>',
- 'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info');}
+function showBrief(){modal('<h2>MISSION_0'+(LI+1)+'<br>'+MNAME()+' // '+PL[L.target].n+'</h2><p>'+L.brief+'</p><p><b>Cel //</b> '+L.goal+'</p><p><b>Strefa celu //</b> przerywany okrąg wokół planety, promień '+fmt(L.winR)+' AU.</p><p><b>Budżet //</b> '+fmt(L.budget)+' km/s Δv na start i manewr razem.</p>'+SCORE()+'<p><b>Wskazówka //</b> '+L.tip+'</p>',
+ 'PLANUJ MISJĘ',null,opt?'UKRYJ PODPOWIEDŹ':'PODPOWIEDŹ',hintPanel,'info',[['GLOSSARY',showGloss],['STEROWANIE',showCtrl],['UKŁAD',showSys]]);}
 function finish(){const r=sim.res,u=used();
  if(r.k==='win'){const st=Math.min(hintUsed?2:3,u<=L.stars[1]?3:u<=L.stars[0]?2:1),f=FACTS[L.target];say('stars'+st);
   modal('<h2>MISSION COMPLETE</h2><img class="photo" src="'+photoURL+'" alt="Zdjęcie planety"><div class="cap">Zdjęcie wykonane przez sondę '+MNAME()+' · '+plDate(dateOf(plan.t0+sim.pts[r.i][2]))+'</div><div class="stars">'+[0,1,2].map(i=>i<st?'<b style="animation-delay:'+(0.25+i*0.22)+'s">★</b>':'<b style="opacity:.25">★</b>').join('')+'</div><p>Zużyte Δv: '+u.toFixed(2)+' km/s · czas lotu: '+(sim.pts[r.i][2]*12).toFixed(0)+' mies.</p><div class="row">'+SCORE().replace(/<\/?p>/g,'')+'</div><div class="row"><b>'+f[0]+':</b> '+f[1]+'<br><br>'+f[2]+'</div><div class="row"><b>Naprawdę:</b> '+REAL[L.target]+'<br>Prawdziwa data startu: <b>'+plDate(new Date(Date.UTC(L.real[0],L.real[1]-1,L.real[2])))+'</b>, Twoja: '+plDate(dateOf(plan.t0))+'.</div>',
@@ -444,7 +487,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(plan.node&&!burn&&runT>=plan.node.t&&sim.nodeF){burn={t0:now};say('burn_start');}
   if(burn&&!VF.fly.be&&now-burn.t0>1700){VF.fly.be=true;say('burn_end');}
   if(burn&&now-burn.t0<1800)r*=0.03;
-  runT+=dt*r;const Tend=sim.pts[sim.res.i][2];
+  const Tend=sim.pts[sim.res.i][2];if(sim.res.k==='win'){const rem=Tend-runT;if(VF.slowR||rem<r){VF.slowR=VF.slowR||r;r=Math.max(Math.sqrt(VF.slowR*Math.max(rem,0)),VF.slowR*0.05);}}
+  runT+=dt*r;
   if(runT>=Tend){runT=Tend;state='end';endT0=now;if(sim.res.k==='win')photoURL=makePhoto();voStop();say({win:'success',crash:'fail_crash',sun:'fail_sun',out:'fail_out',time:'fail_miss'}[sim.res.k]||'fail_miss');}}
  if(state==='end'){dirty=true;if(now-endT0>(sim.res.k==='win'?2000:1400)){state='done';draw();hud();telem();finish();}}
  if(e1T&&now>e1T){e1T=0;e1msg='';e1();}

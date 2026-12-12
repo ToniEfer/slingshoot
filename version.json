@@ -1,5 +1,5 @@
 {
- "version": "0.12.2",
- "date": "09.12.2026",
- "notes": "Layout 1500 px (tło na szerokie ekrany), owalny ekran, działające przyciski i pasek przewijania w oknach, wyrównane napisy przycisków, poprawione włączanie lektora na telefonie."
+ "version": "0.13.0",
+ "date": "12.12.2026",
+ "notes": "Łagodne hamowanie przy udanym dolocie, nowe panele STEROWANIE (grafiki) i UKŁAD (planety z danymi), GLOSSARY w opisie misji, wersja na dole ustawień."
 }

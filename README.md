@@ -77,3 +77,10 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Joystick CORRECT: lewo/prawo = HDG, góra/dół = Δv; prędkość zmiany rośnie z wychyleniem; strzałki = krok 0,5° / 0,01 km/s.
 - Pod spodem: data startu, RESET (kasuje manewr), MANOUVER / ENGINE (świeci wybrany), SPEED X1/X2/X4.
 - Okna informacji w stylu screen_2. Czcionka Dosis wbudowana (fonts/).
+
+## v0.13 — panele edukacyjne
+- Udany dolot: w ostatnich 2 s animacja łagodnie hamuje (stałe opóźnienie do zera).
+- Opis misji: pod PLANUJ MISJĘ / PODPOWIEDŹ drugi rząd: GLOSSARY, STEROWANIE, UKŁAD.
+- STEROWANIE: każda zasada z prostą zieloną grafiką (SVG) i opisem.
+- UKŁAD: Słońce + 8 planet z nazwami i odległością; dotknięcie planety → powiększenie, opis i dane (średnica, rok, doba, masa, księżyce, temperatura).
+- Ustawienia: UPDATE i wersja na dole.

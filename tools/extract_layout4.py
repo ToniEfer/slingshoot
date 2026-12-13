@@ -3,7 +3,7 @@ import pymupdf as fitz, json
 from PIL import Image
 Z=3;SRC='SLING_layout_4.ai';Y1,Y2=345,347
 DYN=[(40,688,120,712),(40,732,120,756),(40,776,120,800),(316,776,344,800),(150,784,262,810)]  # ENGINE, MANEUVER, RESET, X2, data → HTML
-CUT={'knob':(150,664,262,774),'start_on':(286,664,374,752),'thumb4':(142,820,174,876),'btn_on':(34,763.9,126.2,816)}
+CUT={'knob':(150,664,262,774),'start_on':(286,664,374,752),'thumb4':(142,820,174,876),'btn_on':(34,772.2,126.2,816)}
 def render(d,on,alpha=False):
     for u in d.layer_ui_configs(): d.set_layer_ui_config(u['number'],action=0 if u['text'] in on else 2)
     px=d[0].get_pixmap(matrix=fitz.Matrix(Z,Z),alpha=alpha);return Image.frombytes('RGBA' if alpha else 'RGB',(px.width,px.height),px.samples)

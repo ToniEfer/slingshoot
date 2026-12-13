@@ -43,9 +43,9 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #knob{transition:transform .18s ease-out}
 #startOn{filter:grayscale(1) brightness(.75);transition:filter .25s}#startOn.on{filter:none}#startOn.fly{animation:glow 1.2s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 6px #ff9a1e)}}
-.lbl{position:absolute;left:43px;width:74px;height:34px;line-height:34px;transform:translateY(6px);text-align:center;font:600 12px Dosis,sans-serif;color:#666;pointer-events:none}
+.lbl{position:absolute;left:43px;width:74px;height:34px;line-height:34px;transform:translateY(8.7px);text-align:center;font:600 12px Dosis,sans-serif;color:#666;pointer-events:none}
 .lbl.on{color:#fff}.btnOn{display:none}.btnOn.on{display:block}
-#dateTx{left:130px;width:152px;top:786.3px;height:22px;line-height:22px;transform:translateY(2px);white-space:pre;font-size:18px}#spd{left:313px;width:34px;top:771px;color:#fff;font-size:14px}#spd span.on{color:#f7931e}
+#dateTx{left:130px;width:152px;top:786.3px;height:22px;line-height:22px;transform:translateY(0.3px);white-space:pre;font-size:18px}#spd{left:313px;width:34px;top:771px;color:#fff;font-size:14px;transform:translateY(7.6px)}#spd span.on{color:#f7931e}
 #track{left:86px;top:828px;width:240px;height:40px;cursor:ew-resize}
 #optTick{top:838px;width:2px;height:15px;background:#fff;box-shadow:0 0 3px #f7931e;display:none;pointer-events:none}
 .press{transition:filter .1s}.press.dn{filter:brightness(.85)}
@@ -59,8 +59,8 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 <div id="e2" class="abs"></div>
 <img id="knob" class="spr" src="img/knob.png" alt="" style="left:164.67px;top:681px;width:82.33px;height:83px">
 <img id="startOn" class="spr" src="img/start_on.png" alt="" style="left:297.67px;top:680px;width:64.33px;height:64.33px">
-<img id="onEng" class="spr btnOn" src="img/btn_on.png" alt="" style="left:37px;top:676px;width:86px;height:48.67px">
-<img id="onMan" class="spr btnOn" src="img/btn_on.png" alt="" style="left:37px;top:720px;width:86px;height:48.67px">
+<img id="onEng" class="spr btnOn" src="img/btn_on.png" alt="" style="left:37px;top:684.33px;width:86px;height:40.33px">
+<img id="onMan" class="spr btnOn" src="img/btn_on.png" alt="" style="left:37px;top:728.33px;width:86px;height:40.33px">
 <div id="lEng" class="lbl" style="top:683px">ENGINE</div>
 <div id="lMan" class="lbl" style="top:727px">MANEUVER</div>
 <div class="lbl on" style="top:771px">RESET</div>
@@ -119,7 +119,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.15.0',APPDATE='13.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.15.1',APPDATE='13.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(534+EX)+'px';$('ov').style.height=(444.75+EX)+'px';$('ov').style.top=(122-EX)+'px';
@@ -164,13 +164,17 @@ function hud(){const b=L.budget,u=used(),set=lmag()>=0.05;dirty=true;
  if(state==='plan'){if(!set)e2('STANDBY','T−0',[['Δv','--'],['HDG','--'],['PRO','--'],['RAD','--'],['C3','--'],['FUEL REM',b.toFixed(2)+' km/s']]);
   else if(nodeMode)e2('MANEUVER NODE','T+'+Math.round(plan.node.t*365.25)+' d',burnRows(plan.node,b-lmag(),false));
   else e2('DEPARTURE BURN','T−0',burnRows(plan.launch,b-nmag(),true));}}
-function drawGauge(){const u=used(),b=L.budget,f=Math.min(1,u/b),y0=-78,gr=1920.8,gx=206,gy=90+gr+y0,ha=Math.asin(165/gr),A=a=>-Math.PI/2+a;
- ctx.lineCap='butt';const seg=(f0,f1,c)=>{ctx.strokeStyle=c;ctx.lineWidth=3.79;ctx.beginPath();ctx.arc(gx,gy,gr,A(-ha+2*ha*f0),A(-ha+2*ha*f1));ctx.stroke();};
+const GP=(()=>{const bz=(p,t)=>{const m=1-t;return[m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6],m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]];};
+ const A=[41,97.1,90.32,90,146.45,90,206,90],B=[206,90,265.55,90,321.68,90,371,97.1],pts=[];for(const c of [A,B])for(let i=0;i<=60;i++)if(c===A||i)pts.push(bz(c,i/60));
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const T=L[L.length-1];
+ const at=f=>{const d=f*T;let i=1;while(i<L.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1),a=pts[i-1],b=pts[i];return{p:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],n:[-(b[1]-a[1])/(L[i]-L[i-1]),(b[0]-a[0])/(L[i]-L[i-1])]};};return{at};})();
+function drawGauge(){const u=used(),b=L.budget,f=Math.min(1,u/b),y0=-78;ctx.save();ctx.translate(0,y0);ctx.lineCap='butt';
+ const seg=(f0,f1,c)=>{ctx.strokeStyle=c;ctx.lineWidth=3.79;ctx.beginPath();for(let i=0;i<=40;i++){const q=GP.at(f0+(f1-f0)*i/40).p;i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();};
  seg(0,0.778,'#96cc3b');seg(0.778,0.889,'#ff941f');seg(0.889,1,'#ff1c24');
- const P=(t,r)=>{const a=A(-ha+2*ha*t);return[gx+Math.cos(a)*r,gy+Math.sin(a)*r];};
- ctx.fillStyle='#96cc3b';ctx.beginPath();ctx.arc(...P(0,gr),1.6,0,7);ctx.fill();ctx.fillStyle='#ff1c24';ctx.beginPath();ctx.arc(...P(1,gr),1.6,0,7);ctx.fill();
- ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.5;ctx.beginPath();for(let i=0;i<=40;i++){const q=P(i/40,gr-3-(i%5?0:2)),w=P(i/40,gr+3+(i%5?0:2));ctx.moveTo(...q);ctx.lineTo(...w);}ctx.stroke();
- ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(...P(f,gr-6));ctx.lineTo(...P(f,gr+6));ctx.stroke();
+ ctx.fillStyle='#96cc3b';ctx.beginPath();ctx.arc(41,97.1,1.6,0,7);ctx.fill();ctx.fillStyle='#ff1c24';ctx.beginPath();ctx.arc(371,97.1,1.6,0,7);ctx.fill();
+ const tk=(t,r1,r2)=>{const g=GP.at(t);ctx.moveTo(g.p[0]+g.n[0]*r1,g.p[1]+g.n[1]*r1);ctx.lineTo(g.p[0]+g.n[0]*r2,g.p[1]+g.n[1]*r2);};
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.5;ctx.beginPath();for(let i=0;i<=40;i++){const e=i%5?3:5;tk(i/40,-e,e);}ctx.stroke();
+ ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.beginPath();tk(f,-6,6);ctx.stroke();ctx.restore();
  const st=u<=L.stars[1]?3:u<=L.stars[0]?2:1;ctx.font='600 12px Dosis,sans-serif';ctx.textAlign='right';ctx.fillStyle=zoneCol(f);ctx.fillText('★'.repeat(st),176,113.3+y0);
  ctx.textAlign='left';ctx.font='600 13.08px Dosis,sans-serif';ctx.fillStyle='#fff';ctx.fillText('∆v '+u.toFixed(1)+'/'+b.toFixed(1)+' km/s',180,113.3+y0);}
 function telem(){if(!sim)return;const ci=curIdx(),p=sim.pts[ci],q=sim.pts[Math.max(0,ci-1)],dt=(p[2]-q[2])||1e-6,T=PL[L.target],tq=ppos(T,plan.t0+p[2]);
@@ -184,7 +188,7 @@ function hint(t){e1msg=t;e1T=performance.now()+4000;e1();}
 // --- drawing
 function circle(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,7);f?ctx.fill():ctx.stroke();}
 function worldRing(cx,cy,rad){ctx.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.2832,s=w2s(cx+rad*Math.cos(a),cy+rad*Math.sin(a));i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);}ctx.stroke();}
-function clipOval(){const a=372.5,b=267,y1=267,y2=y1+EX;ctx.beginPath();ctx.ellipse(206,y1,a,b,0,Math.PI,2*Math.PI);ctx.lineTo(206+a,y2);ctx.ellipse(206,y2,a,b,0,0,Math.PI);ctx.closePath();ctx.clip();}
+function clipOval(){const t=-78,b=-78+EX;ctx.beginPath();ctx.moveTo(-166.5,345+t);ctx.bezierCurveTo(-166.5,78+t,0.27,78+t,206,78+t);ctx.bezierCurveTo(411.73,78+t,578.5,78+t,578.5,345+t);ctx.lineTo(578.5,345+b);ctx.bezierCurveTo(578.5,612+b,411.73,612+b,206,612+b);ctx.bezierCurveTo(0.27,612+b,-166.5,612+b,-166.5,345+b);ctx.closePath();ctx.clip();}
 function draw(){ctx.clearRect(0,0,W,H);ctx.save();clipOval();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if($('ov').style.display!=='flex')drawMap();ctx.restore();}
 function drawMap(){
  for(const s of stars){ctx.fillStyle='rgba(255,255,255,'+s[3]+')';ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2]);}

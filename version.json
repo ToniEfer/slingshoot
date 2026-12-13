@@ -1,5 +1,5 @@
 {
- "version": "0.15.0",
+ "version": "0.15.1",
  "date": "13.12.2026",
- "notes": "Layout 4: ENGINE / MANEUVER / RESET w kolumnie, przycisk SPEED z wartością, data nad suwakiem, nowy wskaźnik paliwa i ekran."
+ "notes": "Poprawki layoutu 4: zakrzywione końce paska paliwa, kształt ekranu z pliku, wyśrodkowane napisy na przyciskach."
 }

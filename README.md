@@ -84,3 +84,8 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - STEROWANIE: każda zasada z prostą zieloną grafiką (SVG) i opisem.
 - UKŁAD: Słońce + 8 planet z nazwami i odległością; dotknięcie planety → powiększenie, opis i dane (średnica, rok, doba, masa, księżyce, temperatura).
 - Ustawienia: UPDATE i wersja na dole.
+
+## v0.14 — layout 3
+- Grafika z `SLING_layout_3.ai` (`python3 tools/extract_layout3.py`): Layer 16 = tło, screen = owal ekranu, Layout = elementy aktywne (gałka, START, suwak, przyciski).
+- Przyciski − / + przy suwaku: data ±1 dzień, przytrzymanie = powtarzanie.
+- STEROWANIE: każda zasada = nazwa, animacja (SVG/SMIL, kształty i napisy jak w grze + palec), opis.

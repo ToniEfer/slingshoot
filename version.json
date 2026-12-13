@@ -1,5 +1,5 @@
 {
- "version": "0.13.0",
- "date": "12.12.2026",
- "notes": "Łagodne hamowanie przy udanym dolocie, nowe panele STEROWANIE (grafiki) i UKŁAD (planety z danymi), GLOSSARY w opisie misji, wersja na dole ustawień."
+ "version": "0.14.0",
+ "date": "13.12.2026",
+ "notes": "Layout 3: nowe rozmiary panelu, przyciski −/+ (data ±1 dzień), STEROWANIE z animacjami."
 }

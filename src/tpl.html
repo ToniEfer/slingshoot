@@ -13,7 +13,7 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #lower{position:absolute;left:0;top:0;width:412px;height:891px;pointer-events:none}#lower .hit,#lower #track{pointer-events:auto}
 .abs{position:absolute}
 .scr{position:absolute;left:0;top:72px;width:412px;height:554px}
-#bWide{position:absolute;left:-544px;top:0;width:1500px;height:891px;pointer-events:none}
+
 #ov{position:absolute;pointer-events:auto;left:30px;top:130px;width:352px;height:448px;color:#0f0;font:400 15.26px/20px Dosis,sans-serif;flex-direction:column}
 #ov .sc{flex:1;min-height:0;touch-action:pan-y;overflow:auto;padding-right:16px;scrollbar-width:none}#ov .bar{position:absolute;right:0;top:0;width:5px;background:#0f0;touch-action:none;cursor:grab}#ov .bar::before{content:'';position:absolute;left:-12px;right:-12px;top:0;bottom:0}#ov .bt{display:flex;gap:12px;padding:18px 10px 0;flex:none}#ov .bt button{flex:1;margin:0;height:40px}
 #ov .sc::-webkit-scrollbar{display:none}
@@ -24,7 +24,7 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #ov button{display:block;width:100%;margin-top:10px;padding:0;height:40px;background:#000;border:1.15px solid #0f0;color:#0f0;font:400 15.26px Dosis,sans-serif;border-radius:0}
 #ov button.alt{border-color:#0f0;color:#0f0}
 #ov .bt{flex-direction:column;gap:8px}#ov .bt .rw{display:flex;gap:12px}#ov .bt .rw button{flex:1;margin:0}#ov .bt .rw.sm button{height:30px;font-size:13px}
-#ov .ctl{display:flex;gap:12px;align-items:flex-start;margin:10px 0}#ov .ctl svg{flex:none}
+#ov .ctl{margin:12px 0 4px;border-top:1px solid rgba(0,255,0,.3);padding-top:8px}#ov .ctl .anim{display:block;width:100%;height:auto;margin:6px 0 4px;background:rgba(0,255,0,.04)}#ov .ctl p{margin:0}
 #ov .sys{position:relative;margin-top:6px}#ov .sys::before{content:'';position:absolute;left:28px;top:20px;bottom:20px;border-left:1px dashed rgba(0,255,0,.45)}
 #ov .pl{display:flex;align-items:center;gap:12px;padding:5px 0;cursor:pointer;position:relative}#ov .pl .pg{width:56px;display:flex;justify-content:center;flex:none}#ov .pl span{opacity:.75}#ov .pl:active{background:rgba(0,255,0,.12)}
 #ov .big{display:flex;justify-content:center;padding:6px 0;animation:grow .5s cubic-bezier(.2,1.3,.4,1) both}@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
@@ -33,7 +33,7 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #ov .stars{font-size:26px;color:#ffd76a;letter-spacing:4px}
 .stars b{display:inline-block;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
-#e1{left:30px;top:704.8px;width:118px;font:400 9.81px/9px Dosis,sans-serif;color:#000;pointer-events:none}#e1 div{min-height:9px;padding-left:18px;position:relative}#e1 div b{position:absolute;left:0;font-weight:400}
+#e1{left:22px;top:699.9px;width:118px;font:600 11.99px/12px Dosis,sans-serif;color:#000;pointer-events:none}#e1 div{min-height:12px;padding-left:18px;position:relative}#e1 div b{position:absolute;left:0;font-weight:600}
 #e2{left:94.4px;top:547px;width:223.3px;font:400 9.81px/9px Dosis,sans-serif;color:#fff;pointer-events:none}
 #e2 .t{font-weight:600;width:95.3px;white-space:nowrap;display:flex;justify-content:space-between;margin-bottom:8.3px}
 #e2 .g{display:flex;justify-content:space-between}#e2 .g>div{width:95.3px}#e2 .r{display:flex;justify-content:space-between}
@@ -43,46 +43,44 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #knob{transition:transform .18s ease-out}
 #startOn{filter:grayscale(1) brightness(.75);transition:filter .25s}#startOn.on{filter:none}#startOn.fly{animation:glow 1.2s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 6px #ff9a1e)}}
-.lbl{position:absolute;top:807.67px;height:23.33px;line-height:23.33px;transform:translateY(5.3px);text-align:center;font:600 9px Dosis,sans-serif;color:#666;pointer-events:none}
+.lbl{position:absolute;top:803px;height:24px;line-height:24px;transform:translateY(4px);text-align:center;font:600 12px Dosis,sans-serif;color:#666;pointer-events:none}
 .lbl.on{color:#fff}.btnOn{display:none}.btnOn.on{display:block}
-#dateTx{left:30px;width:80px;white-space:pre}#spd span{position:absolute;width:14px;text-align:center}#spd span.on{color:#f7931e}
-#track{left:24px;top:836px;width:364px;height:34px;cursor:ew-resize}
-#optTick{top:843px;width:2px;height:15px;background:#fff;box-shadow:0 0 3px #f7931e;display:none;pointer-events:none}
+#dateTx{left:22px;width:103px;white-space:pre;color:#fff;font-size:14px}#spd{color:#fff}#spd span{position:absolute;width:16px;text-align:center}#spd span.on{color:#f7931e}
+#track{left:50px;top:827px;width:312px;height:28px;cursor:ew-resize}
+#optTick{top:833px;width:2px;height:15px;background:#fff;box-shadow:0 0 3px #f7931e;display:none;pointer-events:none}
 .press{transition:filter .1s}.press.dn{filter:brightness(.85)}
 </style></head><body>
 <div id="app">
-<img id="bWide" src="img/base_wide.jpg" alt="">
 <img id="bTop" class="bimg" src="img/base_top.jpg" alt=""><img id="bMid" class="bimg" src="img/base_mid.jpg" alt="" style="object-fit:fill"><img id="bBot" class="bimg" src="img/base_bot.jpg" alt="">
 <canvas id="c" class="scr"></canvas>
 <div id="lower">
 <div id="ov" style="display:none"></div>
 <div id="e2" class="abs"></div>
 <div id="e1" class="abs"></div>
-<img id="knob" class="spr" src="img/knob.png" alt="" style="left:171.67px;top:702.33px;width:68.67px;height:70px">
-<img id="startOn" class="spr" src="img/start_on.png" alt="" style="left:299.33px;top:707.33px;width:56.33px;height:56.33px">
-<img class="spr" src="img/btn_or.png" alt="" style="left:110.33px;top:807.67px;width:63.33px;height:23.33px" id="bReset">
-<img class="spr" src="img/btn_wh.png" alt="" style="left:174.33px;top:807.67px;width:63.33px;height:23.33px">
-<img class="spr" src="img/btn_wh.png" alt="" style="left:238.33px;top:807.67px;width:63.33px;height:23.33px">
-<img id="onMan" class="spr btnOn" src="img/btn_or.png" alt="" style="left:174.33px;top:807.67px;width:63.33px;height:23.33px">
-<img id="onEng" class="spr btnOn" src="img/btn_or.png" alt="" style="left:238.33px;top:807.67px;width:63.33px;height:23.33px">
+<img id="knob" class="spr" src="img/knob.png" alt="" style="left:160.67px;top:688.67px;width:90px;height:90.67px">
+<img id="startOn" class="spr" src="img/start_on.png" alt="" style="left:298px;top:699px;width:64.33px;height:64.33px">
+<img id="onMan" class="spr btnOn" src="img/btn_man_on.png" alt="" style="left:175px;top:802px;width:71px;height:26px">
+<img id="onEng" class="spr btnOn" src="img/btn_eng_on.png" alt="" style="left:247px;top:802px;width:71px;height:26px">
 <div id="dateTx" class="lbl"></div>
-<div class="lbl on" style="left:110.33px;width:63.33px">RESET</div>
-<div id="lMan" class="lbl" style="left:174.33px;width:63.33px">MANEUVER</div>
-<div id="lEng" class="lbl" style="left:238.33px;width:63.33px">ENGINE</div>
-<div id="spd" class="lbl" style="left:302px;width:80px"><span style="left:20px">X1</span><span style="left:31.7px">X2</span><span style="left:46.5px">X4</span></div>
+<div class="lbl on" style="left:126px;width:48px">RESET</div>
+<div id="lMan" class="lbl" style="left:175px;width:71px">MANEUVER</div>
+<div id="lEng" class="lbl" style="left:247px;width:71px">ENGINE</div>
+<div id="spd" class="lbl" style="left:319px;width:71px"><span style="left:11px">X1</span><span style="left:27px">X2</span><span style="left:43px">X4</span></div>
 <div id="optTick" class="abs"></div>
-<img id="thumb" class="spr" src="img/thumb2.png" alt="" style="top:838.67px;width:15.67px;height:27.67px">
+<img id="thumb" class="spr" src="img/thumb3.png" alt="" style="top:827.6px;width:22.33px;height:30.33px">
 <div id="track" class="abs"></div>
-<div id="hJoy" class="hit" style="left:168px;top:695px;width:76px;height:76px" title="CORRECT"></div>
-<div id="aU" class="hit" style="left:193px;top:665px;width:26px;height:24px" title="Δv +"></div>
-<div id="aD" class="hit" style="left:193px;top:776px;width:26px;height:24px" title="Δv −"></div>
-<div id="aL" class="hit" style="left:136px;top:719px;width:24px;height:26px" title="HDG −"></div>
-<div id="aR" class="hit" style="left:252px;top:719px;width:24px;height:26px" title="HDG +"></div>
-<div id="hGo" class="hit" style="left:299px;top:704px;width:58px;height:58px" title="ROCKET LAUNCH"></div>
-<div id="hR" class="hit" style="left:110px;top:806px;width:64px;height:26px;border-radius:3px" title="RESET"></div>
-<div id="hMan" class="hit" style="left:174px;top:806px;width:64px;height:26px;border-radius:3px" title="MANEUVER"></div>
-<div id="hEng" class="hit" style="left:238px;top:806px;width:64px;height:26px;border-radius:3px" title="ENGINE"></div>
-<div id="hS" class="hit" style="left:302px;top:806px;width:80px;height:26px;border-radius:3px" title="SPEED"></div>
+<div id="hJoy" class="hit" style="left:168px;top:690px;width:76px;height:76px" title="CORRECT"></div>
+<div id="aU" class="hit" style="left:192px;top:655px;width:28px;height:26px" title="Δv +"></div>
+<div id="aD" class="hit" style="left:192px;top:774px;width:28px;height:26px" title="Δv −"></div>
+<div id="aL" class="hit" style="left:133px;top:714px;width:26px;height:28px" title="HDG −"></div>
+<div id="aR" class="hit" style="left:253px;top:714px;width:26px;height:28px" title="HDG +"></div>
+<div id="hGo" class="hit" style="left:299px;top:697px;width:62px;height:62px" title="ROCKET LAUNCH"></div>
+<div id="hR" class="hit" style="left:126px;top:802px;width:48px;height:26px;border-radius:3px" title="RESET"></div>
+<div id="hMan" class="hit" style="left:175px;top:802px;width:71px;height:26px;border-radius:3px" title="MANEUVER"></div>
+<div id="hEng" class="hit" style="left:247px;top:802px;width:71px;height:26px;border-radius:3px" title="ENGINE"></div>
+<div id="hS" class="hit" style="left:319px;top:802px;width:71px;height:26px;border-radius:3px" title="SPEED"></div>
+<div id="dMin" class="hit" style="left:20px;top:827px;width:28px;height:27px;border-radius:4px" title="−1 dzień"></div>
+<div id="dPls" class="hit" style="left:364px;top:827px;width:28px;height:27px;border-radius:4px" title="+1 dzień"></div>
 </div>
 <div id="hInfo" class="hit" style="left:327px;top:20px;width:30px;height:30px" title="MISSION DETAILS"></div>
 <div id="hMenu" class="hit" style="left:357px;top:20px;width:30px;height:30px" title="USTAWIENIA"></div>
@@ -121,7 +119,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.13.0',APPDATE='12.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.14.0',APPDATE='13.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(554+EX)+'px';$('ov').style.height=(448+EX)+'px';$('ov').style.top=(130-EX)+'px';
@@ -154,26 +152,26 @@ function e2(title,tt,rows){const col=a=>'<div>'+a.map(r=>'<div class="r"><span>'
  $('e2').innerHTML='<div class="t"><span>'+title+'</span><span>'+tt+'</span></div><div class="g">'+col(rows.slice(3,6))+col(rows.slice(0,3))+'</div>';}
 function burnRows(b,max,dep){const m=Math.hypot(b.pro,b.rad),h=m>0?Math.atan2(b.rad,b.pro)*57.2958:0,rem=Math.max(0,max-m);
  return[['Δv',m.toFixed(2)+' km/s'],['HDG',(h>=0?'+':'−')+Math.abs(h).toFixed(1).padStart(5,'0')+'°'],['PRO',sg(b.pro)],['RAD',sg(b.rad)],dep?['C3',(m*m).toFixed(1)+' km²/s²']:['T+',Math.round(plan.node.t*365.25)+' d'],['FUEL REM',rem.toFixed(2)+' km/s']];}
-const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],SL0=33.3,SL1=378.7;
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],SL0=60.74,SL1=351.26;
 const zoneCol=f=>f<0.777?'#96cc3b':f<0.887?'#f7931e':'#e8080a';
 function hud(){const b=L.budget,u=used(),set=lmag()>=0.05;dirty=true;
  const nodeMode=mode==='node'&&!!plan.node;$('onMan').classList.toggle('on',nodeMode);$('onEng').classList.toggle('on',!nodeMode);$('lMan').classList.toggle('on',nodeMode);$('lEng').classList.toggle('on',!nodeMode);
  $('startOn').classList.toggle('on',(set&&!!sim)||state!=='plan');$('startOn').classList.toggle('fly',state==='count'||state==='run');
  [...$('spd').children].forEach((e,i)=>e.classList.toggle('on',[1,2,4][i]===spd));
- const d=dateOf(plan.t0);$('dateTx').textContent=d.getUTCDate()+'  |  '+MON[d.getUTCMonth()]+'  |  '+d.getUTCFullYear();
- $('thumb').style.left=(SL0+plan.t0*365.25/L.days*(SL1-SL0)-7.83)+'px';
+ const d=dateOf(plan.t0);$('dateTx').textContent=d.getUTCDate()+' | '+MON[d.getUTCMonth()]+' | '+d.getUTCFullYear();
+ $('thumb').style.left=(SL0+plan.t0*365.25/L.days*(SL1-SL0)-11.08)+'px';
  const ot=$('optTick');if(opt){ot.style.display='block';ot.style.left=(SL0+opt.d/L.days*(SL1-SL0)-1)+'px';}else ot.style.display='none';
  e1();
  if(state==='plan'){if(!set)e2('STANDBY','T−0',[['Δv','--'],['HDG','--'],['PRO','--'],['RAD','--'],['C3','--'],['FUEL REM',b.toFixed(2)+' km/s']]);
   else if(nodeMode)e2('MANEUVER NODE','T+'+Math.round(plan.node.t*365.25)+' d',burnRows(plan.node,b-lmag(),false));
   else e2('DEPARTURE BURN','T−0',burnRows(plan.launch,b-nmag(),true));}}
-function drawGauge(){const u=used(),b=L.budget,f=Math.min(1,u/b),y0=-72,gr=504.4,gx=206,gy=591.3+y0,ha=Math.asin(176/gr),A=a=>-Math.PI/2+a;
+function drawGauge(){const u=used(),b=L.budget,f=Math.min(1,u/b),y0=-72,gr=568.7,gx=206,gy=655.8+y0,ha=Math.asin(177.5/gr),A=a=>-Math.PI/2+a;
  const seg=(f0,f1,c)=>{ctx.strokeStyle=c;ctx.lineWidth=3.79;ctx.beginPath();ctx.arc(gx,gy,gr,A(-ha+2*ha*f0),A(-ha+2*ha*f1));ctx.stroke();};
  seg(0,0.777,'#96cc3b');seg(0.777,0.887,'#f7931e');seg(0.887,1,'#e8080a');
  ctx.strokeStyle='#ccc';ctx.lineWidth=.38;ctx.beginPath();for(let i=0;i<=36;i++){const a=A(-ha-0.0005+i*(2*ha+0.001)/36),c=Math.cos(a),s2=Math.sin(a);ctx.moveTo(gx+c*(gr-4.5),gy+s2*(gr-4.5));ctx.lineTo(gx+c*(gr+5.5),gy+s2*(gr+5.5));}ctx.stroke();
  const a=A(-ha+2*ha*f),c=Math.cos(a),s2=Math.sin(a);ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(gx+c*(gr-5),gy+s2*(gr-5));ctx.lineTo(gx+c*(gr+6),gy+s2*(gr+6));ctx.stroke();
- const st=u<=L.stars[1]?3:u<=L.stars[0]?2:1;ctx.font='600 8.5px Dosis,sans-serif';ctx.textAlign='right';ctx.fillStyle=zoneCol(f);ctx.fillText('★'.repeat(st),184.5,113.4+y0);
- ctx.textAlign='left';ctx.font='400 9.81px Dosis,sans-serif';ctx.fillStyle='#fff';ctx.fillText('∆v '+u.toFixed(1)+'/'+b.toFixed(1)+' km/s',186.9,113.4+y0);}
+ const st=u<=L.stars[1]?3:u<=L.stars[0]?2:1;ctx.font='600 8.5px Dosis,sans-serif';ctx.textAlign='right';ctx.fillStyle=zoneCol(f);ctx.fillText('★'.repeat(st),176.5,112.5+y0);
+ ctx.textAlign='left';ctx.font='400 9.81px Dosis,sans-serif';ctx.fillStyle='#fff';ctx.fillText('∆v '+u.toFixed(1)+'/'+b.toFixed(1)+' km/s',180,112.5+y0);}
 function telem(){if(!sim)return;const ci=curIdx(),p=sim.pts[ci],q=sim.pts[Math.max(0,ci-1)],dt=(p[2]-q[2])||1e-6,T=PL[L.target],tq=ppos(T,plan.t0+p[2]);
  const td=Math.round(p[2]*365.25),now=performance.now();
  if(burn&&now-burn.t0<1800){const k=(now-burn.t0)/1800;e2('MANEUVER BURN','T+'+td+' d',[['Δv',nmag().toFixed(2)+' km/s'],['PRO',sg(plan.node.pro)],['RAD',sg(plan.node.rad)],['',''],['',''],['STATUS',k<.85?'ENGINE ON':'CUTOFF']]);return;}
@@ -312,7 +310,7 @@ function adjust(dh,dm){if(state!=='plan')return false;if(lmag()<0.05){hint('najp
  const tgt=(mode==='node'&&plan.node)?plan.node:plan.launch,isN=tgt===plan.node;let m=Math.hypot(tgt.pro,tgt.rad),h=m>0?Math.atan2(tgt.rad,tgt.pro):0;
  h+=dh*Math.PI/180;m+=dm;const max=isN?L.budget-lmag():L.budget-nmag();if(m>max){m=max;if(!e1msg)hint(isN?'brak Δv na manewr':'limit paliwa');}
  m=Math.max(isN?0:0.05,m);tgt.pro=m*Math.cos(h);tgt.rad=m*Math.sin(h);need=true;hud();return true;}
-const JC=[206,732.7],JR=30;
+const JC=[206,728],JR=30;
 function joyMove(ev){const p=appPt(ev);let dx=(p[0]-JC[0])/JR,dy=(p[1]-EX-JC[1])/JR;const n=Math.hypot(dx,dy);if(n>1){dx/=n;dy/=n;}joy.dx=dx;joy.dy=dy;
  $('knob').style.transform='translate('+(dx*5).toFixed(2)+'px,'+(dy*5).toFixed(2)+'px)';}
 function joyTick(dt){if(!joy)return;const q=v=>Math.sign(v)*v*v;const dh=-q(joy.dx)*30*dt,dm=-q(joy.dy)*0.5*dt;if(Math.abs(dh)>1e-5||Math.abs(dm)>1e-6)adjust(dh,dm);}
@@ -323,6 +321,10 @@ $('hJoy').addEventListener('wheel',e=>{e.preventDefault();adjust(0,e.deltaY>0?-0
 function panelMove(ev){const p=appPt(ev);if(drag.k==='joy'){joyMove(ev);return;}
  if(drag.k==='date'){const f=Math.max(0,Math.min(1,(p[0]-SL0)/(SL1-SL0)));plan.t0=Math.round(f*L.days)/365.25;need=true;hud();}}
 $('track').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state!=='plan')return;drag={k:'date'};panelMove(e);});
+function dayStep(k){if(state!=='plan')return;const d=Math.round(plan.t0*365.25)+k;if(d<0||d>L.days)return;plan.t0=d/365.25;need=true;hud();}
+for(const [id,k] of [['dMin',-1],['dPls',1]]){const el=$(id);let tm=0;const stop=()=>{clearTimeout(tm);tm=0;};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dayStep(k);const rep=(dl)=>{tm=setTimeout(()=>{dayStep(k);rep(70);},dl);};rep(420);});
+ for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,stop);}
 $('hS').onclick=()=>{spd=spd===1?2:spd===2?4:1;hud();};
 $('hEng').onclick=()=>{if(state!=='plan')return;mode='launch';if(lmag()<0.05)hint('najpierw ustaw start na ekranie');hud();dirty=true;};
 $('hMan').onclick=()=>{if(state!=='plan')return;if(!plan.node){hint(lmag()<0.05?'najpierw ustaw start na ekranie':'dotknij niebieskiej trasy, by dodać manewr');return;}mode='node';hud();dirty=true;};
@@ -343,20 +345,72 @@ function showMenu(){modal('<h2>SETTINGS</h2><p><b>NAZWA //</b> SLINGSHOOT <span 
  for(const b of $('ov').querySelectorAll('button[data-l]'))b.onclick=()=>{closeOv();load(+b.dataset.l);};checkUpd();
  $('voBtn').onclick=()=>{VO.on=!VO.on;try{localStorage.setItem('sl_vo',VO.on?'1':'0');}catch(e){}if(!VO.on)voStop();$('voBtn').textContent='LEKTOR // '+(VO.on?'ON':'OFF');};}
 function showGloss(){modal('<h2>GLOSSARY</h2><dl>'+GLOSS.map(g=>'<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>').join('')+'</dl>','WSTECZ',showBrief,'ZAMKNIJ',null,'gloss');}
-// --- STEROWANIE (grafiki) i UKŁAD (edukacja)
-const SVG=(b)=>'<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#0f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
+// --- STEROWANIE (animacje) i UKŁAD (edukacja)
+const AN=(b)=>'<svg class="anim" viewBox="0 0 300 92" fill="none" stroke="#0f0" stroke-width="1.4" font-family="Dosis,sans-serif" font-weight="600">'+b+'</svg>';
+const DU='dur="4s" repeatCount="indefinite"';
+// palec: końcówka w (0,0); pos = "x y;x y;…", ring = "0;1;…" (dotyk), kt = keyTimes
+const FG=(pos,kt,ring,rkt)=>'<g><animateTransform attributeName="transform" type="translate" values="'+pos+'" keyTimes="'+kt+'" '+DU+'/>'
+ +'<circle r="11" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="'+ring+'" keyTimes="'+(rkt||kt)+'" calcMode="discrete" '+DU+'/></circle>'
+ +'<path d="M-6 3a6 6 0 0 1 12 0l2 13 9 3c3 1 4 4 3 7l-3 22h-26l-4-18c-1-3 1-5 3-5l4 1z" fill="#000" fill-opacity=".85" transform="rotate(-18)"/></g>';
+const TX=(x,y,t,sz,extra)=>'<text x="'+x+'" y="'+y+'" fill="#0f0" stroke="none" font-size="'+(sz||11)+'" text-anchor="middle" '+(extra||'')+'>'+t+'</text>';
+const DIS=(vals,kt)=>'<animate attributeName="opacity" values="'+vals+'" keyTimes="'+kt+'" calcMode="discrete" '+DU+'/>';
+const BTN=(x,y,w,h,t,litV,kt)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3"/>'+(litV?'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#0f0" opacity="0">'+DIS(litV,kt)+'</rect>':'')
+ +'<text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" fill="#0f0" stroke="none" font-size="11" text-anchor="middle">'+t+(litV?DIS(litV.split(';').map(v=>v==='1'?'0':'1').join(';'),kt):'')+'</text>'
+ +(litV?'<text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" fill="#000" stroke="none" font-size="11" text-anchor="middle" opacity="0">'+t+DIS(litV,kt)+'</text>':'');
+const ticks=(x0,x1,y)=>{let s='';for(let i=0;i<=20;i++){const x=x0+(x1-x0)*i/20;s+='<path d="M'+x+' '+(y-(i%5?3:5))+'v'+(i%5?6:10)+'" stroke-width=".6"/>';}return s;};
 const CTRL=[
- [SVG('<line x1="4" y1="30" x2="44" y2="30"/><path d="M8 26v8M16 27v6M24 26v8M32 27v6M40 26v8"/><rect x="17" y="20" width="6" height="20" fill="#000"/>'),'DATA STARTU','Suwak pod przyciskami przesuwa dzień startu, okienko STARTING DATE pokazuje datę. Planety ruszają się razem z datą: szukaj chwili, gdy cel będzie we właściwym miejscu.'],
- [SVG('<circle cx="30" cy="18" r="6"/><path d="M26 22 10 38" stroke-dasharray="3 3"/><circle cx="10" cy="38" r="3" fill="#0f0"/><path d="M34 14l8-8M37 6h5v5"/>'),'START','Przeciągnij od Ziemi do tyłu, jak gumkę procy. Kierunek linii = kierunek lotu, długość = siła impulsu (Δv).'],
- [SVG('<circle cx="24" cy="24" r="9"/><path d="M24 4l-4 5h8zM24 44l-4-5h8zM4 24l5-4v8zM44 24l-5-4v8z" fill="#0f0"/>'),'JOYSTICK CORRECT','Precyzyjna korekta. Lewo/prawo obraca kierunek (HDG), góra/dół zmienia siłę (Δv). Im mocniej wychylisz, tym szybciej się zmienia. Strzałki = mały krok: 0,5° lub 0,01 km/s.'],
- [SVG('<rect x="3" y="18" width="20" height="12"/><rect x="25" y="18" width="20" height="12" fill="#0f0"/><path d="M7 24h12" /><path d="M29 24h12" stroke="#000"/>'),'ENGINE / MANEUVER','Wybierasz, co koryguje joystick: ENGINE = impuls startowy, MANEUVER = manewr w locie. Wybrany przycisk świeci. To samo robi dotknięcie punktu startu lub rombu manewru na ekranie.'],
- [SVG('<path d="M4 40C14 10 34 6 44 14" stroke-dasharray="3 3"/><path d="M24 15l5 5-5 5-5-5z" fill="#0f0"/><path d="M29 20l10-8"/>'),'MANEWR','Dotknij trasy lotu: pojawi się romb. W tym miejscu sonda odpali silnik w locie. Przeciągnij od rombu, by ustawić kierunek i siłę. Jeden manewr na misję, paliwo dzielone ze startem.'],
- [SVG('<rect x="6" y="16" width="36" height="16"/><path d="M19 19l10 10M29 19 19 29"/>'),'RESET','Kasuje manewr. Start zostaje bez zmian.'],
- [SVG('<rect x="4" y="16" width="40" height="16"/><text x="9" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X1</text><text x="20" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X2</text><text x="31" y="28" fill="#0f0" stroke="none" font-size="9" font-family="Dosis">X4</text>'),'SPEED','Tempo odtwarzania lotu. Każde naciśnięcie przełącza X1 → X2 → X4.'],
- [SVG('<circle cx="24" cy="24" r="18"/><path d="M24 12v11"/><path d="M17 16a10 10 0 1 0 14 0"/>'),'ROCKET LAUNCH','Start misji: odliczanie, a potem lot. Przycisk świeci, gdy trasa jest gotowa.'],
- [SVG('<circle cx="16" cy="30" r="4"/><circle cx="32" cy="18" r="4"/><path d="M12 34l-6 6M36 14l6-6M6 34v6h6M42 14V8h-6"/>'),'WIDOK','Dwa palce = powiększenie i przesuwanie mapy. Przeciągnięcie pustego miejsca = przesuwanie. Podwójne dotknięcie = cały układ.'],
- [SVG('<path d="M6 8h36v8a18 18 0 0 1-36 0z"/><path d="M14 36h20M24 30v6"/>'),'PALIWO','Łuk u góry ekranu pokazuje zużyte Δv z budżetu: zielony = zapas, pomarańczowy = mało, czerwony = koniec. Gwiazdki = ocena, którą dostaniesz przy tym zużyciu.']];
-function showCtrl(){modal('<h2>STEROWANIE</h2>'+CTRL.map(c=>'<div class="ctl">'+c[0]+'<div><b>'+c[1]+' //</b><br>'+c[2]+'</div></div>').join(''),'WSTECZ',showBrief,'ZAMKNIJ',null,'ctrl');}
+ ['DATA STARTU',AN('<rect x="20" y="6" width="120" height="26" rx="4"/>'
+  +TX(80,23,'1 | JAN | 1964',12,'opacity="1"').replace('</text>',DIS('1;0;0;1','0;0.45;0.75;0.92')+'</text>')
+  +TX(80,23,'15 | MAR | 1964',12,'opacity="0"').replace('</text>',DIS('0;1;0;0','0;0.45;0.75;0.92')+'</text>')
+  +TX(80,23,'16 | MAR | 1964',12,'opacity="0"').replace('</text>',DIS('0;0;1;0','0;0.45;0.75;0.92')+'</text>')
+  +'<rect x="10" y="46" width="22" height="22" rx="3"/><path d="M16 57h10"/><rect x="268" y="46" width="22" height="22" rx="3"/><path d="M274 57h10M279 52v10"/>'
+  +'<rect x="38" y="46" width="224" height="22" rx="3"/><path d="M48 57h204" stroke-width="2.4"/>'+ticks(48,252,57)
+  +'<rect y="47" width="7" height="20" rx="2" fill="#000" stroke-width="1.6"><animate attributeName="x" values="66;66;186;186;186;193;193;66" keyTimes="0;0.1;0.45;0.55;0.68;0.75;0.85;1" '+DU+'/></rect>'
+  +FG('70 57;70 57;190 57;190 57;279 57;279 57;279 57;70 57','0;0.1;0.45;0.55;0.68;0.75;0.85;1','1;1;0;0;1;0;0','0;0.1;0.5;0.68;0.73;0.8;1')),
+  'Przeciągnij suwak, by przesunąć dzień startu; przyciski − / + zmieniają datę o 1 dzień (przytrzymanie = szybko). Okienko STARTING DATE pokazuje datę. Planety ruszają się razem z datą: szukaj chwili, gdy cel będzie we właściwym miejscu.'],
+ ['START',AN('<circle cx="150" cy="46" r="60" stroke-dasharray="3 4" stroke-width=".8"/><circle cx="150" cy="46" r="6" fill="#0f0"/>'+TX(150,30,'Ziemia',9)
+  +'<line x1="150" y1="46" stroke-dasharray="3 3"><animate attributeName="x2" values="150;150;95;95;150" keyTimes="0;0.15;0.6;0.85;1" '+DU+'/><animate attributeName="y2" values="46;46;74;74;46" keyTimes="0;0.15;0.6;0.85;1" '+DU+'/></line>'
+  +'<line x1="150" y1="46" stroke-width="2.2"><animate attributeName="x2" values="150;150;205;205;150" keyTimes="0;0.15;0.6;0.85;1" '+DU+'/><animate attributeName="y2" values="46;46;18;18;46" keyTimes="0;0.15;0.6;0.85;1" '+DU+'/></line>'
+  +TX(226,18,'Δv',11,'opacity="0"').replace('</text>',DIS('0;1;0','0;0.45;0.85')+'</text>')
+  +FG('150 46;150 46;95 74;95 74;150 46','0;0.15;0.6;0.85;1','0;1;0;0','0;0.1;0.62;1')),
+  'Dotknij Ziemi i przeciągnij do tyłu, jak gumkę procy. Sonda poleci w przeciwną stronę: kierunek linii = kierunek lotu, długość = siła impulsu (Δv).'],
+ ['JOYSTICK CORRECT',AN('<path d="M150 6l-6 8h12zM150 86l-6-8h12zM110 46l8-6v12zM190 46l-8-6v12z" fill="#0f0" stroke="none"/>'
+  +'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;6 0;0 0;0 0;0 -6;0 0;0 0" keyTimes="0;0.1;0.35;0.45;0.55;0.8;0.9;1" '+DU+'/><circle cx="150" cy="46" r="24" fill="#000" stroke-width="1.6"/>'+TX(150,50,'CORRECT',9)+'</g>'
+  +TX(240,50,'HDG →',12,'opacity="0"').replace('</text>',DIS('0;1;0','0;0.15;0.45')+'</text>')
+  +TX(240,50,'Δv ↑',12,'opacity="0"').replace('</text>',DIS('0;1;0','0;0.6;0.9')+'</text>')
+  +FG('158 52;158 52;170 52;158 52;158 52;158 40;158 52;158 52','0;0.1;0.35;0.45;0.55;0.8;0.9;1','1;0','0;0.95')),
+  'Precyzyjna korekta. Wychyl w lewo / prawo, by obrócić kierunek (HDG), w górę / dół, by zmienić siłę (Δv). Im mocniej wychylisz, tym szybciej się zmienia. Pomarańczowe strzałki = mały krok: 0,5° lub 0,01 km/s.'],
+ ['ENGINE / MANEUVER',AN(BTN(55,30,90,26,'MANEUVER','0;1;0','0;0.28;0.78')+BTN(155,30,90,26,'ENGINE','1;0;1','0;0.28;0.78')
+  +FG('100 46;100 46;100 46;200 46;200 46;100 46','0;0.2;0.5;0.65;0.9;1','0;1;0;0;1;0;0','0;0.22;0.32;0.7;0.76;0.86;1')),
+  'Wybierasz, co koryguje joystick: ENGINE = impuls startowy, MANEUVER = manewr w locie. Wybrany przycisk świeci. To samo robi dotknięcie punktu startu lub rombu manewru na ekranie.'],
+ ['MANEWR',AN('<path d="M20 74C90 74 200 62 280 18" stroke-dasharray="4 4"/><circle cx="20" cy="74" r="5" fill="#0f0"/>'
+  +'<path d="M146 54l7 7-7 7-7-7z" fill="#0f0" opacity="0">'+DIS('0;1;0','0;0.3;0.95')+'</path>'
+  +'<line x1="146" y1="61" stroke-width="2.2"><animate attributeName="x2" values="146;146;196;196;146" keyTimes="0;0.4;0.7;0.9;1" '+DU+'/><animate attributeName="y2" values="61;61;30;30;61" keyTimes="0;0.4;0.7;0.9;1" '+DU+'/></line>'
+  +FG('230 80;146 61;146 61;196 30;196 30;230 80','0;0.25;0.4;0.7;0.85;1','0;1;0;1;0;0','0;0.27;0.33;0.4;0.72;1')),
+  'Dotknij trasy lotu: pojawi się romb. W tym miejscu sonda odpali silnik w locie. Przeciągnij od rombu, by ustawić kierunek i siłę. Jeden manewr na misję, paliwo dzielone ze startem.'],
+ ['RESET',AN('<path d="M20 74C70 74 120 66 170 46" stroke-dasharray="4 4"/><path d="M110 62l7 7-7 7-7-7z" fill="#0f0">'+DIS('1;0;1','0;0.5;0.9')+'</path>'
+  +BTN(205,32,60,26,'RESET')+'<rect x="205" y="32" width="60" height="26" rx="3" fill="#0f0" opacity="0">'+DIS('0;1;0','0;0.45;0.55')+'</rect>'
+  +FG('235 80;235 45;235 45;235 80','0;0.4;0.55;1','0;1;0','0;0.45;0.55')),
+  'Kasuje manewr. Start zostaje bez zmian.'],
+ ['SPEED',AN('<rect x="100" y="30" width="100" height="28" rx="4"/>'
+  +[['X1','1;0;0;1'],['X2','0;1;0;0'],['X4','0;0;1;0']].map((v,i)=>TX(124+i*26,49,v[0],13,'opacity=".35"')+TX(124+i*26,49,v[0],13,'opacity="0" font-weight="700"').replace('</text>',DIS(v[1],'0;0.2;0.5;0.8')+'</text>')).join('')
+  +FG('150 46;150 46;150 46;150 46;150 46;150 46;150 46','0;0.2;0.3;0.5;0.6;0.8;1','0;1;0;1;0;1;0','0;0.2;0.27;0.5;0.57;0.8;0.87')),
+  'Tempo odtwarzania lotu. Każde naciśnięcie przełącza X1 → X2 → X4; wybrana wartość świeci.'],
+ ['ROCKET LAUNCH',AN('<circle cx="110" cy="40" r="24" stroke-width="1.6"/><circle cx="110" cy="40" r="24" fill="#0f0" opacity="0">'+DIS('0;1;0','0;0.22;0.95')+'</circle>'
+  +'<path d="M110 30v9M103 34a10 10 0 1 0 14 0" stroke-width="2.4"/><path d="M110 30v9M103 34a10 10 0 1 0 14 0" stroke-width="2.4" stroke="#000" opacity="0">'+DIS('0;1;0','0;0.22;0.95')+'</path>'+TX(110,80,'ROCKET LAUNCH',9)
+  +[['3','0.25;0.42'],['2','0.42;0.59'],['1','0.59;0.76'],['LIFTOFF!','0.76;0.98']].map(v=>{const [a,b]=v[1].split(';');return TX(220,50,v[0],v[0].length>1?16:22,'opacity="0"').replace('</text>',DIS('0;1;0','0;'+a+';'+b)+'</text>');}).join('')
+  +FG('150 84;114 44;114 44;150 84;150 84','0;0.18;0.26;0.4;1','0;1;0','0;0.18;0.26')),
+  'Start misji: odliczanie, a potem lot. Przycisk świeci, gdy trasa jest gotowa.'],
+ ['WIDOK',AN('<g transform="translate(150 46)"><g><animateTransform attributeName="transform" type="scale" values="1;1;1.7;1.7;1;1" keyTimes="0;0.1;0.45;0.6;0.75;1" '+DU+'/><g transform="translate(-150 -46)">'
+  +'<circle cx="150" cy="46" r="5" fill="#0f0"/><circle cx="150" cy="46" r="16" stroke-width=".8"/><circle cx="150" cy="46" r="28" stroke-width=".8"/><circle cx="150" cy="46" r="40" stroke-width=".8"/><circle cx="166" cy="46" r="2.5" fill="#0f0"/><circle cx="130" cy="66" r="3" fill="#0f0"/></g></g></g>'
+  +FG('138 54;138 54;108 70;108 70;150 46;150 46;150 46','0;0.1;0.45;0.55;0.65;0.8;1','1;0;1;0;1;0;0','0;0.5;0.66;0.7;0.74;0.78;1')
+  +FG('162 38;162 38;192 22;192 22;330 130;330 130;162 38','0;0.1;0.45;0.55;0.65;0.8;1','1;0;0','0;0.5;1')),
+  'Dwa palce = powiększenie i przesuwanie mapy. Przeciągnięcie pustego miejsca = przesuwanie. Podwójne dotknięcie = cały układ.'],
+ ['PALIWO',AN('<path d="M60 70A110 110 0 0 1 205.7 38.3" stroke="#96cc3b" stroke-width="3"/><path d="M205.7 38.3A110 110 0 0 1 224.3 52.1" stroke="#f7931e" stroke-width="3"/><path d="M224.3 52.1A110 110 0 0 1 240 70" stroke="#e8080a" stroke-width="3"/>'
+  +'<line x1="150" y1="29" x2="150" y2="15" stroke="#fff" stroke-width="2"><animateTransform attributeName="transform" type="rotate" values="-55 150 133.2;-55 150 133.2;20 150 133.2;40 150 133.2;55 150 133.2;-55 150 133.2" keyTimes="0;0.1;0.5;0.7;0.85;1" '+DU+'/></line>'
+  +[['★★★','#96cc3b','1;0;0;1','0;0.6;0.8;0.95'],['★★','#f7931e','0;1;0;0','0;0.6;0.8;0.95'],['★','#e8080a','0;0;1;0','0;0.6;0.8;0.95']].map(v=>'<text x="150" y="62" stroke="none" fill="'+v[1]+'" font-size="15" text-anchor="middle" opacity="0">'+v[0]+DIS(v[2],v[3])+'</text>').join('')),
+  'Łuk u góry ekranu pokazuje zużyte Δv z budżetu: zielony = zapas, pomarańczowy = mało, czerwony = koniec. Gwiazdki = ocena, którą dostaniesz przy tym zużyciu.']];
+function showCtrl(){modal('<h2>STEROWANIE</h2>'+CTRL.map(c=>'<div class="ctl"><b>'+c[0]+' //</b>'+c[1]+'<p>'+c[2]+'</p></div>').join(''),'WSTECZ',showBrief,'ZAMKNIJ',null,'ctrl');}
 const SYS=[
  {k:'sun',n:'Słońce',c:'#ffcc4d',d:1392700,au:0,txt:'Gwiazda w centrum układu. Skupia 99,86% całej jego masy, dlatego to jej grawitacja wyznacza orbity wszystkich planet i trasę każdej sondy.',f:[['Średnica','1 392 700 km (109× Ziemia)'],['Masa','333 000 × Ziemia'],['Powierzchnia','ok. 5 500 °C'],['Światło do Ziemi','8 min 20 s']]},
  {k:'mercury',n:'Merkury',c:'#b3aca3',d:4879,au:0.39,txt:'Najmniejsza planeta i najbliższa Słońcu. Krąży tak szybko, że dolecieć do niej trudniej niż do Plutona: sonda musi mocno wyhamować. MESSENGER zrobił to sześcioma przelotami obok Ziemi, Wenus i Merkurego.',f:[['Średnica','4 879 km'],['Odległość od Słońca','0,39 AU'],['Rok','88 dni'],['Doba słoneczna','176 dni'],['Masa','0,055 × Ziemia'],['Księżyce','0'],['Temperatura','od −180 do +430 °C']]},

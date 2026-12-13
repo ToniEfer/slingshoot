@@ -1,5 +1,5 @@
 {
- "version": "0.14.0",
+ "version": "0.15.0",
  "date": "13.12.2026",
- "notes": "Layout 3: nowe rozmiary panelu, przyciski −/+ (data ±1 dzień), STEROWANIE z animacjami."
+ "notes": "Layout 4: ENGINE / MANEUVER / RESET w kolumnie, przycisk SPEED z wartością, data nad suwakiem, nowy wskaźnik paliwa i ekran."
 }

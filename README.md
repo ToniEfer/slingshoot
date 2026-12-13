@@ -89,3 +89,8 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Grafika z `SLING_layout_3.ai` (`python3 tools/extract_layout3.py`): Layer 16 = tło, screen = owal ekranu, Layout = elementy aktywne (gałka, START, suwak, przyciski).
 - Przyciski − / + przy suwaku: data ±1 dzień, przytrzymanie = powtarzanie.
 - STEROWANIE: każda zasada = nazwa, animacja (SVG/SMIL, kształty i napisy jak w grze + palec), opis.
+
+## v0.15 — layout 4
+- Grafika z `SLING_layout_4.ai` (`python3 tools/extract_layout4.py`): Layer 6 = tło, screen = ekran, button = elementy aktywne.
+- ENGINE / MANEUVER / RESET w kolumnie po lewej (wybrany świeci na pomarańczowo), SPEED = jeden przycisk z wartością X1/X2/X4, data nad suwakiem z −/+.
+- Opis misji usunięty z panelu; podpowiedzi pojawiają się na ekranie pod wskaźnikiem paliwa.

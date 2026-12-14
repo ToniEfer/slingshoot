@@ -1,5 +1,5 @@
 {
- "version": "0.17.1",
+ "version": "0.18.0",
  "date": "13.12.2026",
- "notes": "Po udanej misji opis (?) pokazuje MISJA ZAKOŃCZONA SUKCESEM i przyciski POWTÓRZ MISJĘ / KOLEJNA MISJA."
+ "notes": "Wyraźny stan wciśnięty / wyciśnięty przycisków (cień, przesunięcie), efekt wciskania wszystkich klawiszy, ? i ≡ wciśnięte przy otwartym panelu."
 }

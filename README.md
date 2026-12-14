@@ -94,3 +94,8 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Grafika z `SLING_layout_4.ai` (`python3 tools/extract_layout4.py`): Layer 6 = tło, screen = ekran, button = elementy aktywne.
 - ENGINE / MANEUVER / RESET w kolumnie po lewej (wybrany świeci na pomarańczowo), SPEED = jeden przycisk z wartością X1/X2/X4, data nad suwakiem z −/+.
 - Opis misji usunięty z panelu; podpowiedzi pojawiają się na ekranie pod wskaźnikiem paliwa.
+
+## v0.19 — archiwum misji
+- Ekran sukcesu: ARCHIWUM MISJI — historyczne zdjęcie z prawdziwej misji + opis (img/archive/<cel>.jpg; brak pliku = sekcja bez zdjęcia).
+- Prawa: Mariner 4 (NASA/JPL-Caltech), Pioneer 10 (NASA/Ames), Voyager 1 (NASA/JPL) — domena publiczna w USA, wolno używać także komercyjnie; nie wolno sugerować poparcia NASA ani używać logo NASA. MESSENGER (NASA/JHUAPL/Carnegie) — bez zgody tylko niekomercyjnie, dlatego Merkury = własna rekonstrukcja (tools/gen_mercury.py).
+- Zdjęcia: mars.jpg — Mariner 4, 15.07.1965; jupiter.jpg — Pioneer 10, 1.12.1973; saturn.jpg — Voyager 1, PIA01969, 16.11.1980.

@@ -98,4 +98,4 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 ## v0.19 — archiwum misji
 - Ekran sukcesu: ARCHIWUM MISJI — historyczne zdjęcie z prawdziwej misji + opis (img/archive/<cel>.jpg; brak pliku = sekcja bez zdjęcia).
 - Prawa: Mariner 4 (NASA/JPL-Caltech), Pioneer 10 (NASA/Ames), Voyager 1 (NASA/JPL) — domena publiczna w USA, wolno używać także komercyjnie; nie wolno sugerować poparcia NASA ani używać logo NASA. MESSENGER (NASA/JHUAPL/Carnegie) — bez zgody tylko niekomercyjnie, dlatego Merkury = własna rekonstrukcja (tools/gen_mercury.py).
-- Zdjęcia: mars.jpg — Mariner 4, 15.07.1965; jupiter.jpg — Pioneer 10, 1.12.1973; saturn.jpg — Voyager 1, PIA01969, 16.11.1980.
+- Zdjęcia: mars.jpg — Mariner 4, klatka 01D, 15.07.1965; jupiter.jpg — Pioneer 10, seria zdjęć z przelotu (NASA 668761main_ac73-9341); saturn.jpg — Voyager 1, PIA01969, 16.11.1980.

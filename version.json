@@ -1,5 +1,5 @@
 {
- "version": "0.15.2",
+ "version": "0.16.0",
  "date": "13.12.2026",
- "notes": "Layout 4: kwadratowy RESET, nowe cieniowanie przycisków, podświetlony ENGINE/MANEUVER z pełną krawędzią."
+ "notes": "Nieaktywne (szare) ENGINE, MANEUVER, RESET i strzałki CORRECT do czasu ustawienia startu / manewru."
 }

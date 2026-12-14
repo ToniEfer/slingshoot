@@ -26,7 +26,15 @@ for y in range(E.shape[0]):
     else:k=np.array([1.0,0.62,0.2])
     out[y,:,:3]=np.clip(E[y,:,:3]*k,0,255)
 Image.fromarray(out.astype(np.uint8),'RGBA').save('img/btn_on.png');geo['btn_on']=[34,675.8,92.2,48.2]
+# nieaktywne: szary ENGINE/MANEUVER, szary RESET
+off=E.copy();off[...,:3]*=0.80;Image.fromarray(np.clip(off,0,255).astype(np.uint8),'RGBA').save('img/btn_off.png')
+R=Rr.copy();lum=(R[...,0]*.3+R[...,1]*.59+R[...,2]*.11)*0.78;R[...,0]=R[...,1]=R[...,2]=lum;Image.fromarray(np.clip(R,0,255).astype(np.uint8),'RGBA').save('img/reset_off.png')
 b=Image.alpha_composite(bg,lay).convert('RGB');b.save('img/base.jpg',quality=86)
 b.crop((0,0,b.width,Y1*Z)).save('img/base_top.jpg',quality=86);b.crop((0,Y1*Z,b.width,Y2*Z)).save('img/base_mid.jpg',quality=90);b.crop((0,Y2*Z,b.width,b.height)).save('img/base_bot.jpg',quality=86)
 geo['screen']={'cx':206,'cy':345,'a':372.5,'b':267,'top':78,'bottom':612};geo['gauge']={'x0':41,'x1':371,'yEnd':97.1,'yTop':90}
+# szare strzałki joysticka (wycinki tła, pomarańcz → szarość)
+for i,r in enumerate([(198,650,214,666),(139,709,155,725),(257,709,273,725),(198,768,214,784)]):
+    c=np.asarray(b.crop(tuple(round(v*Z) for v in r))).astype(float);mx=c.max(2);mn=c.min(2);sat=(mx-mn)/255
+    lum=c[...,0]*.3+c[...,1]*.59+c[...,2]*.11;g=lum-sat*45
+    Image.fromarray(np.clip(np.stack([g,g,g],2),0,255).astype(np.uint8)).save('img/arr_off%d.png'%i)
 json.dump(geo,open('img/geometry.json','w'),indent=1);print(geo)

@@ -44,30 +44,37 @@ html,body{height:100%;background:#e6e6e6;overflow:hidden;touch-action:manipulati
 #startOn{filter:grayscale(1) brightness(.75);transition:filter .25s}#startOn.on{filter:none}#startOn.fly{animation:glow 1.2s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 6px #ff9a1e)}}
 .lbl{position:absolute;left:43px;width:74px;height:34px;line-height:34px;transform:translateY(8.7px);text-align:center;font:600 12px Dosis,sans-serif;color:#666;pointer-events:none}
-.lbl.on{color:#fff}.btnOn{display:none}.btnOn.on{display:block}
+.lbl.on{color:#fff}.lbl.off{color:#8c8c8c}.lbl.on.off{color:#d6d6d6}.btnOn{display:none}.btnOn.on{display:block}
 #dateTx{left:130px;width:152px;top:786.3px;height:22px;line-height:22px;transform:translateY(0.3px);white-space:pre;font-size:18px}#spd{left:313px;width:34px;top:771px;color:#fff;font-size:14px;transform:translateY(7.6px)}#spd span.on{color:#f7931e}
 #track{left:86px;top:828px;width:240px;height:40px;cursor:ew-resize}
 #optTick{top:838px;width:2px;height:15px;background:#fff;box-shadow:0 0 3px #f7931e;display:none;pointer-events:none}
 .press{transition:filter .1s}.press.dn{filter:brightness(.85)}
 </style></head><body>
 <div id="app">
-<img id="bTop" class="bimg" src="img/base_top.jpg?v=0.15.2" alt=""><img id="bMid" class="bimg" src="img/base_mid.jpg?v=0.15.2" alt="" style="object-fit:fill"><img id="bBot" class="bimg" src="img/base_bot.jpg?v=0.15.2" alt="">
+<img id="bTop" class="bimg" src="img/base_top.jpg?v=0.16.0" alt=""><img id="bMid" class="bimg" src="img/base_mid.jpg?v=0.16.0" alt="" style="object-fit:fill"><img id="bBot" class="bimg" src="img/base_bot.jpg?v=0.16.0" alt="">
 <canvas id="c" class="scr"></canvas>
 <div id="hintTx"></div>
 <div id="lower">
 <div id="ov" style="display:none"></div>
 <div id="e2" class="abs"></div>
-<img id="knob" class="spr" src="img/knob.png?v=0.15.2" alt="" style="left:164.67px;top:681px;width:82.33px;height:83px">
-<img id="startOn" class="spr" src="img/start_on.png?v=0.15.2" alt="" style="left:297.67px;top:680px;width:64.33px;height:64.33px">
-<img id="onEng" class="spr btnOn" src="img/btn_on.png?v=0.15.2" alt="" style="left:34px;top:675.8px;width:92.2px;height:48.2px">
-<img id="onMan" class="spr btnOn" src="img/btn_on.png?v=0.15.2" alt="" style="left:34px;top:719.8px;width:92.2px;height:48.2px">
+<img id="knob" class="spr" src="img/knob.png?v=0.16.0" alt="" style="left:164.67px;top:681px;width:82.33px;height:83px">
+<img id="startOn" class="spr" src="img/start_on.png?v=0.16.0" alt="" style="left:297.67px;top:680px;width:64.33px;height:64.33px">
+<img id="offEng" class="spr btnOn" src="img/btn_off.png?v=0.16.0" alt="" style="left:34px;top:675.8px;width:92.2px;height:48.2px">
+<img id="offMan" class="spr btnOn" src="img/btn_off.png?v=0.16.0" alt="" style="left:34px;top:719.8px;width:92.2px;height:48.2px">
+<img id="offRst" class="spr btnOn" src="img/reset_off.png?v=0.16.0" alt="" style="left:60px;top:763.8px;width:40px;height:48.2px">
+<img class="spr btnOn arrOff" src="img/arr_off0.png?v=0.16.0" alt="" style="left:198px;top:650px;width:16px;height:16px">
+<img class="spr btnOn arrOff" src="img/arr_off1.png?v=0.16.0" alt="" style="left:139px;top:709px;width:16px;height:16px">
+<img class="spr btnOn arrOff" src="img/arr_off2.png?v=0.16.0" alt="" style="left:257px;top:709px;width:16px;height:16px">
+<img class="spr btnOn arrOff" src="img/arr_off3.png?v=0.16.0" alt="" style="left:198px;top:768px;width:16px;height:16px">
+<img id="onEng" class="spr btnOn" src="img/btn_on.png?v=0.16.0" alt="" style="left:34px;top:675.8px;width:92.2px;height:48.2px">
+<img id="onMan" class="spr btnOn" src="img/btn_on.png?v=0.16.0" alt="" style="left:34px;top:719.8px;width:92.2px;height:48.2px">
 <div id="lEng" class="lbl" style="top:683px">ENGINE</div>
 <div id="lMan" class="lbl" style="top:727px">MANEUVER</div>
-<div class="lbl on" style="left:61.5px;width:37px;top:773px;font-size:10px">RESET</div>
+<div id="lRst" class="lbl on" style="left:61.5px;width:37px;top:773px;font-size:10px">RESET</div>
 <div id="spd" class="lbl on"></div>
 <div id="dateTx" class="lbl"></div>
 <div id="optTick" class="abs"></div>
-<img id="thumb" class="spr" src="img/thumb4.png?v=0.15.2" alt="" style="top:828.33px;width:18.67px;height:42.33px">
+<img id="thumb" class="spr" src="img/thumb4.png?v=0.16.0" alt="" style="top:828.33px;width:18.67px;height:42.33px">
 <div id="track" class="abs"></div>
 <div id="hJoy" class="hit" style="left:174px;top:685px;width:64px;height:64px" title="CORRECT"></div>
 <div id="aU" class="hit" style="left:192px;top:644px;width:28px;height:26px" title="Δv +"></div>
@@ -184,7 +191,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.15.2',APPDATE='13.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.16.0',APPDATE='13.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(534+EX)+'px';$('ov').style.height=(444.75+EX)+'px';$('ov').style.top=(122-EX)+'px';
@@ -219,7 +226,10 @@ function burnRows(b,max,dep){const m=Math.hypot(b.pro,b.rad),h=m>0?Math.atan2(b.
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],SL0=97,SL1=315;
 const zoneCol=f=>f<0.778?'#96cc3b':f<0.889?'#ff941f':'#ff1c24';
 function hud(){const b=L.budget,u=used(),set=lmag()>=0.05;dirty=true;
- const nodeMode=mode==='node'&&!!plan.node;$('onMan').classList.toggle('on',nodeMode);$('onEng').classList.toggle('on',!nodeMode);$('lMan').classList.toggle('on',nodeMode);$('lEng').classList.toggle('on',!nodeMode);
+ const hasN=!!plan.node,nodeMode=mode==='node'&&hasN,T=(id,c,v)=>$(id).classList.toggle(c,v);
+ T('onEng','on',set&&!nodeMode);T('lEng','on',set&&!nodeMode);T('offEng','on',!set);T('lEng','off',!set);
+ T('onMan','on',nodeMode);T('lMan','on',nodeMode);T('offMan','on',!hasN);T('lMan','off',!hasN);
+ T('offRst','on',!hasN);T('lRst','off',!hasN);document.querySelectorAll('.arrOff').forEach(e=>e.classList.toggle('on',!set));
  $('startOn').classList.toggle('on',(set&&!!sim)||state!=='plan');$('startOn').classList.toggle('fly',state==='count'||state==='run');
  $('spd').textContent='X'+spd;
  const d=dateOf(plan.t0);$('dateTx').textContent=d.getUTCDate()+' | '+MON[d.getUTCMonth()]+' | '+d.getUTCFullYear();
@@ -451,7 +461,7 @@ const CTRL=[
   'Precyzyjna korekta. Wychyl w lewo / prawo, by obrócić kierunek (HDG), w górę / dół, by zmienić siłę (Δv). Im mocniej wychylisz, tym szybciej się zmienia. Pomarańczowe strzałki = mały krok: 0,5° lub 0,01 km/s.'],
  ['ENGINE / MANEUVER',AN(BTN(110,8,80,28,'ENGINE','1;0;1','0;0.28;0.78')+BTN(110,50,80,28,'MANEUVER','0;1;0','0;0.28;0.78')
   +FG('150 22;150 22;150 64;150 64;150 22;150 22','0;0.15;0.25;0.7;0.78;1','0;1;0;0;1;0;0','0;0.22;0.32;0.7;0.76;0.86;1')),
-  'Wybierasz, co koryguje joystick: ENGINE = impuls startowy, MANEUVER = manewr w locie. Wybrany przycisk świeci. To samo robi dotknięcie punktu startu lub rombu manewru na ekranie.'],
+  'Wybierasz, co koryguje joystick: ENGINE = impuls startowy, MANEUVER = manewr w locie. Wybrany przycisk świeci. Na początku przyciski i strzałki joysticka są szare: ENGINE i strzałki zapalają się po ustawieniu startu, MANEUVER i RESET po dodaniu manewru. To samo robi dotknięcie punktu startu lub rombu manewru na ekranie.'],
  ['MANEWR',AN('<path d="M20 74C90 74 200 62 280 18" stroke-dasharray="4 4"/><circle cx="20" cy="74" r="5" fill="#0f0"/>'
   +'<path d="M146 54l7 7-7 7-7-7z" fill="#0f0" opacity="0">'+DIS('0;1;0','0;0.3;0.95')+'</path>'
   +'<line x1="146" y1="61" stroke-width="2.2"><animate attributeName="x2" values="146;146;196;196;146" keyTimes="0;0.4;0.7;0.9;1" '+DU+'/><animate attributeName="y2" values="61;61;30;30;61" keyTimes="0;0.4;0.7;0.9;1" '+DU+'/></line>'

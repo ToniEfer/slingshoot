@@ -109,5 +109,5 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 
 ## v0.21 — grafiki ciał niebieskich
 - Źródło: layout/planety.ai (warstwa `planety`) → `tools/extract_bodies.py` → img/bodies/<id>.webp (16 plików, ~200 KB).
-- Mapa: Słońce, planety, komety (sprite `asteroid`); UKŁAD: miniatury + sekcja KSIĘŻYCE (Ziemia, Jowisz, Saturn, Neptun); zdjęcie sondy: sprite planety zamiast grafiki proceduralnej (Merkury i komety bez zmian).
+- Mapa: Słońce, planety, komety (sprite `asteroid`); UKŁAD: miniatury + sekcja KSIĘŻYCE (Ziemia, Jowisz, Saturn, Neptun); zdjęcie sondy: sprite planety zamiast grafiki proceduralnej (komety bez zmian).
 - Brak obrazka → rysowanie zastępcze (kółko / SVG).

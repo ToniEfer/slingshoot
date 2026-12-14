@@ -1,5 +1,5 @@
 {
- "version": "0.18.0",
+ "version": "0.18.1",
  "date": "13.12.2026",
- "notes": "Wyraźny stan wciśnięty / wyciśnięty przycisków (cień, przesunięcie), efekt wciskania wszystkich klawiszy, ? i ≡ wciśnięte przy otwartym panelu."
+ "notes": "Wciśnięcie przycisku: lekkie przesunięcie w dół i mniejszy cień, kolor bez zmian."
 }

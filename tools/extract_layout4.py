@@ -15,20 +15,7 @@ geo={}
 for n,r in CUT.items():
     box=tuple(round(v*Z) for v in r);c=lay.crop(box);bb=c.getbbox();c.crop(bb).save('img/'+n+'.png');geo[n]=[round(box[0]/Z+bb[0]/Z,2),round(box[1]/Z+bb[1]/Z,2),round((bb[2]-bb[0])/Z,2),round((bb[3]-bb[1])/Z,2)]
     lay.paste((0,0,0,0),box)
-# podświetlony ENGINE/MANEUVER: biały przycisk ENGINE przebarwiony wierszami wg kolorów RESET (środkowa kolumna, ta sama odległość od góry lica)
 import numpy as np
-E=np.asarray(lay.crop(tuple(round(v*Z) for v in (34,675.8,126.2,724)))).astype(float)
-Rr=np.asarray(lay.crop(tuple(round(v*Z) for v in (60,763.8,100,812)))).astype(float)
-cx=E.shape[1]//2;rx=Rr.shape[1]//2;out=E.copy()
-for y in range(E.shape[0]):
-    ry=min(Rr.shape[0]-1,y);e=E[y,cx,:3];r=Rr[ry,rx,:3]
-    if E[y,cx,3]>200 and Rr[ry,rx,3]>200:k=np.clip(r/np.maximum(e,1),0,3)
-    else:k=np.array([1.0,0.62,0.2])
-    out[y,:,:3]=np.clip(E[y,:,:3]*k,0,255)
-Image.fromarray(out.astype(np.uint8),'RGBA').save('img/btn_on.png');geo['btn_on']=[34,675.8,92.2,48.2]
-# nieaktywne: szary ENGINE/MANEUVER, szary RESET
-off=E.copy();off[...,:3]*=0.80;Image.fromarray(np.clip(off,0,255).astype(np.uint8),'RGBA').save('img/btn_off.png')
-R=Rr.copy();lum=(R[...,0]*.3+R[...,1]*.59+R[...,2]*.11)*0.78;R[...,0]=R[...,1]=R[...,2]=lum;Image.fromarray(np.clip(R,0,255).astype(np.uint8),'RGBA').save('img/reset_off.png')
 b=Image.alpha_composite(bg,lay).convert('RGB');b.save('img/base.jpg',quality=86)
 b.crop((0,0,b.width,Y1*Z)).save('img/base_top.jpg',quality=86);b.crop((0,Y1*Z,b.width,Y2*Z)).save('img/base_mid.jpg',quality=90);b.crop((0,Y2*Z,b.width,b.height)).save('img/base_bot.jpg',quality=86)
 geo['screen']={'cx':206,'cy':345,'a':372.5,'b':267,'top':78,'bottom':612};geo['gauge']={'x0':41,'x1':371,'yEnd':97.1,'yTop':90}
@@ -37,4 +24,15 @@ for i,r in enumerate([(198,650,214,666),(139,709,155,725),(257,709,273,725),(198
     c=np.asarray(b.crop(tuple(round(v*Z) for v in r))).astype(float);mx=c.max(2);mn=c.min(2);sat=(mx-mn)/255
     lum=c[...,0]*.3+c[...,1]*.59+c[...,2]*.11;g=lum-sat*45
     Image.fromarray(np.clip(np.stack([g,g,g],2),0,255).astype(np.uint8)).save('img/arr_off%d.png'%i)
+# stany przycisków z artboardu BUTTONS (strona 2): kolumny A (nieaktywne), B (ENGINE aktywny), C (MANEUVER aktywny)
+d2=fitz.open(SRC);q=d2[1]
+for o in (27.47,126,224.54):
+    for r in [(40,686,120,712),(40,730,120,756)]:q.add_redact_annot(fitz.Rect(r[0]+o,r[1],r[2]+o,r[3]),fill=False)
+q.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,graphics=0,text=0)
+for u in d2.layer_ui_configs(): d2.set_layer_ui_config(u['number'],action=0 if u['text'] in ('Layer 6','button') else 2)
+def st(name,o,r):
+    px=q.get_pixmap(matrix=fitz.Matrix(Z,Z),clip=fitz.Rect(r[0]+o,r[1],r[2]+o,r[3]));Image.frombytes('RGB',(px.width,px.height),px.samples).save('img/'+name+'.png')
+A,B,C=27.47,126,224.54;RE=(30,676,130,720.5);RM=(30,720.5,130,765.5);RR=(48,765.5,112,822)
+st('eng_up',A,RE);st('eng_dn',B,RE);st('man_up',A,RM);st('man_dn',C,RM);st('rst_dn',A,RR);st('rst_up',C,RR)
+geo['states']={'eng':RE,'man':RM,'rst':RR}
 json.dump(geo,open('img/geometry.json','w'),indent=1);print(geo)

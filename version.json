@@ -1,5 +1,5 @@
 {
- "version": "0.16.0",
+ "version": "0.17.0",
  "date": "13.12.2026",
- "notes": "Nieaktywne (szare) ENGINE, MANEUVER, RESET i strzałki CORRECT do czasu ustawienia startu / manewru."
+ "notes": "Przyciski ENGINE / MANEUVER / RESET w stanach wciśnięty / wyciśnięty / podświetlony z artboardu BUTTONS, nowy panel ? ≡, dźwięki klawiszy (wyłącznik w ustawieniach)."
 }

@@ -1,5 +1,5 @@
 {
- "version": "0.21.0",
+ "version": "0.21.1",
  "date": "14.12.2026",
- "notes": "Nowe grafiki Słońca, planet i komet na mapie, w UKŁADZIE i na zdjęciach sondy. W UKŁADZIE księżyce: Księżyc, Io, Ganimedes, Kallisto, Tytan, Tryton."
+ "notes": "Zdjęcia sondy z misji Deep Impact i Stardust: jądro komety z grafiki z pliku planety (Asteroid), strugi gazu i błysk uderzenia."
 }

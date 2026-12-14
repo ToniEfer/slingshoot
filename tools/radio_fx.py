@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SLINGSHOOT — efekt radia Apollo dla kwestii lektora.
-Użycie (w folderze projektu):  python3 tools/radio_fx.py
+Użycie (w folderze projektu):  python3 tools/radio_fx.py [root] [partia ...]   np.  python3 tools/radio_fx.py . comets
 Wejście:  voice/raw/neutral.mp3, voice/raw/emotional.mp3, voice/raw/launch.mp3  (partie z Magnific, kwestie oddzielone ciszą)
 Wyjście:  voice/clean/<id>.wav  (czysty głos, pocięty)  ·  voice/radio/<id>.mp3  (głos + radio: pasmo 300–3000 Hz,
           kompresja, przester, szum ~23 dB pod głosem, trzaski, Quindar dla CAPCOM, pogłos hali dla Launch Control)
@@ -15,6 +15,7 @@ BATCHES = {
  'emotional': ['ic_1','fr_1','fr_2','be_2','as_1','as_2','ok_1','ok_2','s3_1','s3_2','s2_1','s2_2','s1_1','s1_2',
                'fc_1','fc_2','fs_1','fs_2','fm_1','fm_2','fx_1','fx_2'],
  'launch': ['count','lo_1','lo_2'],
+ 'comets': ['brief_tempel1','brief_wild2','fb_earth'],
 }
 LAUNCH = {'count','lo_1','lo_2'}
 # ręczne cięcie [s], gdy cisza między kwestiami jest zbyt krótka (Magnific nie trzyma [pause 3s])
@@ -81,9 +82,11 @@ def radio(v, launch, seed):
     env = np.ones(L); f_in=int(.05*SR); f_out=int(.04*SR); env[:f_in]=np.linspace(0,1,f_in); env[-f_out:]=np.linspace(1,0,f_out)
     out = (y + nz + cr + tail)*env
     return out/ max(1, np.abs(out).max()/0.95)
-def main(root='.'):
+def main(root='.', only=None):
+    """only: lista partii, np. ['comets'] (domyślnie wszystkie)"""
     os.makedirs(f'{root}/voice/clean',exist_ok=True); os.makedirs(f'{root}/voice/radio',exist_ok=True); rep={}
     for b,ids in BATCHES.items():
+        if only and b not in only: continue
         p=f'{root}/voice/raw/{b}.mp3'
         if not os.path.exists(p): print('brak',p); continue
         x=load(p); segs=None
@@ -102,5 +105,6 @@ def main(root='.'):
             save(radio(v, i in LAUNCH, hash(i)%10**6), f'{root}/voice/radio/{i}.mp3', mp3=True)
             rep[i]=round((z-a)/SR,2)
         print(b,'OK',len(ids))
-    json.dump(rep,open(f'{root}/voice/lines.json','w'),indent=1)
-if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else '.')
+    old=json.load(open(f'{root}/voice/lines.json')) if os.path.exists(f'{root}/voice/lines.json') else {}
+    old.update(rep);json.dump(old,open(f'{root}/voice/lines.json','w'),indent=1)
+if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else '.', sys.argv[2:] or None)

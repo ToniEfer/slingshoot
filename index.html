@@ -611,13 +611,13 @@ function makePhoto(){const c=document.createElement('canvas'),w=360,h=270;c.widt
  g.fillText(MNAME()+' · IMG '+String(1000+((seed>>8)%9000)).padStart(4,'0'),10,16);g.textAlign='right';g.fillText(PL[T].n.toUpperCase(),w-10,16);
  g.textAlign='left';g.fillText(dt.toISOString().slice(0,10)+' · Δ '+sim.minD.toFixed(3)+' AU · FILTER CLEAR',10,h-9);return c.toDataURL('image/jpeg',0.88);}
 // --- VOICE (Mission Control) — pliki voice/radio/<id>.mp3, patrz SLINGSHOOT_LEKTOR.md
-const VOEV={boot:['boot_1','boot_2'],brief_mars:['brief_mars'],brief_jupiter:['brief_jupiter'],brief_mercury:['brief_mercury'],brief_saturn:['brief_saturn'],
+const VOEV={boot:['boot_1','boot_2'],brief_mars:['brief_mars'],brief_jupiter:['brief_jupiter'],brief_mercury:['brief_mercury'],brief_saturn:['brief_saturn'],brief_tempel1:['brief_tempel1'],brief_wild2:['brief_wild2'],fb_earth:['fb_earth'],
  launch_set:['ls_1','ls_2'],intercept:['ic_1','ic_2'],fuel_orange:['fo_1','fo_2'],fuel_red:['fr_1','fr_2'],node_set:['ns_1','ns_2'],node_reset:['nr_1','nr_2'],
  hint:['hint_1','hint_2'],count:['count'],liftoff:['lo_1','lo_2'],cruise:['cr_1','cr_2','cr_3'],burn_start:['bs_1','bs_2'],burn_end:['be_1','be_2'],
  fb_jupiter:['fb_jupiter'],fb_venus:['fb_venus'],fb_mars:['fb_mars'],assist:['as_1','as_2'],brake:['br_1','br_2'],approach:['ap_1','ap_2'],success:['ok_1','ok_2'],
  stars3:['s3_1','s3_2'],stars2:['s2_1','s2_2'],stars1:['s1_1','s1_2'],fail_crash:['fc_1','fc_2'],fail_sun:['fs_1','fs_2'],fail_miss:['fm_1','fm_2'],fail_out:['fx_1','fx_2'],
  retry:['rt_1','rt_2'],next:['nx_1','nx_2'],update:['up_1']};
-const VOP={boot:3,brief_mars:5,brief_jupiter:5,brief_mercury:5,brief_saturn:5,launch_set:4,intercept:5,fuel_orange:5,fuel_red:6,node_set:4,node_reset:4,hint:6,
+const VOP={boot:3,brief_mars:5,brief_jupiter:5,brief_mercury:5,brief_saturn:5,brief_tempel1:5,brief_wild2:5,fb_earth:6,launch_set:4,intercept:5,fuel_orange:5,fuel_red:6,node_set:4,node_reset:4,hint:6,
  count:9,liftoff:9,cruise:2,burn_start:8,burn_end:7,fb_jupiter:6,fb_venus:6,fb_mars:6,assist:7,brake:6,approach:7,success:10,stars3:8,stars2:8,stars1:8,
  fail_crash:10,fail_sun:10,fail_miss:10,fail_out:10,retry:5,next:6,update:4};
 const VO={ctx:null,buf:{},cur:null,q:[],last:{},on:true,booted:false,t:0};
@@ -657,7 +657,7 @@ const VF={ls:false,ic:false,icT:0,zone:0,fly:null};
 // --- loop
 let last=performance.now();
 function voFly(ci,now){const F=VF.fly,pts=sim.pts,p=pts[ci],q=pts[Math.max(0,ci-1)],v=Math.hypot(p[0]-q[0],p[1]-q[1])/Math.max(1e-6,p[2]-q[2]),ta=plan.t0+p[2];
- let inside=null;for(const k of L.grav){if(k===L.target)continue;const P=PL[k],o=ppos(P,ta);if(Math.hypot(p[0]-o[0],p[1]-o[1])<P.soi){inside=k;break;}}
+ let inside=null;for(const k of L.grav){if(k===L.target)continue;const P=PL[k],o=ppos(P,ta);const sr=(k==='earth'&&L.esc)?(p[2]>L.esc?0.12:0):P.soi;if(Math.hypot(p[0]-o[0],p[1]-o[1])<sr){inside=k;break;}}
  if(inside&&F.soi!==inside){F.soi=inside;F.v=v;if(VOEV['fb_'+inside])say('fb_'+inside);}
  else if(!inside&&F.soi){const dv=v-F.v;F.soi=null;if(Math.abs(dv)*KMS>0.8)say(dv>0?'assist':'brake');}
  const T=PL[L.target],o=ppos(T,ta);if(!F.appr&&Math.hypot(p[0]-o[0],p[1]-o[1])<L.winR*2.5){F.appr=true;say('approach');}

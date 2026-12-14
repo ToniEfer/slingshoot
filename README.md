@@ -106,3 +106,8 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - phys.js: komety (`comet:1`, bez masy), pole poziomu `gm` (nadpisanie masy, tu Ziemia 2e-4) i `esc` (grawitacja Ziemi włączona po `esc` latach od startu).
 - Archiwum: img/archive/tempel1.jpg (NASA/JPL-Caltech/UMD, PIA02137), img/archive/wild2.jpg (NASA/JPL-Caltech, PIA05571).
 - v0.20.1: lektor brief_tempel1, brief_wild2, fb_earth (partia `comets`: `python3 tools/radio_fx.py . comets`).
+
+## v0.21 — grafiki ciał niebieskich
+- Źródło: layout/planety.ai (warstwa `planety`) → `tools/extract_bodies.py` → img/bodies/<id>.webp (16 plików, ~200 KB).
+- Mapa: Słońce, planety, komety (sprite `asteroid`); UKŁAD: miniatury + sekcja KSIĘŻYCE (Ziemia, Jowisz, Saturn, Neptun); zdjęcie sondy: sprite planety zamiast grafiki proceduralnej (Merkury i komety bez zmian).
+- Brak obrazka → rysowanie zastępcze (kółko / SVG).

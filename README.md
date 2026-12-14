@@ -104,5 +104,5 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Misja 5: Deep Impact → Tempel 1 (start 01.2005, trafienie < 0,012 AU, opt 3,08 km/s).
 - Misja 6: Stardust → Wild 2 (start 1999, proca przy Ziemi; lot wprost ~7 km/s > budżet 5 km/s, opt 3,41 km/s).
 - phys.js: komety (`comet:1`, bez masy), pole poziomu `gm` (nadpisanie masy, tu Ziemia 2e-4) i `esc` (grawitacja Ziemi włączona po `esc` latach od startu).
-- Archiwum: img/archive/tempel1.jpg (NASA/JPL-Caltech/UMD, PIA02137), img/archive/wild2.jpg (NASA/JPL-Caltech, PIA05571) — do pobrania ręcznie.
-- Brak lektora: brief_tempel1, brief_wild2, fb_earth.
+- Archiwum: img/archive/tempel1.jpg (NASA/JPL-Caltech/UMD, PIA02137), img/archive/wild2.jpg (NASA/JPL-Caltech, PIA05571).
+- v0.20.1: lektor brief_tempel1, brief_wild2, fb_earth (partia `comets`: `python3 tools/radio_fx.py . comets`).

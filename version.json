@@ -1,5 +1,5 @@
 {
- "version": "0.17.0",
+ "version": "0.17.1",
  "date": "13.12.2026",
- "notes": "Przyciski ENGINE / MANEUVER / RESET w stanach wciśnięty / wyciśnięty / podświetlony z artboardu BUTTONS, nowy panel ? ≡, dźwięki klawiszy (wyłącznik w ustawieniach)."
+ "notes": "Po udanej misji opis (?) pokazuje MISJA ZAKOŃCZONA SUKCESEM i przyciski POWTÓRZ MISJĘ / KOLEJNA MISJA."
 }

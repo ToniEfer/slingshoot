@@ -7,7 +7,10 @@ const PL={
  earth:{n:'Ziemia',a:1.00000,e:0.01671,w:102.947,L0:100.464,m:0,col:'#4fa3ff',sz:5,soi:0,crash:0},
  mars:{n:'Mars',a:1.52368,e:0.09340,w:336.041,L0:355.453,m:5e-5,col:'#e0603a',sz:4,soi:0.1,crash:0.008},
  jupiter:{n:'Jowisz',a:5.20260,e:0.04849,w:14.331,L0:34.351,m:0.02,col:'#d9a066',sz:9,soi:0.7,crash:0.04},
- saturn:{n:'Saturn',a:9.55491,e:0.05551,w:93.057,L0:50.077,m:0.008,col:'#e6d28a',sz:8,soi:0.6,crash:0.035}
+ saturn:{n:'Saturn',a:9.55491,e:0.05551,w:93.057,L0:50.077,m:0.008,col:'#e6d28a',sz:8,soi:0.6,crash:0.035},
+ // komety: elementy oskulacyjne z epoki przelotu sondy, L0 przeliczone na J2000 (płaski model, bez nachylenia)
+ tempel1:{n:'Tempel 1',a:3.121,e:0.5175,w:247.78,L0:248.2,m:0,col:'#bfe6ff',sz:3,soi:0,crash:0,comet:1},
+ wild2:{n:'Wild 2',a:3.441,e:0.5400,w:177.8,L0:327.3,m:0,col:'#bfe6ff',sz:3,soi:0,crash:0,comet:1}
 };
 for(const k in PL){const p=PL[k];p.T=Math.pow(p.a,1.5);p.nn=2*Math.PI/p.T;p.wr=p.w*D2R;p.M0=(p.L0-p.w)*D2R;p.b=p.a*Math.sqrt(1-p.e*p.e);p.cw=Math.cos(p.wr);p.sw=Math.sin(p.wr);p.id=k;}
 function kep(p,t){const M=p.M0+p.nn*(t+EPOCH);let E=M+p.e*Math.sin(M);for(let i=0;i<5;i++)E-=(E-p.e*Math.sin(E)-M)/(1-p.e*Math.cos(E));return E;}
@@ -18,15 +21,15 @@ function simulate(L,plan){EPOCH=L.ep;
  const E=PL.earth,pos=ppos(E,plan.t0),v=pvel(E,plan.t0),sv=Math.hypot(v[0],v[1]),rp=Math.hypot(pos[0],pos[1]);
  const lp=plan.launch.pro/KMS,lr=plan.launch.rad/KMS;
  let x=pos[0],y=pos[1],vx=v[0]+lp*v[0]/sv+lr*pos[0]/rp,vy=v[1]+lp*v[1]/sv+lr*pos[1]/rp,t=0,nodeF=null;
- const G=L.grav.map(k=>PL[k]),NG=G.length,TI=G.indexOf(PL[L.target]);
+ const G=L.grav.map(k=>PL[k]),NG=G.length,TI=G.indexOf(PL[L.target]),GMS=G.map(p=>L.gm&&L.gm[p.id]!=null?L.gm[p.id]:p.m),GCR=G.map(p=>L.gm&&L.gm[p.id]!=null?0.006:p.crash),EI=G.indexOf(PL.earth),ESC=L.esc||0;
  const pts=[[x,y,0]];let nodeDone=!plan.node,res=null,minD=1e9,minI=0,firstEnc=-1,encBody=null;
  const at=tt=>{const o=new Array(NG);for(let j=0;j<NG;j++)o[j]=ppos(G[j],tt);return o;};
  function acc(x,y,P){const r2=x*x+y*y,r=Math.sqrt(r2),f=-GM/(r2*r);let ax=f*x,ay=f*y;
-  for(let j=0;j<NG;j++){const q=P[j],dx=x-q[0],dy=y-q[1],d2=dx*dx+dy*dy+1e-6,d=Math.sqrt(d2),g=-GM*G[j].m/(d2*d);ax+=g*dx;ay+=g*dy;}return[ax,ay];}
+  for(let j=0;j<NG;j++){if(j===EI&&t<ESC)continue;const q=P[j],dx=x-q[0],dy=y-q[1],d2=dx*dx+dy*dy+1e-6,d=Math.sqrt(d2),g=-GM*GMS[j]/(d2*d);ax+=g*dx;ay+=g*dy;}return[ax,ay];}
  let P0=at(plan.t0);
  while(t<L.maxT){
   let dt=0.002;
-  for(let j=0;j<NG;j++){const q=P0[j],d=Math.hypot(x-q[0],y-q[1]);if(d<0.4)dt=Math.min(dt,Math.max(0.0001,0.002*d/0.4));}
+  for(let j=0;j<NG;j++){if(j===EI&&t<ESC)continue;const q=P0[j],d=Math.hypot(x-q[0],y-q[1]);if(d<0.4)dt=Math.min(dt,Math.max(0.0001,0.002*d/0.4));}
   if(!nodeDone&&t+dt>=plan.node.t){dt=plan.node.t-t;if(dt<=1e-9){const sp=Math.hypot(vx,vy),ux=vx/sp,uy=vy/sp;let nx=-uy,ny=ux;if(nx*x+ny*y<0){nx=-nx;ny=-ny;}
    const p=plan.node.pro/KMS,r=plan.node.rad/KMS;vx+=p*ux+r*nx;vy+=p*uy+r*ny;nodeF=[x,y,ux,uy,nx,ny];nodeDone=true;continue;}}
   const ta=plan.t0+t,h=dt/2,PH=at(ta+h),P1=at(ta+dt);
@@ -42,8 +45,9 @@ function simulate(L,plan){EPOCH=L.ep;
   if(r>L.rmax*1.3){res={k:'out',i};break;}
   for(let j=0;j<NG;j++){const p=G[j],q=P1[j],d=Math.hypot(x-q[0],y-q[1]);
    if(j===TI){if(d<minD){minD=d;minI=i;}if(d<L.winR){res={k:'win',i};break;}}
-   if(d<p.crash){res={k:'crash',p,i};break;}
-   if(firstEnc<0&&d<p.soi){firstEnc=i;encBody=p;}}
+   if(j===EI&&t<ESC)continue;
+   if(d<GCR[j]){res={k:'crash',p,i};break;}
+   if(firstEnc<0&&d<(j===EI&&ESC?0.12:p.soi)){firstEnc=i;encBody=p;}}
   if(res)break;
  }
  if(!res)res={k:'time',i:pts.length-1};
@@ -61,5 +65,11 @@ const LEVELS=[
   tip:'Orbita Merkurego jest najbardziej eliptyczna w Układzie (e = 0,21). Najłatwiej trafić go w aphelium, gdy jest najdalej od Słońca. Przelot obok Wenus może wyhamować sondę za darmo.'},
  {name:'4. Voyager — Saturn',e1:['dolecieć do Saturna','proca przy Jowiszu'],opt:{d:220,th:-10,m:8.5},goal:'Dolecieć do Saturna (proca przy Jowiszu)',target:'saturn',ep:-23,real:[1977,8,20],grav:['mercury','venus','mars','jupiter','saturn'],show:['earth','mars','jupiter','saturn'],budget:9.6,stars:[9.2,8.8],rmax:10.6,p:0.55,days:400,maxT:8,winR:0.35,reveal:0.9,
   brief:'Paliwa nie wystarczy na lot prosto do Saturna. Przeleć blisko Jowisza — jego grawitacja rozpędzi sondę.',
-  tip:'Przelot ZA Jowiszem (po jego tylnej stronie) przyspiesza sondę. Przed nim — hamuje.'}
+  tip:'Przelot ZA Jowiszem (po jego tylnej stronie) przyspiesza sondę. Przed nim — hamuje.'},
+ {name:'5. Deep Impact — Tempel 1',e1:['trafić w kometę','uderzenie'],opt:{d:42,th:0,m:3.08},goal:'Uderzyć w jądro komety Tempel 1',target:'tempel1',ep:4.92,real:[2005,1,12],grav:['mercury','venus','mars','tempel1'],show:['mercury','venus','earth','mars','tempel1'],budget:4.4,stars:[3.6,3.2],rmax:2.3,p:0.8,days:240,maxT:1.2,winR:0.012,reveal:0.3,
+  brief:'Uderz w kometę Tempel 1. Jej jądro ma tylko 6 km — strefa trafienia jest maleńka, a kometa pędzi po wydłużonej orbicie.',
+  tip:'Kometa jest najbliżej Słońca (1,5 AU) na początku lipca. Celuj w punkt, w którym będzie wtedy — sonda doleci tam po ok. pół roku.'},
+ {name:'6. Stardust — Wild 2',e1:['przelot obok Wild 2','proca przy Ziemi'],opt:{d:89,th:-82,m:3.41},goal:'Przelecieć obok komety Wild 2 (proca przy Ziemi)',target:'wild2',ep:-1.08,real:[1999,2,7],grav:['venus','earth','mars','wild2'],gm:{earth:2e-4},esc:0.3,show:['venus','earth','mars','wild2'],budget:5,stars:[4.3,3.8],rmax:2.6,p:0.8,days:150,maxT:5.3,winR:0.03,reveal:0.4,
+  brief:'Dolecieć do komety Wild 2. Paliwa nie starczy na lot wprost — okrąż Słońce i wróć do Ziemi po procę grawitacyjną.',
+  tip:'Lot wprost kosztuje ok. 7 km/s. Wystartuj bokiem, w stronę Słońca (HDG ok. −80°): sonda wróci do Ziemi po ok. 16 miesiącach. Przelot tuż ZA Ziemią doda prędkości i wyrzuci ją w stronę Wild 2. Celuj przelotem manewrem korekcyjnym.'}
 ];

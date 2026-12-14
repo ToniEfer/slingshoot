@@ -99,3 +99,10 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Ekran sukcesu: ARCHIWUM MISJI — historyczne zdjęcie z prawdziwej misji + opis (img/archive/<cel>.jpg; brak pliku = sekcja bez zdjęcia).
 - Prawa: Mariner 4 (NASA/JPL-Caltech), Pioneer 10 (NASA/Ames), Voyager 1 (NASA/JPL) — domena publiczna w USA, wolno używać także komercyjnie; nie wolno sugerować poparcia NASA ani używać logo NASA. MESSENGER (NASA/JHUAPL/Carnegie) — bez zgody tylko niekomercyjnie, dlatego Merkury = własna rekonstrukcja (tools/gen_mercury.py).
 - Zdjęcia: mars.jpg — Mariner 4, klatka 01D, 15.07.1965; jupiter.jpg — Pioneer 10, seria zdjęć z przelotu (NASA 668761main_ac73-9341); saturn.jpg — Voyager 1, PIA01969, 16.11.1980.
+
+## v0.20 — komety
+- Misja 5: Deep Impact → Tempel 1 (start 01.2005, trafienie < 0,012 AU, opt 3,08 km/s).
+- Misja 6: Stardust → Wild 2 (start 1999, proca przy Ziemi; lot wprost ~7 km/s > budżet 5 km/s, opt 3,41 km/s).
+- phys.js: komety (`comet:1`, bez masy), pole poziomu `gm` (nadpisanie masy, tu Ziemia 2e-4) i `esc` (grawitacja Ziemi włączona po `esc` latach od startu).
+- Archiwum: img/archive/tempel1.jpg (NASA/JPL-Caltech/UMD, PIA02137), img/archive/wild2.jpg (NASA/JPL-Caltech, PIA05571) — do pobrania ręcznie.
+- Brak lektora: brief_tempel1, brief_wild2, fb_earth.

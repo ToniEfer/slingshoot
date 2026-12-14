@@ -1,5 +1,5 @@
 {
- "version": "0.19.2",
- "date": "13.12.2026",
- "notes": "Po zakończonej misji ENGINE, MANEUVER, RESET i ROCKET LAUNCH wyłączone."
+ "version": "0.20.0",
+ "date": "14.12.2026",
+ "notes": "Nowe misje: 5. Deep Impact — Tempel 1 (uderzenie w kometę), 6. Stardust — Wild 2 (proca przy Ziemi). Komety z warkoczem."
 }

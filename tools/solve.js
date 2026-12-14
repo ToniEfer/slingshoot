@@ -2,7 +2,7 @@ const fs=require('fs');const li=+process.argv[2];
 let src=fs.readFileSync(require('path').join(__dirname,'../src/phys.js'),'utf8').replace(/B\d/g,'99').replace(/S\d/g,'[0,0]');
 eval(src+';global.LEVELS=LEVELS;global.simulate=simulate;');
 const L=LEVELS[li];
-const cfg=[[-30,30,5,2,5,.15,10],[-30,30,5,7.5,11.5,.25,10],[140,220,5,4,11,.3,8],[-25,25,5,7.5,11,.25,10]][li];
+const cfg=[[-30,30,5,2,5,.15,10],[-30,30,5,7.5,11.5,.25,10],[140,220,5,4,11,.3,8],[-25,25,5,7.5,11,.25,10],[-30,30,3,2.6,4.4,.02,2],[-90,-75,1,3.4,3.8,.01,1]][li];
 let best=null,wins=[];
 for(let d=0;d<=L.days;d+=cfg[6]){for(let th=cfg[0];th<=cfg[1];th+=cfg[2]){const a=th*Math.PI/180;
  for(let m=cfg[3];m<=cfg[4];m+=cfg[5]){if(best&&m>best.m+0.6)break;

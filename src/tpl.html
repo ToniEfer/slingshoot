@@ -105,20 +105,27 @@ const ARCH={
  mars:['Mariner 4 · 15.07.1965 · klatka 01','Pierwsze zdjęcie innej planety z bliska: krawędź tarczy Marsa z odległości ok. 17 000 km. Sonda przesyłała dane bit po bicie; jeden obraz szedł na Ziemię ok. 8 godzin. Zespół z niecierpliwości pokolorował pierwsze liczby ręcznie, kredkami. 22 zdjęcia pokazały kraterowaną pustynię zamiast „kanałów”.','NASA/JPL-Caltech',0],
  jupiter:['Pioneer 10 · grudzień 1973','Seria zdjęć z przelotu: dolny rząd to zbliżanie się do Jowisza (tarcza rośnie, widać Wielką Czerwoną Plamę), górny to oddalanie — Jowisz jako sierp, widziany od strony nocnej, czego nie da się zobaczyć z Ziemi. Pioneer obracał się dla stabilności, więc fotopolarymetr skanował planetę pasek po pasku, a obraz składano na Ziemi.','NASA/Ames',0],
  mercury:['MESSENGER · 29.03.2011','Rekonstrukcja pierwszego zdjęcia wykonanego z orbity Merkurego: kraterowany teren przy biegunie południowym i jasny krater Debussy z promieniami wyrzuconej skały. Tego dnia sonda zrobiła 364 zdjęcia. Oryginał (NASA/JHUAPL/Carnegie) jest udostępniany tylko do użytku niekomercyjnego, dlatego w grze jest grafika wzorowana na nim.','rekonstrukcja wzorowana na zdjęciu NASA/JHUAPL/Carnegie',1],
+ tempel1:['Deep Impact · 4.07.2005','Jądro komety Tempel 1 sfotografowane przez sondę-matkę 67 sekund po uderzeniu impaktora. Jasny pióropusz to pył i lód wyrzucone z krateru — tego dnia kometa pojaśniała kilkukrotnie. Impaktor (372 kg) uderzył z prędkością 10,3 km/s; rok później Rosetta i teleskopy badały skład chmury.','NASA/JPL-Caltech/UMD',0],
+ wild2:['Stardust · 2.01.2004','Jądro komety Wild 2 z odległości 236 km: ok. 5 km średnicy, płaskie dna kraterów, strome klify i aktywne strugi gazu. W tym samym przelocie aerożel złapał tysiące ziarenek pyłu, które w 2006 r. wróciły na Ziemię w kapsule — pierwsza próbka komety w laboratorium.','NASA/JPL-Caltech',0],
  saturn:['Voyager 1 · 16.11.1980','Widok Saturna 4 dni po przelocie, z 5,3 mln km. Sonda patrzy od strony nocnej, czego nie da się zobaczyć z Ziemi: przez pierścienie prześwituje oświetlona tarcza, widać cień planety na pierścieniach i jasne „szprychy” odkryte przez Voyagera.','NASA/JPL',0]};
 const FACTS={
  mars:['Mars','Czerwony od tlenku żelaza. Ma największy wulkan Układu — Olympus Mons (ok. 22 km).','Rok na Marsie: 687 dni ziemskich. Okno startowe na Marsa otwiera się co ok. 26 miesięcy.'],
  jupiter:['Jowisz','Ma masę 2,5× większą niż wszystkie pozostałe planety razem wzięte.','Wielka Czerwona Plama to burza większa od Ziemi, obserwowana od ponad 300 lat.'],
  mercury:['Merkury','Najmniejsza planeta i najbliższa Słońcu. Rok trwa 88 dni, a doba słoneczna — 176 dni ziemskich.','Ma najbardziej eliptyczną orbitę ze wszystkich planet: od 46 do 70 mln km od Słońca. Powolny obrót tej elipsy (precesja peryhelium) był jednym z pierwszych dowodów ogólnej teorii względności Einsteina.'],
+ tempel1:['Tempel 1','Kometa okresowa z rodziny Jowisza: okrąża Słońce co 5,5 roku, od 1,5 do 4,7 AU. Jądro ma ok. 7,6 × 4,9 km.','Uderzenie Deep Impact wybiło krater ok. 150 m. W 2011 r. sonda Stardust-NExT sfotografowała go z bliska.'],
+ wild2:['Wild 2','Odkryta w 1978 r. Do 1974 r. krążyła dalej, ale bliski przelot obok Jowisza ściągnął ją na orbitę 1,6–5,3 AU.','Pył z Wild 2 zawierał minerały powstałe w wysokiej temperaturze blisko Słońca — dowód, że materia młodego Układu Słonecznego była mieszana na wielkie odległości.'],
  saturn:['Saturn','Jego gęstość jest mniejsza niż wody — w gigantycznej wannie by pływał.','Pierścienie mają setki tys. km średnicy, ale tylko ok. 10–100 m grubości.']};
 const REAL={mars:'Mariner 4 (1964) — pierwszy udany przelot obok Marsa, 21 zdjęć powierzchni.',
  jupiter:'Pioneer 10 (1972) — pierwsza sonda za pasem planetoid, lot do Jowisza trwał 21 mies.',
  mercury:'MESSENGER (2004) leciał 6,5 roku i wykonał 6 przelotów (Ziemia, 2× Wenus, 3× Merkury), zanim wszedł na orbitę Merkurego w 2011 r.',
+ tempel1:'Deep Impact (12.01.2005) — po 174 dniach lotu wypuścił impaktor, który 4.07.2005 uderzył w jądro komety. Pierwszy taki eksperyment w historii.',
+ wild2:'Stardust (7.02.1999) — 2 lata na orbicie wokół Słońca, proca przy Ziemi (15.01.2001), przelot 236 km od Wild 2 (2.01.2004) i powrót kapsuły z pyłem do Utah (15.01.2006).',
  saturn:'Voyager 1 i 2 (1977) użyły procy grawitacyjnej Jowisza, by dotrzeć do Saturna w 3–4 lata.'};
 const fmt=v=>String(+v.toFixed(2)).replace('.',',');
 const MANEUVER='dotknij niebieskiej trasy — pojawi się pomarańczowy romb (jeden manewr na misję). Przeciągnij od niego: pojawi się uchwyt z przerywaną linią, a jego odległość od rombu to siła impulsu (1 km/s ≈ 45 px), kierunek — kierunek odpalenia silnika. Ustawienie zostaje na ekranie: chwyć uchwyt, żeby poprawić impuls, albo chwyć romb, żeby przesunąć moment manewru wzdłuż trasy (impuls zostaje). „✕ Manewr” usuwa manewr. Kierunek liczony jest względem lotu sondy: PRO (wzdłuż lotu) podnosi przeciwległy koniec orbity, PRO ujemne go obniża, RAD (od/do Słońca) obraca orbitę. Najtańsze korekty robi się wcześnie. Impuls zużywa ten sam budżet Δv co start (pomarańczowa część paska).';
 function SCORE(){return '<p><b>Ocena:</b> ★ misja wykonana · ★★ zużyte Δv ≤ '+fmt(L.stars[0])+' km/s · ★★★ Δv ≤ '+fmt(L.stars[1])+' km/s. Liczy się tylko suma Δv (start + manewr); czas lotu nie ma znaczenia.</p>';}
-const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Słońca: ok. 150 mln km. Jowisz krąży w odległości 5,2 AU, Saturn 9,5 AU. Światło pokonuje 1 AU w ok. 8 min 20 s.'],
+const GLOSS=[['Kometa','Bryła lodu i pyłu o średnicy kilku km na wydłużonej orbicie. Blisko Słońca lód paruje i tworzy komę oraz warkocz, który zawsze wskazuje OD Słońca (pcha go wiatr słoneczny i ciśnienie światła).'],
+ ['Impaktor','Część sondy przeznaczona do celowego uderzenia w obiekt. Energia zderzenia wybija krater i chmurę materii, którą bada sonda-matka.'],['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Słońca: ok. 150 mln km. Jowisz krąży w odległości 5,2 AU, Saturn 9,5 AU. Światło pokonuje 1 AU w ok. 8 min 20 s.'],
  ['Δv (delta-v)','„Zmiana prędkości”, którą silnik może nadać sondzie. W astronautyce to waluta paliwa: każdy manewr kosztuje określone Δv, a ilość paliwa decyduje, ile Δv masz łącznie. Podawana w km/s.'],
  ['km/s','Kilometry na sekundę. Ziemia leci wokół Słońca z prędkością ok. 30 km/s — sonda startuje z tą prędkością „za darmo” i dodaje do niej swoje Δv.'],
  ['Orbita','Tor ciała wokół Słońca. Im dalej od Słońca, tym wolniej: Ziemia obiega je w 1 rok, Mars w 1,9 roku, Jowisz w 11,9, Saturn w 29,5 roku.'],
@@ -136,7 +143,7 @@ const GLOSS=[['AU (jednostka astronomiczna)','Średnia odległość Ziemi od Sł
 const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
 let endT0=0,burn=null,runRate=0.1,mode='launch',e1msg='',e1T=0,joy=null,VZ=1,OX=0,OY=0,photoURL='',opt=null,hintUsed=false,W,H,DPR,CX,CY,R,L,LI=0,plan,sim,state='plan',runT=0,spd=1,drag=null,dirty=true,stars=[],hintT=0;
 const J2K=Date.UTC(2000,0,1,12);const dateOf=t=>new Date(J2K+(L.ep+t)*365.25*864e5);const plDate=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
-let SC=1,EX=0;const APP=$('app'),APPVER='0.19.2',APPDATE='13.12.2026';
+let SC=1,EX=0;const APP=$('app'),APPVER='0.20.0',APPDATE='14.12.2026';
 function resize(){const vw=innerWidth,vh=innerHeight;let s=vw/412;EX=vh/s-891;if(EX<-160){s=vh/891;EX=0;}EX=Math.min(EX,900);SC=s;
  APP.style.transform='scale('+s+')';APP.style.height=(891+EX)+'px';APP.style.left=Math.max(0,(vw-412*s)/2)+'px';APP.style.top='0px';
  $('bMid').style.height=Math.max(0,2+EX)+'px';$('bBot').style.transform=$('lower').style.transform='translateY('+EX+'px)';cv.style.height=(534+EX)+'px';$('ov').style.height=(444.75+EX)+'px';$('ov').style.top=(122-EX)+'px';
@@ -214,7 +221,7 @@ function drawMap(){
  for(const s of stars){ctx.fillStyle='rgba(255,255,255,'+s[3]+')';ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2]);}
  const tNow=plan.t0+(state==='plan'?0:runT);
  ctx.lineWidth=1;ctx.strokeStyle='#1f2a44';
- for(const [p,o] of L.orb){ctx.beginPath();o.forEach((q,i)=>{const s=w2s(q[0],q[1]);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);});ctx.stroke();
+ for(const [p,o] of L.orb){ctx.strokeStyle=p.comet?'#2c4a5c':'#1f2a44';if(p.comet)ctx.setLineDash([3,3]);ctx.beginPath();o.forEach((q,i)=>{const s=w2s(q[0],q[1]);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);});ctx.stroke();ctx.setLineDash([]);
   if(p.e>0.04){const pe=w2s(o[0][0],o[0][1]),ap=w2s(o[120][0],o[120][1]);ctx.fillStyle='#3a4a70';circle(pe[0],pe[1],2.5,1);circle(ap[0],ap[1],2.5,1);
    ctx.font='9px system-ui';ctx.fillText('P',pe[0]+4,pe[1]-3);ctx.fillText('A',ap[0]+4,ap[1]-3);}}
  // sun
@@ -242,7 +249,8 @@ function drawMap(){
    for(let i=0;i<=ci;i+=2){const s=w2s(pts[i][0],pts[i][1]);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);}ctx.stroke();}
  }
  // planets
- for(const k of Object.keys(PL)){if(!L.show.includes(k)&&!L.grav.includes(k))continue;const p=PL[k];if(p.a>L.rmax*1.1)continue;const q=ppos(p,tNow),s=w2s(q[0],q[1]);
+ for(const k of Object.keys(PL)){if(!L.show.includes(k)&&!L.grav.includes(k))continue;const p=PL[k];if((p.comet?p.a*(1-p.e):p.a)>L.rmax*1.1)continue;const q=ppos(p,tNow),s=w2s(q[0],q[1]);
+  if(p.comet){const rr=Math.hypot(q[0],q[1]),dx=(s[0]-SX)/(Math.hypot(s[0]-SX,s[1]-SY)||1),dy=(s[1]-SY)/(Math.hypot(s[0]-SX,s[1]-SY)||1),ln=Math.max(6,40/(rr*rr)),tg=ctx.createLinearGradient(s[0],s[1],s[0]+dx*ln,s[1]+dy*ln);tg.addColorStop(0,'rgba(190,230,255,.7)');tg.addColorStop(1,'rgba(190,230,255,0)');ctx.strokeStyle=tg;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[0]+dx*ln,s[1]+dy*ln);ctx.stroke();ctx.lineWidth=1;}
   ctx.fillStyle=p.col;circle(s[0],s[1],p.sz,1);if(k==='saturn'){ctx.strokeStyle=p.col;ctx.beginPath();ctx.ellipse(s[0],s[1],p.sz*1.9,p.sz*.6,-.4,0,7);ctx.stroke();}
   ctx.fillStyle='#9fb3d9';ctx.font='11px system-ui';ctx.fillText(p.n,s[0]+p.sz+4,s[1]-p.sz-2);}
  // launch / node handles
@@ -503,8 +511,12 @@ function makePhoto(){const c=document.createElement('canvas'),w=360,h=270;c.widt
  const ring=front=>{g.save();g.translate(cx,cy);g.rotate(-0.32);if(front){g.beginPath();g.rect(-w,0,2*w,h);g.clip();}
   for(let i=0;i<18;i++){const rr=R*1.25+i*3.6;g.strokeStyle=i===8||i===9?'rgba(0,0,0,.6)':'rgba('+(205+rnd()*30|0)+','+(180+rnd()*25|0)+','+(120+rnd()*30|0)+','+(.35+rnd()*.4)+')';g.lineWidth=3;g.beginPath();g.ellipse(0,0,rr,rr*0.26,0,0,7);g.stroke();}g.restore();};
  if(T==='saturn')ring(false);
- g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
- const base={mercury:'#8f8a84',mars:'#bf532f',jupiter:'#d9b58c',saturn:'#dcc58e'}[T];g.fillStyle=base;g.fillRect(cx-R,cy-R,2*R,2*R);
+ const CM=PL[T].comet;if(CM){const cg=g.createRadialGradient(cx,cy,10,cx,cy,170);cg.addColorStop(0,'rgba(200,220,235,.35)');cg.addColorStop(1,'rgba(200,220,235,0)');g.fillStyle=cg;g.fillRect(0,0,w,h);
+  for(let i=0;i<7;i++){const an=-2.3+rnd()*1.2,jl=60+rnd()*90;g.strokeStyle='rgba(225,235,245,'+(.12+rnd()*.2)+')';g.lineWidth=2+rnd()*5;g.beginPath();g.moveTo(cx+Math.cos(an)*40,cy+Math.sin(an)*30);g.lineTo(cx+Math.cos(an)*jl*1.6,cy+Math.sin(an)*jl*1.6);g.stroke();}
+  if(T==='tempel1'){const pg=g.createRadialGradient(cx+38,cy+8,2,cx+38,cy+8,110);pg.addColorStop(0,'rgba(255,255,255,1)');pg.addColorStop(.25,'rgba(255,255,255,.55)');pg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=pg;g.fillRect(0,0,w,h);}}
+ g.save();g.beginPath();if(CM){const N=40,ax=T==='tempel1'?78:62,ay=T==='tempel1'?48:56;for(let i=0;i<=N;i++){const an=i/N*6.283,rr=1+0.12*Math.sin(an*3+1)+0.07*Math.sin(an*5);const x=cx+Math.cos(an)*ax*rr,y=cy+Math.sin(an)*ay*rr;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}else g.arc(cx,cy,R,0,7);g.clip();
+ const base={mercury:'#8f8a84',mars:'#bf532f',jupiter:'#d9b58c',saturn:'#dcc58e',tempel1:'#7a7670',wild2:'#827d75'}[T];g.fillStyle=base||'#000';g.fillRect(cx-R,cy-R,2*R,2*R);
+ if(CM){for(let i=0;i<40;i++){const x=cx+(rnd()-.5)*1.6*R,y=cy+(rnd()-.5)*1.2*R,r=2+rnd()**2*14;g.fillStyle='rgba(25,24,22,.45)';g.beginPath();g.ellipse(x,y,r,r*.7,0,0,7);g.fill();g.fillStyle='rgba(200,195,185,.25)';g.beginPath();g.ellipse(x-r*.3,y-r*.3,r*.6,r*.4,0,0,7);g.fill();}}
  if(T==='jupiter'||T==='saturn'){const cols=T==='jupiter'?['#c48a5a','#efdcbc','#a8704a','#e6c9a0','#b98058']:['#cdb47a','#e8d6a4','#c2a66c','#efdfb2'];
   for(let b=-R;b<R;b+=R/(T==='jupiter'?7:9)){g.fillStyle=cols[(rnd()*cols.length)|0];g.globalAlpha=.75;g.beginPath();g.moveTo(cx-R,cy+b);
    for(let x=-R;x<=R;x+=6)g.lineTo(cx+x,cy+b+Math.sin(x*0.08+b)*2.5);for(let x=R;x>=-R;x-=6)g.lineTo(cx+x,cy+b+R/9+Math.sin(x*0.07+b*2)*2.5);g.fill();}

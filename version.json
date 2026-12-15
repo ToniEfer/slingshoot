@@ -1,5 +1,5 @@
 {
- "version": "0.21.1",
- "date": "14.12.2026",
- "notes": "Zdjęcia sondy z misji Deep Impact i Stardust: jądro komety z grafiki z pliku planety (Asteroid), strugi gazu i błysk uderzenia."
+ "version": "0.22.0",
+ "date": "15.12.2026",
+ "notes": "Wersja na iPhone i iPad: instalacja z Safari (Udostępnij → Do ekranu początkowego), pełny ekran, ikona, działanie offline, marginesy pod notch i pasek Home."
 }

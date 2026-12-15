@@ -111,3 +111,10 @@ Orbity w jednej płaszczyźnie (bez nachylenia). Masy planet wzmocnione (Jowisz 
 - Źródło: layout/planety.ai (warstwa `planety`) → `tools/extract_bodies.py` → img/bodies/<id>.webp (16 plików, ~200 KB).
 - Mapa: Słońce, planety, komety (sprite `asteroid`); UKŁAD: miniatury + sekcja KSIĘŻYCE (Ziemia, Jowisz, Saturn, Neptun); zdjęcie sondy: sprite planety zamiast grafiki proceduralnej (komety bez zmian).
 - Brak obrazka → rysowanie zastępcze (kółko / SVG).
+
+## v0.22 — iPhone / iPad (PWA)
+- Adres: https://toniefer.github.io/slingshoot/ (GitHub Pages, gałąź main, folder /).
+- Instalacja: Safari → Udostępnij → Do ekranu początkowego → Dodaj. Gra startuje na pełnym ekranie z ikoną SLINGSHOOT.
+- `manifest.webmanifest`, ikony `img/icon-*.png`, `sw.js` (offline; generuje `tools/build.js`, cache zależny od wersji; index.html i version.json zawsze najpierw z sieci).
+- Marginesy safe-area (notch, pasek Home), blokada zoomu gestem, dźwięk mimo przełącznika wyciszenia (iOS 17+: `navigator.audioSession`).
+- Czcionka Share Tech Mono lokalnie (`fonts/`), bez Google Fonts.
